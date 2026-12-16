@@ -93,6 +93,10 @@ function decoratePromo(row) {
     id: String(row.id),
     example: row.ejemplo === "1",
     profileId: row.ejemplo === "1" ? null : toNumber(row.negocio_id),
+    specs: (row.especificaciones || "").split("|").filter(pair => pair.includes(":")).map(pair => {
+      const i = pair.indexOf(":");
+      return [pair.slice(0, i).trim(), pair.slice(i + 1).trim()];
+    }),
     title: row.titulo,
     description: row.descripcion,
     conditions: row.condiciones,

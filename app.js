@@ -77,7 +77,7 @@ function promoCard(promo) {
   const badge = discount ? `-${discount}%` : promo.kind;
   const badgeClass = discount ? "d1-promo is-discount" : "d1-promo";
   const cover = `<span class="d1-cover">
-    ${promo.image ? `<img class="d1-banner" src="${escapeHtml(promo.image)}" alt="" width="600" height="300" loading="lazy" decoding="async">` : ""}
+    ${promo.image ? `<img class="d1-banner${promo.specs.length ? " product-photo" : ""}" src="${escapeHtml(promo.image)}" alt="" width="600" height="300" loading="lazy" decoding="async">` : ""}
     <span class="d1-cat">${escapeHtml(promo.category)}</span>
     <span class="${badgeClass}">${escapeHtml(badge)}</span>
   </span>`;
@@ -179,7 +179,7 @@ function promoDetail(promo, backBusinessId) {
   return `
     ${backBusinessId ? `<button type="button" class="d1-back" data-back-business="${escapeHtml(backBusinessId)}">← Volver al negocio</button>` : ""}
     <div class="d1-modal-cover">
-      ${promo.image ? `<img src="${escapeHtml(promo.image)}" alt="" width="600" height="300">` : ""}
+      ${promo.image ? `<img class="${promo.specs.length ? "product-photo" : ""}" src="${escapeHtml(promo.image)}" alt="" width="600" height="300">` : ""}
       <span class="d1-cat">${escapeHtml(promo.category)}</span>
     </div>
     <div class="d1-modal-body p-5 sm:p-7 space-y-5">
@@ -200,6 +200,11 @@ function promoDetail(promo, backBusinessId) {
         <div><dt>Categoría</dt><dd>${escapeHtml(promo.category)}</dd></div>
       </dl>
       ${promo.conditions ? `<section><h3 class="d1-section-title">Condiciones</h3><p class="d1-cond-text">${escapeHtml(promo.conditions)}</p></section>` : ""}
+      ${promo.specs.length ? `<details class="product-specs">
+        <summary>Especificaciones técnicas</summary>
+        <table aria-label="Especificaciones técnicas"><tbody>${promo.specs.map(([key, value]) =>
+          `<tr><th scope="row">${escapeHtml(key)}</th><td>${escapeHtml(value)}</td></tr>`).join("")}</tbody></table>
+      </details>` : ""}
       ${promo.profile ? `<section>
         <h3 class="d1-section-title">Ofrecido por</h3>
         <button type="button" class="d1-offered-card" data-business="${profile.id}">
@@ -886,6 +891,10 @@ function closeModal({ fromHistory = false } = {}) {
 }
 
 function syncPromoContact(promo) {
+  const call = $("#modalCallBtn");
+  const number = promo.profile?.fixed;
+  call.href = number ? `tel:${number}` : "#";
+  call.classList.toggle("hidden", !number);
   const wa = $("#modalWhatsappBtn");
   const message = promo.profile
     ? `Hola, más información sobre la promoción «${promo.title}» de ${promo.profile.name}`
@@ -905,7 +914,6 @@ function showPromo(promo, backBusinessId = null, { fromHistory = false } = {}) {
   state.currentPromoId = promo.id;
   state.currentBusinessId = null;
   ui.modalBody.innerHTML = promoDetail(promo, backBusinessId);
-  $("#modalCallBtn").classList.add("hidden");
   syncPromoContact(promo);
   openModal();
   syncUrl({ push: !fromHistory && !wasOpen });

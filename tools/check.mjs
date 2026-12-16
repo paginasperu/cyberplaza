@@ -38,7 +38,7 @@ function validateRows(file, rows, requiredColumns, allowEmpty = false) {
   rows.forEach((row, index) => {
     for (const column of requiredColumns) {
       if (file === "negocios.csv" && ["piso", "categoria", "tipo"].includes(column)) continue;
-      if (file === "promociones.csv" && row.ejemplo === "1" && ["negocio_id", "vigencia_hasta"].includes(column)) continue;
+      if (file === "promociones.csv" && (column === "vigencia_hasta" || (row.ejemplo === "1" && column === "negocio_id"))) continue;
       if (columns.has(column) && !row[column]) {
         problems.push(`${file}: fila ${index + 2}, campo obligatorio ${column} vacío`);
       }

@@ -157,7 +157,7 @@ async function audit(width) {
     await click('#modalBody [data-back-promo]');
     assert.equal(page.url(),origin+'/?promo='+offerId);
     await page.keyboard.press('Escape'); await page.waitForSelector('#modalTitle',{state:'hidden'}); clean();
-    await page.locator('#providerGrid [data-promo]').first().click();
+    await page.locator('#providerGrid [data-promo="'+offerId+'"]').click();
     await page.waitForSelector('#modalTitle');
     const detail = page.url();
     assert.equal(detail,origin+'/?promo='+offerId);
