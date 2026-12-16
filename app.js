@@ -234,6 +234,7 @@ const state = {
   loading: { negocios: true, promos: true },
   loadAttempts: { negocios: 1, promos: 1 },
   backPromo: null,
+  backBusiness: null,
   currentPromoId: null,
   currentBusinessId: null,
 };
@@ -712,12 +713,19 @@ function render({ keepPage = false } = {}) {
 
 /* ---------- navegación ---------- */
 
+function readRoute() {
+  const url = new URLSearchParams(location.search);
+  const business = Number(url.get("negocio"));
+  const promo = url.get("promo");
+  const saved = history.state;
+  const params = new URLSearchParams(saved?.list ?? location.search);
+  const detail = business || promo ? { business, promo, saved } : null;
+  return { params, detail };
+}
+
 function viewForUrl(params) {
-  const explicit = params.get("view");
-  if (explicit === "negocios" || explicit === "promos") return explicit;
-  if (params.has("promo") || params.has("oferta") || params.has("tipo")) return "promos";
-  // Los enlaces de negocios anteriores no indicaban la sección.
-  return ["negocio", "open", "piso"].some(key => params.has(key)) ? "negocios" : "promos";
+  return params.has("negocio") || params.has("piso") || params.get("view") === "negocios"
+    ? "negocios" : "promos";
 }
 
 function syncUrl({ push = false } = {}) {
@@ -729,14 +737,15 @@ function syncUrl({ push = false } = {}) {
   if (state.view === "promos" && state.promoTipo === "Descuento" && state.promoPrecio !== "Todos") params.set("precio", state.promoPrecio);
   const searchQuery = ui.search.value.trim();
   if (searchQuery) params.set("q", searchQuery);
-  if (state.currentBusinessId) {
-    params.set("negocio", String(state.currentBusinessId));
-    if (state.view === "promos" && state.backPromo) params.set("oferta", state.backPromo);
-  } else if (state.currentPromoId) params.set("oferta", String(state.currentPromoId));
-  const query = params.toString();
+  // Los filtros pertenecen al historial de la pestaña, no al enlace de la ficha.
+  const list = params.toString();
+  const business = state.currentBusinessId;
+  const promo = state.currentPromoId;
+  const entry = business || promo ? { list, backPromo: state.backPromo, backBusiness: state.backBusiness } : null;
+  const query = entry ? new URLSearchParams(business ? { negocio: business } : { promo }).toString() : list;
   const url = query ? `?${query}` : location.pathname;
-  if (push) history.pushState(null, "", url);
-  else history.replaceState(null, "", url);
+  if (push) history.pushState(entry, "", url);
+  else history.replaceState(entry, "", url);
 }
 
 function setView(view) {
@@ -869,6 +878,7 @@ function closeModal({ fromHistory = false } = {}) {
   state.currentBusinessId = null;
   state.currentPromoId = null;
   state.backPromo = null;
+  state.backBusiness = null;
   syncUrl();
   if (modalLastFocus && modalLastFocus.isConnected) modalLastFocus.focus({ preventScroll: true });
   modalLastFocus = null;
@@ -890,19 +900,21 @@ function showPromo(promo, backBusinessId = null, { fromHistory = false } = {}) {
   pendingDetail = null;
   const wasOpen = !ui.modal.classList.contains("hidden");
   state.backPromo = null;
+  state.backBusiness = backBusinessId;
   state.currentPromoId = promo.id;
   state.currentBusinessId = null;
   ui.modalBody.innerHTML = promoDetail(promo, backBusinessId);
   $("#modalCallBtn").classList.add("hidden");
   syncPromoContact(promo);
   openModal();
-  if (!fromHistory) syncUrl({ push: !wasOpen });
+  syncUrl({ push: !fromHistory && !wasOpen });
 }
 
 function showBusiness(profile, backPromoId = null, { fromHistory = false } = {}) {
   pendingDetail = null;
   const wasOpen = !ui.modal.classList.contains("hidden");
   state.backPromo = backPromoId;
+  state.backBusiness = null;
   state.currentBusinessId = profile.id;
   state.currentPromoId = null;
   ui.modalBody.innerHTML = businessDetail(profile, backPromoId);
@@ -914,12 +926,12 @@ function showBusiness(profile, backPromoId = null, { fromHistory = false } = {})
   wa.classList.toggle("hidden", !profile.whatsapp);
   wa.textContent = "Contactar por WhatsApp";
   openModal();
-  if (!fromHistory) syncUrl({ push: !wasOpen });
+  syncUrl({ push: !fromHistory && !wasOpen });
 }
 
 function handlePopState() {
   pendingDetail = null;
-  const params = new URLSearchParams(location.search);
+  const { params, detail } = readRoute();
   const viewFromUrl = viewForUrl(params);
   if (viewFromUrl !== state.view) setView(viewFromUrl);
 
@@ -945,19 +957,9 @@ function handlePopState() {
   setupSort();
   render();
 
-  const businessId = Number(params.get("negocio") || params.get("open"));
-  const profile = businessId ? state.profilesById.get(businessId) : null;
-  if (profile) {
-    showBusiness(profile, params.get("oferta"), { fromHistory: true });
-    syncUrl();
-    return;
-  }
-
-  const promoId = params.get("oferta") || params.get("promo");
-  const promo = promoId && state.promos.find((item) => String(item.id) === promoId);
-  if (promo) {
-    showPromo(promo, null, { fromHistory: true });
-    syncUrl();
+  if (detail) {
+    pendingDetail = detail;
+    restorePendingDetail();
     return;
   }
 
@@ -1006,12 +1008,9 @@ function restorePendingDetail() {
   if (!pendingDetail) return;
   const profile = pendingDetail.business && state.profilesById.get(pendingDetail.business);
   const promo = pendingDetail.promo && state.promos.find((item) => item.id === pendingDetail.promo);
-  if (profile || (promo && !pendingDetail.business)) {
-    const backPromo = pendingDetail.promo;
-    pendingDetail = null;
-    if (profile) showBusiness(profile, backPromo);
-    else showPromo(promo);
-  }
+  const { saved } = pendingDetail;
+  if (profile) showBusiness(profile, saved?.backPromo, { fromHistory: !!saved });
+  else if (promo) showPromo(promo, saved?.backBusiness, { fromHistory: !!saved });
 }
 
 function refreshOpenDetail() {
@@ -1295,7 +1294,7 @@ function init() {
     if (document.visibilityState === "visible") recoverFailedSections();
   });
 
-  const params = new URLSearchParams(location.search);
+  const { params, detail } = readRoute();
   const initialView = viewForUrl(params);
   state.view = initialView;
   document.body.dataset.view = initialView;
@@ -1334,10 +1333,7 @@ function init() {
   void loadSection("negocios");
   void loadSection("promos");
 
-  pendingDetail = {
-    business: Number(params.get("negocio") || params.get("open")),
-    promo: params.get("oferta") || params.get("promo"),
-  };
+  pendingDetail = detail;
 }
 
 let started = false;

@@ -89,6 +89,20 @@ async function audit(width) {
   await check(promos); clean();
   assert.equal(await page.locator('[data-promo-type="Todos"]').getAttribute('href'),'/');
   assert.equal(await page.locator('[data-promo-type="Descuento"]').getAttribute('href'),'?tipo=descuentos');
+  const sampleId = promos[0]?.id || '1';
+  await page.goto(origin+'/?oferta='+sampleId,{waitUntil:'domcontentloaded'}); await ready();
+  clean(); assert.equal(await page.isVisible('#modalTitle'),false);
+  if (!live && !promos.length) {
+    const file = '**/data/promociones.csv';
+    const header = read('data/promociones.csv').trim();
+    const fields = {id:'1', negocio_id:businesses[0].id, titulo:'Prueba local', tipo:'Canje', vigencia_hasta:'2099-01-01'};
+    await page.route(file,route=>route.fulfill({contentType:'text/csv',body:header+'\n'+header.split(',').map(key=>fields[key] || '').join(',')}));
+    await page.goto(origin+'/?promo=1',{waitUntil:'domcontentloaded'}); await ready();
+    await page.waitForSelector('#modalTitle');
+    assert.equal(page.url(),origin+'/?promo=1');
+    assert.equal(await page.locator('#modalTitle').innerText(),'Prueba local');
+    await page.unroute(file);
+  }
   await page.goto(origin+'/?view=promos',{waitUntil:'domcontentloaded'}); await ready(); clean();
   await click('.section-tab[data-view="negocios"]');
   assert.equal(page.url(),origin+'/?view=negocios');
@@ -102,19 +116,22 @@ async function audit(width) {
   assert.equal(page.url(),origin+'/?tipo=sorteos');
   await type('Todos'); clean();
   if (promos.length) {
-    await click('#providerGrid [data-business]');
+    const vendorButton = page.locator('#providerGrid [data-business]').first();
+    const vendorId = await vendorButton.getAttribute('data-business');
+    const offerId = await page.locator('#providerGrid [data-promo]').first().getAttribute('data-promo');
+    await vendorButton.click();
     await page.waitForSelector('#modalTitle');
     const vendor = new URL(page.url());
-    assert.ok(vendor.searchParams.has('negocio') && vendor.searchParams.has('oferta'));
+    assert.equal(vendor.search,'?negocio='+vendorId);
     await reload(); await page.waitForSelector('#modalTitle'); await section('promos');
     assert.equal(page.url(),vendor.href);
     await click('#modalBody [data-back-promo]');
-    assert.equal(new URL(page.url()).searchParams.get('oferta'),vendor.searchParams.get('oferta'));
+    assert.equal(page.url(),origin+'/?promo='+offerId);
     await page.keyboard.press('Escape'); await page.waitForSelector('#modalTitle',{state:'hidden'}); clean();
     await page.locator('#providerGrid [data-promo]').first().click();
     await page.waitForSelector('#modalTitle');
     const detail = page.url();
-    assert.ok(detail.includes('?oferta='));
+    assert.equal(detail,origin+'/?promo='+offerId);
     await reload(); await page.waitForSelector('#modalTitle'); assert.equal(page.url(),detail);
     await page.keyboard.press('Escape'); await page.waitForSelector('#modalTitle',{state:'hidden'}); clean();
     await page.goForward(); await page.waitForSelector('#modalTitle'); assert.equal(page.url(),detail);
@@ -124,7 +141,16 @@ async function audit(width) {
   if (promos.length) {
     await search(promos[0].titulo);
     assert.ok(await page.locator('#providerGrid [data-promo="'+promos[0].id+'"]').count());
+    await click('#providerGrid [data-promo="'+promos[0].id+'"]');
+    assert.equal(page.url(),origin+'/?promo='+promos[0].id);
+    await reload(); await page.waitForSelector('#modalTitle');
+    await page.keyboard.press('Escape'); await page.waitForSelector('#modalTitle',{state:'hidden'});
+    assert.equal(new URL(page.url()).searchParams.get('q'),promos[0].titulo);
     await clear('search'); await check(promos);
+    await page.goto(origin+'/?promo='+promos[0].id,{waitUntil:'domcontentloaded'});
+    await ready(); await page.waitForSelector('#modalTitle'); await section('promos');
+    assert.equal(page.url(),origin+'/?promo='+promos[0].id);
+    await page.keyboard.press('Escape'); await page.waitForSelector('#modalTitle',{state:'hidden'}); clean();
   }
   for (const kind of Object.keys(types)) {
     await type(kind); await check(promos.filter(p=>p.tipo===kind),{type:kind});
@@ -180,6 +206,15 @@ async function audit(width) {
     if (row.piso) { await panel('floor',row.piso); filters.floor=row.piso; }
     const selected = businesses.filter(b=>b.categoria===row.categoria && (!row.piso || b.piso===row.piso));
     await page.reload(); await ready(); await check(selected,filters);
+    const beforeDetail = page.url();
+    const first = page.locator('#providerGrid [data-detail]').first();
+    const id = await first.getAttribute('data-detail');
+    await first.click(); await page.waitForSelector('#modalTitle');
+    assert.equal(page.url(),origin+'/?negocio='+id);
+    await reload(); await page.waitForSelector('#modalTitle');
+    assert.equal(page.url(),origin+'/?negocio='+id);
+    await page.keyboard.press('Escape'); await page.waitForSelector('#modalTitle',{state:'hidden'});
+    assert.equal(page.url(),beforeDetail); await check(selected,filters);
     await search('zzsinresultadoszz'); await check([],{...filters,search:'zzsinresultadoszz'});
     await clear('search'); await check(selected,filters);
     if(row.piso) await clear('floor');
@@ -187,7 +222,7 @@ async function audit(width) {
   }
   await page.goto(origin+'/?negocio='+businesses[0].id,{waitUntil:'domcontentloaded'});
   await ready(); await page.waitForSelector('#modalTitle'); await section('negocios');
-  assert.equal(new URL(page.url()).searchParams.get('negocio'),businesses[0].id);
+  assert.equal(page.url(),origin+'/?negocio='+businesses[0].id);
   await page.keyboard.press('Escape'); await page.waitForSelector('#modalTitle',{state:'hidden'});
   assert.equal(page.url(),origin+'/?view=negocios');
   await click('.section-tab[data-view="promos"]'); clean();
