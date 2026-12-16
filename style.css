@@ -2130,3 +2130,5 @@ html:not(.install-promotion) .install-banner,
 .product-photo + .d1-cat { display: none; }
 .d1-price-block s, .d1-pcard-price s { display: inline-block; white-space: nowrap; }
 .d1-price-block { flex-wrap: wrap; }
+.d1-pcard .d1-footer { flex-wrap: wrap; row-gap: 4px; }
+.d1-price-block strong { white-space: nowrap; }

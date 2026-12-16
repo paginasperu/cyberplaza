@@ -24,9 +24,13 @@ export function formatDate(value) {
   return year && month && day ? `${day} ${MONTHS[month - 1]} ${year}` : String(value ?? "");
 }
 
+const priceFormat = new Intl.NumberFormat("en-US", {
+  minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: true
+});
+
 export function money(value) {
   const number = Number(String(value ?? "").replace(",", "."));
-  return Number.isFinite(number) && number > 0 ? `S/ ${number.toFixed(number % 1 === 0 ? 0 : 2)}` : "";
+  return Number.isFinite(number) && number > 0 ? `S/ ${priceFormat.format(number)}` : "";
 }
 
 export const listValues = (value) => String(value ?? "").split(/[,|;]+/).map((part) => part.trim()).filter(Boolean);

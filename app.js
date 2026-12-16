@@ -903,7 +903,6 @@ function syncPromoContact(promo) {
     ? `https://wa.me/${promo.profile.whatsapp}?text=${encodeURIComponent(message)}`
     : "#";
   wa.classList.toggle("hidden", !promo.profile?.whatsapp);
-  wa.textContent = "WhatsApp del negocio";
 }
 
 function showPromo(promo, backBusinessId = null, { fromHistory = false } = {}) {
@@ -933,7 +932,6 @@ function showBusiness(profile, backPromoId = null, { fromHistory = false } = {})
   const wa = $("#modalWhatsappBtn");
   wa.href = profile.whatsapp ? `https://wa.me/${profile.whatsapp}` : "#";
   wa.classList.toggle("hidden", !profile.whatsapp);
-  wa.textContent = "Contactar por WhatsApp";
   openModal();
   syncUrl({ push: !fromHistory && !wasOpen });
 }

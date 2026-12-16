@@ -278,6 +278,14 @@ async function audit(width) {
   }
   await page.goto(origin+'/',{waitUntil:'domcontentloaded'}); await ready();
   await allCards(promos,'promo');
+  assert.equal((await page.locator('#modalWhatsappBtn').textContent()).trim(),'WhatsApp');
+  for (const row of promos.filter(p=>Number(p.precio_rebajado)>0)) {
+    const card = page.locator('#providerGrid [data-promo="'+row.id+'"]').locator('xpath=ancestor::article');
+    const expected = value => 'S/ '+Number(value).toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2});
+    const price = await card.locator('.d1-pcard-price').textContent();
+    assert.ok(price.includes(expected(row.precio_rebajado)),price);
+    if (+row.precio_regular > +row.precio_rebajado) assert.ok(price.includes(expected(row.precio_regular)),price);
+  }
   for (const example of promos.filter(p=>p.ejemplo==='1')) {
     const btn = page.locator('#providerGrid [data-promo="'+example.id+'"]');
     const card = btn.locator('xpath=ancestor::article');
