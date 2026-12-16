@@ -87,6 +87,35 @@ async function audit(width) {
   const section = async expected => assert.equal(await page.locator('.section-tab[aria-current]').getAttribute('data-view'),expected);
   const reload = async () => { await page.reload({waitUntil:'domcontentloaded'}); await ready(); };
   await check(promos); clean();
+
+  // Sin la espera automática de Playwright durante la animación de salida.
+  const press = (x,y) => width < 768 ? page.touchscreen.tap(x,y) : page.mouse.click(x,y);
+  await click('#filterToggle');
+  await page.locator('#resetFilters').hover();
+  const point = await page.evaluate(() => {
+    document.querySelector('#resetFilters').click();
+    const tab = document.querySelector('.section-tab[data-view="negocios"]');
+    const rect = tab.getBoundingClientRect();
+    const x = rect.left + rect.width / 2, y = rect.top + rect.height / 2;
+    return {x,y,hit:tab.contains(document.elementFromPoint(x,y))};
+  });
+  assert.ok(point.hit,'La pestaña debe recibir el clic inmediatamente al cerrar');
+  await press(point.x,point.y);
+  await section('negocios');
+  await click('.section-tab[data-view="promos"]');
+  await section('promos'); clean();
+
+  await click('#filterToggle');
+  await page.evaluate(() => {
+    document.querySelector('#closeFilterDrawer').click();
+    document.querySelector('#filterToggle').click();
+  });
+  await page.waitForTimeout(320); // Supera el plazo del cierre anterior.
+  const outside = width - 32;
+  assert.equal(await page.evaluate(x => document.elementFromPoint(x,400)?.id,outside),'filterDrawerBackdrop');
+  assert.equal(await page.getAttribute('#moreFilters','aria-hidden'),'false');
+  await press(outside,400);
+  assert.equal(await page.getAttribute('#moreFilters','aria-hidden'),'true');
   assert.equal(await page.locator('[data-promo-type="Todos"]').getAttribute('href'),'/');
   assert.equal(await page.locator('[data-promo-type="Descuento"]').getAttribute('href'),'?tipo=descuentos');
   const sampleId = promos[0]?.id || '1';

@@ -968,7 +968,11 @@ function handlePopState() {
 
 /* ---------- drawer y eventos ---------- */
 
+let drawerHideTimer;
 function toggleDrawer(open) {
+  if (open === (ui.drawer.getAttribute("aria-hidden") === "false")) return;
+  clearTimeout(drawerHideTimer);
+  ui.drawerBackdrop.style.pointerEvents = open ? "" : "none";
   ui.filterToggle.setAttribute("aria-expanded", String(open));
   if (open) {
     filterLastFocus = document.activeElement;
@@ -980,13 +984,13 @@ function toggleDrawer(open) {
     ui.drawerBackdrop.classList.remove("opacity-0");
     ui.drawerBackdrop.classList.add("opacity-100");
     ui.drawer.classList.remove("-translate-x-full");
-    requestAnimationFrame(() => (ui.drawer.querySelector("#closeFilterDrawer") || ui.drawer.querySelector("select"))?.focus());
+    requestAnimationFrame(() => !ui.drawer.inert && (ui.drawer.querySelector("#closeFilterDrawer") || ui.drawer.querySelector("select"))?.focus());
   } else {
     ui.drawer.classList.add("-translate-x-full");
     ui.drawerBackdrop.classList.remove("opacity-100");
     ui.drawerBackdrop.classList.add("opacity-0");
     document.body.classList.remove("overflow-hidden");
-    setTimeout(() => ui.drawerBackdrop.classList.add("hidden"), 220);
+    drawerHideTimer = setTimeout(() => ui.drawerBackdrop.classList.add("hidden"), 220);
     ui.drawer.setAttribute("aria-hidden", "true");
     ui.drawer.inert = true;
     if (filterLastFocus?.isConnected) filterLastFocus.focus({ preventScroll: true });
