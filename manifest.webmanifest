@@ -1,7 +1,7 @@
 {
-  "name": "Cyberplaza",
-  "short_name": "Cyberplaza",
-  "description": "Directorio de promociones y negocios de Cyberplaza.",
+  "name": "Cyber Plaza",
+  "short_name": "Cyber Plaza",
+  "description": "Directorio de promociones y negocios de Cyber Plaza.",
   "start_url": "./",
   "related_applications": [{"platform":"webapp","url":"https://cyberplaza.oficial.pe/manifest.webmanifest"}],
   "scope": "./",

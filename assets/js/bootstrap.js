@@ -52,7 +52,7 @@
     } else {
       retry.onclick = run;
     }
-    console.error("No se pudo iniciar Cyberplaza", lastError);
+    console.error("No se pudo iniciar Cyber Plaza", lastError);
     grid.replaceChildren();
     grid.setAttribute("aria-busy", "false");
     document.getElementById("resultsCount").textContent = "No se pudo abrir el directorio";

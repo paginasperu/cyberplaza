@@ -60,11 +60,11 @@ install.addEventListener('click', async () => {
       ? ['En Safari, toca Compartir', 'Elige Añadir a pantalla de inicio', 'Confirma con Añadir']
       : /Android/.test(navigator.userAgent)
         ? ['Abre el menú ⋮ de Chrome', 'Busca Añadir a pantalla de inicio o Instalar aplicación', 'Confirma la instalación si el navegador la ofrece']
-        : ['Abre el menú de tu navegador', 'Busca la opción para instalar esta página como aplicación', 'Si no aparece, puedes seguir utilizando Cyberplaza desde el navegador'];
+        : ['Abre el menú de tu navegador', 'Busca la opción para instalar esta página como aplicación', 'Si no aparece, puedes seguir utilizando Cyber Plaza desde el navegador'];
     const isAndroid = /Android/.test(navigator.userAgent);
     guideNote.hidden = !isAndroid;
     if (isAndroid) {
-      guideNote.textContent = 'Chrome no permite instalar desde incógnito. Si abriste esta pestaña así, abre Cyberplaza en una pestaña normal.';
+      guideNote.textContent = 'Chrome no permite instalar desde incógnito. Si abriste esta pestaña así, abre Cyber Plaza en una pestaña normal.';
     }
     guide.querySelector('ol').replaceChildren(...steps.map((text) => {
       const item = document.createElement('li');

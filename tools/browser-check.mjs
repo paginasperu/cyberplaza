@@ -36,9 +36,9 @@ for (const width of [320,390,767,768,820,1366]){
     for (const href of await p.locator('a[href*="suscribirme"]').evaluateAll(els=>els.map(a=>a.href))){
       const u=new URL(href);
       assert.equal(u.origin+u.pathname,'https://wa.me/51950141414');
-      assert.ok(u.searchParams.get('text').includes('Cyberplaza'));
+      assert.ok(u.searchParams.get('text').includes('Cyber Plaza'));
     }
-    assert.equal(await p.locator('.app-brand-inline').innerText(),'Cyberplaza');
+    assert.equal(await p.locator('.app-brand-inline').innerText(),'Cyber Plaza');
     await p.click('[data-view="negocios"].section-tab');await ready(p);
     assert.equal(await p.locator('#resultsCount').innerText(),rows.length+' negocios');
     assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
