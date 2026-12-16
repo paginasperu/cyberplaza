@@ -1,0 +1,154 @@
+import { chromium } from 'playwright';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
+import { parseCsv } from '../assets/js/csv.js';
+
+const read = path => readFileSync(new URL('../' + path, import.meta.url), 'utf8');
+const origin = 'https://' + read('CNAME').trim();
+const live = process.argv.includes('--live');
+const businesses = parseCsv(read('data/negocios.csv'));
+const today = new Date().toLocaleDateString('sv-SE', { timeZone: 'America/Lima' });
+const promos = parseCsv(read('data/promociones.csv')).filter(p => !p.vigencia_hasta || p.vigencia_hasta >= today);
+const types = { Descuento: 'descuentos', Canje: 'canjes', Sorteo: 'sorteos', Concurso: 'concursos' };
+const bands = { hasta50: [0,50], '50-100': [50,100], '100-200': [100,200], '200+': [200,Infinity] };
+const distinct = (rows,key) => [...new Set(rows.map(row => row[key]).filter(Boolean))];
+const browser = await chromium.launch({ headless: true, ...(process.platform === 'win32' ? { channel: 'chrome' } : {}) });
+
+async function audit(width) {
+  const page = await browser.newPage({ viewport: {width,height:844}, hasTouch: width < 768, isMobile: width < 768 });
+  const errors = [];
+  page.on('pageerror', e => errors.push(e.message));
+  page.setDefaultTimeout(8000);
+  await page.route('**/*', route => {
+    const url = new URL(route.request().url());
+    if (url.origin !== origin) return route.abort();
+    if (live) return route.continue();
+    const path = url.pathname === '/' ? 'index.html' : url.pathname.slice(1);
+    return route.fulfill({ path: fileURLToPath(new URL('../' + path, import.meta.url)) });
+  });
+  const click = s => page.locator(s).first().click();
+  const type = t => click('[data-promo-type="' + t + '"]');
+  const clear = key => click('[data-clear-filter="' + key + '"]');
+  const search = text => page.fill(width < 768 ? '#mobileBusinessSearch' : '#businessSearch', text);
+  const panel = async (id, value) => {
+    await click('#filterToggle');
+    await page.selectOption('#'+id+'Filter',value);
+    await click('#applyFilterDrawer');
+  };
+  const ready = () => page.waitForFunction(() => ['countPromos','countNegocios'].every(id => /^\d+$/.test(document.getElementById(id).textContent)));
+  let view = 'promos', checks = 0;
+  async function check(rows, filters = {}) {
+    const {type,category,price,floor,search} = filters;
+    const expected = Object.keys(filters).sort();
+    const count = expected.filter(k => k !== 'search').length;
+    const state = await page.evaluate(() => ({
+      badge: filterCount.getClientRects().length ? Number(filterCount.textContent) : 0,
+      labels: [...document.querySelectorAll(".active-filter-chip__label")].map(el=>el.textContent),
+      keys: [...document.querySelectorAll('.active-filter-chip [data-clear-filter]')].map(el=>el.dataset.clearFilter).sort(),
+      total: parseInt(resultsCount.textContent), ids: [...document.querySelectorAll('#providerGrid article')].map(card=>{
+        const btn = card.querySelector('[data-detail],[data-promo]');
+        return btn.dataset.detail || btn.dataset.promo;
+      }),
+      current: document.querySelector('[data-promo-type][aria-current="page"]')?.dataset.promoType,
+      category: categoryFilter.value, floor: floorFilter.value, price: precioFilter.value,
+      empty: !!emptyState.getClientRects().length,
+      overflow: document.documentElement.scrollWidth > innerWidth
+    }));
+    const label = width + ' ' + page.url();
+    assert.equal(state.badge,count,label);
+    if(type) assert.ok(state.labels.includes('Tipo: '+type),label);
+    if(category) assert.ok(state.labels.includes('Categoría: '+category),label);
+    if(floor) assert.ok(state.labels.includes(floor === 'Semisótano' ? floor : 'Piso '+floor),label);
+    assert.deepEqual(state.keys,expected,label);
+    assert.equal(state.total,rows.length,label);
+    assert.equal(state.empty,!rows.length,label);
+    assert.equal(state.ids.length,Math.min(12,rows.length),label);
+    assert.equal(new Set(state.ids).size,state.ids.length,label);
+    assert.ok(state.ids.every(id => rows.some(row=>row.id===id)),label);
+    assert.equal(state.overflow,false,label);
+    assert.equal(state.category,category || 'Todos',label);
+    assert.equal(state.floor,floor || 'Todos',label);
+    assert.equal(state.price,price || 'Todos',label);
+    if (view === 'promos') assert.equal(state.current,type || 'Todos',label);
+    const params = new URL(page.url()).searchParams;
+    for (const [k,v] of Object.entries({view,tipo:types[type],cat:category,precio:price,piso:floor,q:search}))
+      assert.equal(params.get(k),v || null,label);
+    checks++;
+  }
+  await page.goto(origin,{waitUntil:'domcontentloaded',timeout:20000}); await ready();
+  async function order(rows,filters={}) {
+    for (const option of await page.locator('#sortSelect option').evaluateAll(list=>list.map(o=>o.value))) {
+      await page.selectOption('#sortSelect',option);
+      await check(rows,filters);
+    }
+  }
+  await check(promos);
+  await order(promos);
+  if (promos.length) {
+    await search(promos[0].titulo);
+    assert.ok(await page.locator('#providerGrid [data-promo="'+promos[0].id+'"]').count());
+    await clear('search'); await check(promos);
+  }
+  for (const kind of Object.keys(types)) {
+    await type(kind); await check(promos.filter(p=>p.tipo===kind),{type:kind});
+    await clear('type'); await check(promos);
+  }
+  await type('Descuento');
+  const discounts = promos.filter(p=>p.tipo==='Descuento');
+  await order(discounts,{type:'Descuento'});
+  for (const [price,[low,high]] of Object.entries(bands)) {
+    await panel('precio',price);
+    await check(discounts.filter(p=>+p.precio_rebajado>low && +p.precio_rebajado<=high),{type:'Descuento',price});
+  }
+  await type('Sorteo'); await check(promos.filter(p=>p.tipo==='Sorteo'),{type:'Sorteo'});
+  await page.goBack(); await check(discounts.filter(p=>+p.precio_rebajado>200),{type:'Descuento',price:'200+'});
+  await clear('price'); await check(discounts,{type:'Descuento'});
+  await clear('all'); await check(promos);
+  for (const category of distinct(promos,'categoria')) {
+    await panel('category',category); await check(promos.filter(p=>p.categoria===category),{category});
+  }
+  if (promos.length) await clear('category');
+  if (discounts.length) {
+    const category = discounts[0].categoria;
+    await type('Descuento'); await panel('category',category); await panel('precio','hasta50');
+    const selected = promos.filter(p=>p.categoria===category);
+    const matches = selected.filter(p=>p.tipo==='Descuento' && +p.precio_rebajado>0 && +p.precio_rebajado<=50);
+    await check(matches,{type:'Descuento',category,price:'hasta50'});
+    await page.reload(); await ready(); await check(matches,{type:'Descuento',category,price:'hasta50'});
+    await clear('type'); await check(selected,{category}); await clear('all');
+  }
+  await type('Canje'); await search('zzsinresultadoszz');
+  await check([],{type:'Canje',search:'zzsinresultadoszz'});
+  if (promos.length) await click('#resetFiltersEmpty'); else await clear('all');
+  await check(promos);
+  await type('Descuento'); await click('#filterToggle'); await click('#resetFilters'); await check(promos);
+  await click('[data-view="negocios"].section-tab'); view='negocios'; await check(businesses);
+  await order(businesses);
+  await search(businesses[0].nombre);
+  assert.ok(await page.locator('#providerGrid [data-detail="'+businesses[0].id+'"]').count());
+  await clear('search'); await check(businesses);
+  for (const category of distinct(businesses,'categoria')) {
+    await panel('category',category); await check(businesses.filter(b=>b.categoria===category),{category});
+  }
+  if (distinct(businesses,'categoria').length) await clear('category');
+  for (const floor of distinct(businesses,'piso')) {
+    await panel('floor',floor); await check(businesses.filter(b=>b.piso===floor),{floor});
+  }
+  const row = businesses.find(b=>b.categoria && b.piso) || businesses.find(b=>b.categoria);
+  if (row) {
+    await click('[data-category="'+row.categoria+'"]');
+    const filters = {category:row.categoria};
+    if (row.piso) { await panel('floor',row.piso); filters.floor=row.piso; }
+    const selected = businesses.filter(b=>b.categoria===row.categoria && (!row.piso || b.piso===row.piso));
+    await page.reload(); await ready(); await check(selected,filters);
+    await search('zzsinresultadoszz'); await check([],{...filters,search:'zzsinresultadoszz'});
+    await clear('search'); await check(selected,filters);
+    if(row.piso) await clear('floor');
+    await clear('all'); await check(businesses);
+  }
+  assert.deepEqual(errors,[]);
+  console.log(origin,width,checks,'OK');
+  await page.close();
+}
+try { await Promise.all([390,1366].map(audit)); } finally { await browser.close(); }
