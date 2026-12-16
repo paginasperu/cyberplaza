@@ -488,7 +488,6 @@ function renderPromoTypes(counts) {
   items.forEach((item) => {
     const total = item.value === "Todos" ? counts.total : (counts.byCategory.get(item.value) || 0);
     const params = new URLSearchParams();
-    params.set("view", "promos");
     if (item.slug) params.set("tipo", item.slug);
     if (state.category !== "Todos") params.set("cat", state.category);
     const query = ui.search.value.trim();
@@ -496,7 +495,7 @@ function renderPromoTypes(counts) {
     if (item.value === "Descuento" && state.promoPrecio !== "Todos") params.set("precio", state.promoPrecio);
 
     const link = document.createElement("a");
-    link.href = `?${params.toString()}`;
+    link.href = params.toString() ? `?${params}` : location.pathname;
     link.className = "category-option category-option--promo-type";
     link.dataset.promoType = item.value;
     link.setAttribute("aria-label", state.loading.promos ? item.label : `${item.label}, ${total} promociones`);
@@ -718,20 +717,22 @@ function viewForUrl(params) {
   if (explicit === "negocios" || explicit === "promos") return explicit;
   if (params.has("promo") || params.has("oferta") || params.has("tipo")) return "promos";
   // Los enlaces de negocios anteriores no indicaban la sección.
-  return ["negocio", "open", "cat", "q", "piso"].some(key => params.has(key)) ? "negocios" : "promos";
+  return ["negocio", "open", "piso"].some(key => params.has(key)) ? "negocios" : "promos";
 }
 
 function syncUrl({ push = false } = {}) {
   const params = new URLSearchParams();
-  params.set("view", state.view);
+  if (state.view === "negocios") params.set("view", "negocios");
   if (state.view === "negocios" && state.floor !== "Todos") params.set("piso", state.floor);
   if (state.category !== "Todos") params.set("cat", state.category);
   if (state.view === "promos" && state.promoTipo !== "Todos") params.set("tipo", promoTypeSlug(state.promoTipo));
   if (state.view === "promos" && state.promoTipo === "Descuento" && state.promoPrecio !== "Todos") params.set("precio", state.promoPrecio);
   const searchQuery = ui.search.value.trim();
   if (searchQuery) params.set("q", searchQuery);
-  if (state.currentBusinessId) params.set("negocio", String(state.currentBusinessId));
-  else if (state.currentPromoId) params.set("oferta", String(state.currentPromoId));
+  if (state.currentBusinessId) {
+    params.set("negocio", String(state.currentBusinessId));
+    if (state.view === "promos" && state.backPromo) params.set("oferta", state.backPromo);
+  } else if (state.currentPromoId) params.set("oferta", String(state.currentPromoId));
   const query = params.toString();
   const url = query ? `?${query}` : location.pathname;
   if (push) history.pushState(null, "", url);
@@ -947,7 +948,8 @@ function handlePopState() {
   const businessId = Number(params.get("negocio") || params.get("open"));
   const profile = businessId ? state.profilesById.get(businessId) : null;
   if (profile) {
-    showBusiness(profile, null, { fromHistory: true });
+    showBusiness(profile, params.get("oferta"), { fromHistory: true });
+    syncUrl();
     return;
   }
 
@@ -955,6 +957,7 @@ function handlePopState() {
   const promo = promoId && state.promos.find((item) => String(item.id) === promoId);
   if (promo) {
     showPromo(promo, null, { fromHistory: true });
+    syncUrl();
     return;
   }
 
@@ -1003,9 +1006,10 @@ function restorePendingDetail() {
   if (!pendingDetail) return;
   const profile = pendingDetail.business && state.profilesById.get(pendingDetail.business);
   const promo = pendingDetail.promo && state.promos.find((item) => item.id === pendingDetail.promo);
-  if (profile || promo) {
+  if (profile || (promo && !pendingDetail.business)) {
+    const backPromo = pendingDetail.promo;
     pendingDetail = null;
-    if (profile) showBusiness(profile);
+    if (profile) showBusiness(profile, backPromo);
     else showPromo(promo);
   }
 }
@@ -1188,7 +1192,8 @@ function bindEvents() {
     const bizTrigger = event.target.closest("[data-business]");
     if (bizTrigger) {
       const profile = state.profilesById.get(Number(bizTrigger.dataset.business));
-      if (profile) showBusiness(profile);
+      const offer = bizTrigger.closest(".d1-pcard")?.querySelector("[data-promo]");
+      if (profile) showBusiness(profile, offer?.dataset.promo);
       return;
     }
 
