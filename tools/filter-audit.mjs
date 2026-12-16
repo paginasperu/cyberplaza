@@ -144,10 +144,10 @@ async function audit(width) {
   await page.goto(origin+'/?view=promos&tipo=sorteos',{waitUntil:'domcontentloaded'}); await ready();
   assert.equal(page.url(),origin+'/?tipo=sorteos');
   await type('Todos'); clean();
-  if (promos.length) {
+  if (await page.locator('#providerGrid [data-business]').count()) {
     const vendorButton = page.locator('#providerGrid [data-business]').first();
     const vendorId = await vendorButton.getAttribute('data-business');
-    const offerId = await page.locator('#providerGrid [data-promo]').first().getAttribute('data-promo');
+    const offerId = await vendorButton.locator('xpath=ancestor::article').locator('[data-promo]').getAttribute('data-promo');
     await vendorButton.click();
     await page.waitForSelector('#modalTitle');
     const vendor = new URL(page.url());
@@ -255,6 +255,46 @@ async function audit(width) {
   await page.keyboard.press('Escape'); await page.waitForSelector('#modalTitle',{state:'hidden'});
   assert.equal(page.url(),origin+'/?view=negocios');
   await click('.section-tab[data-view="promos"]'); clean();
+  async function allCards(rows, key) {
+    const cards = page.locator('#providerGrid article button[data-'+key+']');
+    for (let n=12; n<rows.length; n+=12) {
+      assert.equal(await cards.count(),n);
+      await click('#loadMore');
+    }
+    assert.equal(await page.isVisible('#loadMore'),false);
+    const ids = await cards.evaluateAll((nodes,k) => nodes.map(node=>node.dataset[k]),key);
+    assert.equal(new Set(ids).size,rows.length);
+    assert.deepEqual(ids.sort(),rows.map(row=>row.id).sort());
+    const broken = await page.locator('#providerGrid img').evaluateAll(async imgs => {
+      const failed = new Set();
+      await Promise.all(imgs.map(async img => {
+        img.loading = 'eager';
+        try { await img.decode(); } catch { failed.add(img.src); }
+        if (!img.naturalWidth) failed.add(img.src);
+      }));
+      return [...failed];
+    });
+    assert.deepEqual(broken,[]);
+  }
+  await page.goto(origin+'/',{waitUntil:'domcontentloaded'}); await ready();
+  await allCards(promos,'promo');
+  for (const example of promos.filter(p=>p.ejemplo==='1')) {
+    const btn = page.locator('#providerGrid [data-promo="'+example.id+'"]');
+    const card = btn.locator('xpath=ancestor::article');
+    assert.equal(await card.locator('.d1-pcard-biz').innerText(),'Promoción de ejemplo');
+    assert.equal(await card.locator('[data-business]').count(),0);
+    await btn.click();
+    await page.waitForSelector('#modalTitle');
+    assert.equal(await page.innerText('#modalTitle'),example.titulo);
+    assert.ok((await page.innerText('#modalBody')).includes('no está disponible para compra'));
+    assert.equal(await page.locator('#modalBody [data-business]').count(),0);
+    assert.equal(await page.isVisible('#modalWhatsappBtn'),false);
+    await page.keyboard.press('Escape');
+    await page.waitForSelector('#modalTitle',{state:'hidden'});
+  }
+  await click('.section-tab[data-view="negocios"]');
+  await allCards(businesses,'detail');
+
   assert.deepEqual(errors,[]);
   console.log(origin,width,checks,'OK');
   await page.close();

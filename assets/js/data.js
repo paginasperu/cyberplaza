@@ -91,7 +91,8 @@ function decoratePromo(row) {
 
   return {
     id: String(row.id),
-    profileId: toNumber(row.negocio_id),
+    example: row.ejemplo === "1",
+    profileId: row.ejemplo === "1" ? null : toNumber(row.negocio_id),
     title: row.titulo,
     description: row.descripcion,
     conditions: row.condiciones,
@@ -135,7 +136,7 @@ export function linkPromos(profiles, promos) {
   profiles.forEach((profile) => { profile.promos = []; });
   const profilesById = new Map(profiles.map((profile) => [profile.id, profile]));
   promos.forEach((promo) => {
-    promo.profile = profilesById.get(promo.profileId) || null;
+    promo.profile = promo.example ? null : profilesById.get(promo.profileId) || null;
     if (promo.profile) promo.profile.promos.push(promo);
   });
   return { profiles, promos, profilesById };
