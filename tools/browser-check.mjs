@@ -1,91 +1,165 @@
-import { test, before, after } from 'node:test';
-import assert from 'node:assert/strict';
-import { chromium } from 'playwright';
-import { readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
-import { parseCsv } from '../assets/js/csv.js';
-const read = path => readFileSync(new URL('../'+path, import.meta.url),'utf8');
-const origin='https://'+read('CNAME').trim();
-const live=process.argv.includes('--live');
-const rows=parseCsv(read('data/negocios.csv'));
-const promos=parseCsv(read('data/promociones.csv'));
-let browser;
-before(async()=>{browser=await chromium.launch({headless:true,...(process.platform==='win32'?{channel:'chrome'}:{})})});
-after(async()=>browser.close());
-async function pageFor(run,{width=390}={}) {
-  const page=await browser.newPage({viewport:{width,height:844},isMobile:width<768,hasTouch:width<768});
-  const errors=[];
-  page.on('pageerror',e=>errors.push(e.message));
-  page.setDefaultTimeout(10000);
-  await page.route('**/*',route=>{
-    const u=new URL(route.request().url());
-    if(u.origin!==origin)return route.abort();
-    if(live)return route.continue();
-    return route.fulfill({path:fileURLToPath(new URL('..'+(u.pathname==='/'?'/index.html':u.pathname),import.meta.url))});
+import { chromium } from "playwright";
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { parseCsv } from "../assets/js/csv.js";
+import { fileURLToPath } from "node:url";
+const root = new URL("../", import.meta.url);
+const read = (n) => readFileSync(new URL(n, root), "utf8");
+const origin = "https://" + read("CNAME").trim();
+const live = process.argv.includes("--live");
+const rows = parseCsv(read("data/negocios.csv"));
+const promos = parseCsv(read("data/promociones.csv")).filter(
+  (p) =>
+    p.ejemplo !== "1" &&
+    (!p.vigencia_hasta ||
+      p.vigencia_hasta >=
+        new Date().toLocaleDateString("sv-SE", { timeZone: "America/Lima" })),
+);
+const browser = await chromium.launch({
+  headless: true,
+  ...(process.platform === "win32" ? { channel: "chrome" } : {}),
+  ignoreDefaultArgs: ["--hide-scrollbars"],
+});
+async function run(width) {
+  const p = await browser.newPage({
+    viewport: { width, height: 800 },
+    reducedMotion: "reduce",
   });
-  try {await run(page);assert.deepEqual(errors,[])} finally {await page.close()}
-}
-const go=(page,q='?view=negocios')=>page.goto(origin+'/'+q,{waitUntil:'domcontentloaded'});
-const ready=p=>p.waitForSelector('#providerGrid [data-detail]');
-for (const width of [320,390,767,768,820,1366]){
-  test('Navegación y suscripción a '+width,async()=>pageFor(async p=>{
-    await go(p,'');
-    await p.waitForSelector('#providerGrid article, #emptyState:not(.hidden)');
-    if(!promos.length)assert.equal(await p.locator('#emptyState h3').innerText(),'Próximamente');
-    assert.equal(await p.locator('a[href*="suscribirme"]').count(),3);
-    for (const href of await p.locator('a[href*="suscribirme"]').evaluateAll(els=>els.map(a=>a.href))){
-      const u=new URL(href);
-      assert.equal(u.origin+u.pathname,'https://wa.me/51950141414');
-      assert.ok(u.searchParams.get('text').includes('Cyber Plaza'));
-    }
-    assert.equal(await p.locator('.app-brand-inline').innerText(),'Cyber Plaza');
-    await p.click('[data-view="negocios"].section-tab');await ready(p);
-    assert.equal(await p.locator('#resultsCount').innerText(),rows.length+' negocios');
-    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
-    assert.ok(await p.locator('[data-category] .category-option__name').evaluateAll(labels => {
-      const boxes=labels.map(el=>el.getBoundingClientRect());
-      return boxes.length>1 && boxes.every((box,i)=> !i || box.left>=boxes[i-1].right);
-    }), 'Categorías superpuestas');
-    await p.locator('#providerGrid [data-detail]').first().click();
-    await p.waitForSelector('#modalTitle');await p.keyboard.press('Escape');
-    await p.click('.section-tab[data-view="promos"]');
-    assert.equal(await p.locator('.section-tab[aria-current]').getAttribute('data-view'),'promos');
-  },{width}));
-}
-test('Todas las fichas paginadas y apertura por enlace',async()=>pageFor(async p=>{
-  await go(p,'?negocio=1');await p.waitForSelector('#modalTitle');
-  assert.equal(await p.locator('#modalTitle').innerText(),rows[0].nombre);
-  await p.keyboard.press('Escape');await ready(p);
-  for(let n=12;n<rows.length;n+=12)await p.click('#loadMore');
-  const ids=await p.locator('#providerGrid [data-detail]').evaluateAll(els=>els.map(el=>el.dataset.detail));
-  assert.deepEqual(ids.sort(),rows.map(r=>r.id).sort());
-  assert.equal(await p.isVisible('#loadMore'),false);
-}));
+  const errors = [];
+  p.on("pageerror", (e) => errors.push(e.message));
+  p.setDefaultTimeout(5000);
+  let retry = 0;
+  if (!live)
+    await p.route("**/*", (route) => {
+      const u = new URL(route.request().url());
+      if (u.origin !== origin) return route.abort();
+      if (u.pathname === "/data/negocios.csv" && retry++ === 0)
+        return route.fulfill({ status: 503, body: "" });
+      const file = u.pathname === "/" ? "index.html" : u.pathname.slice(1);
+      return route.fulfill({ path: fileURLToPath(new URL(file, root)) });
+    });
+  const click = (s) => p.locator(s).first().click(),
+    nav = (i) => click("nav button:nth-child(" + i + ")");
+  const count = () => p.locator("#grid button").count();
+  const go = async (path = "/") => {
+    await p.goto(origin + path);
+    await p.waitForSelector("#grid[aria-busy=false]");
+  };
+  await go();
+  assert.equal(await count(), rows.length);
+  if (!live) assert.equal(retry, 2);
+  const ids = () =>
+    p
+      .locator("#grid button")
+      .evaluateAll((ts) => ts.map((t) => t.dataset.id).sort());
+  const expected = (rs) => rs.map((r) => r.id).sort();
+  assert.deepEqual(await ids(), expected(rows));
+  const coords = () =>
+    p
+      .locator("nav svg")
+      .evaluateAll((ts) => ts.map((t) => t.getBoundingClientRect().x));
+  const start = await coords();
+  const checkLayout = async () =>
+    assert.equal(
+      await p.evaluate(
+        () =>
+          document.documentElement.scrollWidth <= innerWidth &&
+          (!post.open || post.scrollWidth <= post.clientWidth),
+      ),
+      true,
+    );
+  await checkLayout();
 
-test('instalación: cancelar, guía, instalar, nueva oferta y pausa explícita', async () => pageFor(async page => {
-  await go(page); await ready(page);
-  const offer = outcome => page.evaluate(result => window.dispatchEvent(Object.assign(
-    new Event('beforeinstallprompt'), { prompt: async () => {}, userChoice: Promise.resolve({ outcome: result }) }
-  )), outcome);
-  await offer('dismissed'); await page.click('#installApp');
-  assert.ok(await page.isVisible('#installBanner'));
-  await page.click('#installApp'); await page.waitForSelector('#installGuide');
-  await page.keyboard.press('Escape');
-  await offer('accepted'); await page.click('#installApp');
-  await page.waitForSelector('#installBanner', { state: 'hidden' });
-  await offer('dismissed'); await page.click('#dismissInstall');
-  assert.ok(await page.evaluate(() => Math.abs(Number(localStorage.getItem('cyberplaza.install.snoozedUntil')) - Date.now() - 2592000000) < 10000));
-  await page.reload(); await ready(page);
-  assert.equal(await page.isVisible('#installBanner'), false);
-}));
-
-test('inicio en Promociones y acceso explícito a Negocios', async () => pageFor(async page => {
-  await go(page, '');
-  await page.waitForSelector('#providerGrid article, #emptyState:not(.hidden)');
-  assert.equal(await page.locator('.section-tab').first().getAttribute('data-view'), 'promos');
-  assert.equal(await page.locator('.section-tab[aria-current="page"]').getAttribute('data-view'), 'promos');
-  await page.locator('.section-tab[data-view="negocios"]').click(); await ready(page);
-  assert.equal(new URL(page.url()).searchParams.get('view'), 'negocios');
-  await page.reload(); await ready(page);
-  assert.equal(await page.locator('.section-tab[aria-current="page"]').getAttribute('data-view'), 'negocios');
-}));
+  assert.ok(
+    await p.locator('meta[property="og:image"]').getAttribute("content"),
+  );
+  assert.ok(await p.locator("link[rel=canonical]").count());
+  assert.equal(
+    await p.locator("#grid img[loading=lazy]").count(),
+    rows.filter((r) => r.foto).length,
+  );
+  await nav(4);
+  assert.equal(await p.locator("#panel strong").count(), 0);
+  assert.match(
+    await p.locator("#panel a").first().getAttribute("href"),
+    /51950141414/,
+  );
+  await click("#install");
+  assert.match(await p.innerText("#panel"), /Instalar/);
+  await p.keyboard.press("Escape");
+  await p.evaluate(() => {
+    const e = new Event("beforeinstallprompt", { cancelable: true });
+    e.prompt = async () => {};
+    e.userChoice = Promise.resolve({ outcome: "dismissed" });
+    dispatchEvent(e);
+  });
+  await nav(4);
+  await click("#install");
+  await nav(4);
+  assert.ok(await p.isVisible("#install"));
+  await p.keyboard.press("Escape");
+  await p.evaluate(() => dispatchEvent(new Event("appinstalled")));
+  await nav(4);
+  assert.ok(!(await p.isVisible("#install")));
+  await p.keyboard.press("Escape");
+  for (const [s, h] of [
+    ["toshib nhddgghgfg", "parciales"],
+    ["toshbia", "similares"],
+    ["laptop toshiba djfj", "parciales"],
+    ["zzzzzzzz", "Sin resultados"],
+    ["SSA-102", ""],
+  ]) {
+    await p.fill("input", s);
+    assert.ok((await p.innerText("#hint")).includes(h));
+    if (h === "Sin resultados") assert.equal(await count(), 0);
+    else assert.ok((await ids()).includes(h ? "117" : "3"));
+  }
+  await nav(1);
+  await p.evaluate(() => scrollTo(0, 900));
+  const y = await p.evaluate(() => scrollY);
+  await p.evaluate(() =>
+    document.elementFromPoint(innerWidth / 2, 300).click(),
+  );
+  await p.waitForSelector("#post[open]");
+  await checkLayout();
+  if (width <= 760) {
+    await p.evaluate(() => (post.scrollTop = post.scrollHeight));
+    await p.waitForSelector("article:nth-child(6)");
+  } else {
+    const url = p.url();
+    await p.keyboard.press("ArrowRight");
+    assert.notEqual(p.url(), url);
+  }
+  await p.keyboard.press("Escape");
+  await p.waitForSelector("#post", { state: "hidden" });
+  assert.equal(await p.evaluate(() => scrollY), y);
+  await go("/?negocio=117");
+  assert.match(
+    await p.locator(".cta").first().getAttribute("href"),
+    /51978529826/,
+  );
+  await click(".offer");
+  await p.waitForURL("**/?promo=5");
+  assert.match(await p.innerText("#post"), /1,449.00/);
+  assert.match(await p.innerText("#post"), /362.25/);
+  assert.match(
+    await p.locator(".cta").first().getAttribute("href"),
+    /51978529826/,
+  );
+  await click("summary");
+  assert.match(await p.innerText("details"), /10210U/);
+  await p.goBack();
+  await p.waitForURL("**/?negocio=117");
+  await p.goForward();
+  await p.waitForURL("**/?promo=5");
+  await go("/?negocio=999999");
+  await p.waitForSelector("#panel[open]");
+  assert.deepEqual(errors, []);
+  console.log("OK interfaz", width);
+  await p.close();
+}
+try {
+  for (const width of [320, 390, 760, 768, 1366]) await run(width);
+} finally {
+  await browser.close();
+}

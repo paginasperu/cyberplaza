@@ -60,6 +60,7 @@ export const toNumber = (value) => {
 };
 
 function decorateProfile(row) {
+  const categories = listValues(row.categoria);
   return {
     id: toNumber(row.id),
     name: row.nombre,
@@ -67,11 +68,14 @@ function decorateProfile(row) {
     unit: row.tienda,
     whatsapp: phoneDigits(row.whatsapp),
     fixed: phoneDigits(row.telefono_fijo),
-    category: row.categoria,
+    categories,
+    category: categories[0] || "",
     type: row.tipo,
     short: row["descripcion_corta"],
     long: row["descripcion_larga"],
-    catalog: row.catalogo,
+    products: listValues(row.productos),
+    services: listValues(row.servicios),
+    brands: listValues(row.marcas),
     keywords: row.busqueda,
     logo: imageUrl(row.logo),
     banner: imageUrl(row.banner),

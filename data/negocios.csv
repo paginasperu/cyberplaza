@@ -1,270 +1,269 @@
-id,nombre,piso,tienda,whatsapp,telefono_fijo,instagram,facebook,tiktok,categoria,tipo,descripcion_corta,descripcion_larga,catalogo,busqueda,logo,banner,web
-1,SEGURIDAD ELECTRONICA MARRUY,Semisótano,SSA-04,,,,,,Sistemas de seguridad,,,,,,data/img/letra-83.svg,data/img/rubro-5.svg,
-2,SERVICIO TÉCNICO,Semisótano,SSA-101,,,,,,Soporte técnico,,,,"Partes y accesorios, Computadoras e impresoras",,data/img/letra-83.svg,data/img/rubro-3.svg,
-3,DR. APPLE,Semisótano,SSA-102,,,,,,Soporte técnico,,,,Computadoras e impresoras,,data/img/letra-68.svg,data/img/rubro-3.svg,
-4,Yaselu,Semisótano,SSA-103,,,,,,Soporte técnico,,,,"Partes y accesorios, Computadoras e impresoras",,data/img/letra-89.svg,data/img/rubro-3.svg,
-5,AFÉNIX TECHNOLOGY,Semisótano,SSA-104-105,,,,,,Sistemas de seguridad,,,,,,data/img/letra-65.svg,data/img/rubro-5.svg,
-6,SERVICIO TÉCNICO,Semisótano,SSA-106,,,,,,Partes y accesorios,,,,Computadoras e impresoras,,data/img/letra-83.svg,data/img/rubro-4.svg,
-7,ANDROID SYSTEM,Semisótano,SSA-107,,,,,,Celulares,,,,Partes y accesorios,,data/img/letra-65.svg,data/img/rubro-2.svg,
-8,Hik Vision,Semisótano,SSA-109,,,,,,Sistemas de seguridad,,,,"Soporte técnico, Partes y accesorios",,data/img/letra-72.svg,data/img/rubro-5.svg,
-9,Umbrellas security store,Semisótano,SSA-110,,,,,,,,,,,,data/img/letra-85.svg,data/img/rubro-0.svg,
-10,BEST SECURITY DEL PERU SAC,Semisótano,SSA-112-113,,,,,,,,,,,,data/img/letra-66.svg,data/img/rubro-0.svg,
-11,MOBILE SHOP,Semisótano,SSA-114,,,,,,Celulares,,,,Partes y accesorios,,data/img/letra-77.svg,data/img/rubro-2.svg,
-12,NEV SERVICIO TÉCNICO,Semisótano,SSA-115,,,,,,Soporte técnico,,,,Partes y accesorios,,data/img/letra-78.svg,data/img/rubro-3.svg,
-13,GT SOLUCIONES,Semisótano,SSA-116,,,,,,Partes y accesorios,,,,,,data/img/letra-71.svg,data/img/rubro-4.svg,
-14,Samybal Tec,Semisótano,SSA-118,,,,,,Soporte técnico,,,,"Partes y accesorios, Computadoras e impresoras",,data/img/letra-83.svg,data/img/rubro-3.svg,
-15,CIMATEC,Semisótano,SSA-119,,,,,,Soporte técnico,,,,Partes y accesorios,,data/img/letra-67.svg,data/img/rubro-3.svg,
-16,ELECTRONICA S&O,Semisótano,SSA-120,,,,,,Celulares,,,,"Soporte técnico, Partes y accesorios",,data/img/letra-69.svg,data/img/rubro-2.svg,
-17,GENWA,Semisótano,SSA-121,,,,,,Computadoras e impresoras,,,,,,data/img/letra-71.svg,data/img/rubro-1.svg,
-18,NEO COPY IMPORT,Semisótano,SSA-123,,,,,,Soporte técnico,,,,"Partes y accesorios, Computadoras e impresoras",,data/img/letra-78.svg,data/img/rubro-3.svg,
-19,GMS,Semisótano,SSA-124,,,,,,Soporte técnico,,,,"Partes y accesorios, Computadoras e impresoras",,data/img/letra-71.svg,data/img/rubro-3.svg,
-20,MIKROTIK HUB CENTER,Semisótano,SSA-125,,,,,,Soporte técnico,,,,,,data/img/letra-77.svg,data/img/rubro-3.svg,
-21,EAC CONSULTING,Semisótano,SSA-126,,,,,,Celulares,,,,"Soporte técnico, Partes y accesorios, Computadoras e impresoras",,data/img/letra-69.svg,data/img/rubro-2.svg,
-22,WORLD DATA,Semisótano,SSA-128,,,,,,Celulares,,,,"Partes y accesorios, Computadoras e impresoras",,data/img/letra-87.svg,data/img/rubro-2.svg,
-23,TEAM TECHNOLOGY,Semisótano,SSA-129,,,,,,Sistemas de seguridad,,,,Partes y accesorios,,data/img/letra-84.svg,data/img/rubro-5.svg,
-24,SMART VISION PERU,Semisótano,SSA-130,,,,,,Sistemas de seguridad,,,,,,data/img/letra-83.svg,data/img/rubro-5.svg,
-25,SOLUCIONES TECNICAS INTEGRALES M&P SAC,Semisótano,SSA-132,,,,,,Sistemas de seguridad,,,,,,data/img/letra-83.svg,data/img/rubro-5.svg,
-26,TECNOMARKET PERÚ,Semisótano,SSA-133,,,,,,Sistemas de seguridad,,,,,,data/img/letra-84.svg,data/img/rubro-5.svg,
-27,FENIXTECH,Semisótano,SSA-134,,,,,,Partes y accesorios,,,,Computadoras e impresoras,,data/img/letra-70.svg,data/img/rubro-4.svg,
-28,Sim & Asesoria E.I.R.L.,Semisótano,SSA-135,,,,,,Soporte técnico,,,,,,data/img/letra-83.svg,data/img/rubro-3.svg,
-29,L&C Compucer,Semisótano,SSA-136,,,,,,Zona gamer,,,,"Partes y accesorios, Computadoras e impresoras",,data/img/letra-76.svg,data/img/rubro-8.svg,
-30,AVILATEC,Semisótano,SSA-137,,,,,,Soporte técnico,,,,,,data/img/letra-65.svg,data/img/rubro-3.svg,
-31,EAC CONSULTING,Semisótano,SSA-140,,,,,,Celulares,,,,"Sistemas de seguridad, Zona gamer, Partes y accesorios, Computadoras e impresoras",,data/img/letra-69.svg,data/img/rubro-2.svg,
-32,PC Huasi,Semisótano,SSA-141,,,,,,Soporte técnico,,,,"Partes y accesorios, Computadoras e impresoras",,data/img/letra-80.svg,data/img/rubro-3.svg,
-33,SEGURIDAD ELECTRÓNICA MARRUY,Semisótano,SSA-142,,,,,,Sistemas de seguridad,,,,,,data/img/letra-83.svg,data/img/rubro-5.svg,
-34,CYBER FIGURAS,Semisótano,SSA-143,,,,,,Partes y accesorios,,,,,,data/img/letra-67.svg,data/img/rubro-4.svg,
-35,SEGO,Semisótano,SSA-144,,,,,,Sistemas de seguridad,,,,,,data/img/letra-83.svg,data/img/rubro-5.svg,
-36,SEGURIDAD ELECTRÓNICA MARRUY,Semisótano,SSA-145-146,,,,,,,,,,,,data/img/letra-83.svg,data/img/rubro-0.svg,
-37,SMART RACK PERU,Semisótano,SSA-147,,,,,,Sistemas de seguridad,,,,,,data/img/letra-83.svg,data/img/rubro-5.svg,
-38,MASKE SECURITY,Semisótano,SSA-149,,,,,,Sistemas de seguridad,,,,,,data/img/letra-77.svg,data/img/rubro-5.svg,
-39,CyberCell,Semisótano,SSA-150,,,,,,Celulares,,,,Partes y accesorios,,data/img/letra-67.svg,data/img/rubro-2.svg,
-40,HIKVISION,Semisótano,SSA-151,,,,,,Sistemas de seguridad,,,,,,data/img/letra-72.svg,data/img/rubro-5.svg,
-41,MEMORY HOUSE,Semisótano,SSA-152,,,,,,Partes y accesorios,,,,,,data/img/letra-77.svg,data/img/rubro-4.svg,
-42,RED SOLUCIONES,Semisótano,SSA-153,,,,,,Soporte técnico,,,,Computadoras e impresoras,,data/img/letra-82.svg,data/img/rubro-3.svg,
-43,JL PRINTER SERVICES,Semisótano,SSA-154,,,,,,Zona gamer,,,,"Soporte técnico, Partes y accesorios, Computadoras e impresoras",,data/img/letra-74.svg,data/img/rubro-8.svg,
-44,Innovación Constante Perú,Semisótano,SSA-155,,,,,,Impresiones,,,,"Soporte técnico, Computadoras e impresoras",,data/img/letra-73.svg,data/img/rubro-6.svg,
-45,RYOSVA,Semisótano,SSA-157,,,,,,Sistemas de seguridad,,,,,,data/img/letra-82.svg,data/img/rubro-5.svg,
-46,TECHNO CELL,Semisótano,SSA-158,,,,,,Celulares,,,,"Soporte técnico, Partes y accesorios",,data/img/letra-84.svg,data/img/rubro-2.svg,
-47,GT Rest,Semisótano,SSA-159,,,,,,Impresiones,,,,Computadoras e impresoras,,data/img/letra-71.svg,data/img/rubro-6.svg,
-48,COMPUNEWS AVILA,Semisótano,SSA-160,,,,,,Partes y accesorios,,,,Computadoras e impresoras,,data/img/letra-67.svg,data/img/rubro-4.svg,
-49,SECURITY SYSTEM YANIMAR,Semisótano,SSA-161,,,,,,Sistemas de seguridad,,,,,,data/img/letra-83.svg,data/img/rubro-5.svg,
-50,COLIMATT / CR COMPUTER,Semisótano,SSA-164,,,,,,Partes y accesorios,,,,Computadoras e impresoras,,data/img/letra-67.svg,data/img/rubro-4.svg,
-51,PC-YA EMPRESARIAL,Semisótano,SSA-165,,,,,,Soporte técnico,,,,"Partes y accesorios, Computadoras e impresoras",,data/img/letra-80.svg,data/img/rubro-3.svg,
-52,PC-YA EMPRESARIAL,Semisótano,SSA-168,,,,,,Soporte técnico,,,,,,data/img/letra-80.svg,data/img/rubro-3.svg,
-53,Deliblu Moviles,Semisótano,SSA-169,,,,,,Celulares,,,,Partes y accesorios,,data/img/letra-68.svg,data/img/rubro-2.svg,
-54,MASKE SECURITY,Semisótano,SSA-170,,,,,,,,,,,,data/img/letra-77.svg,data/img/rubro-0.svg,
-55,L&C COMPUCER SAC,Semisótano,SSA-171,,,,,,Partes y accesorios,,,,Computadoras e impresoras,,data/img/letra-76.svg,data/img/rubro-4.svg,
-56,GIAN SUMINISTROS,Semisótano,SSA-172,,,,,,Partes y accesorios,,,,,,data/img/letra-71.svg,data/img/rubro-4.svg,
-57,INVERSIONES FERVIC SAC,Semisótano,SSA-173,,,,,,Celulares,,,,,,data/img/letra-73.svg,data/img/rubro-2.svg,
-58,JH COMPUTERS,Semisótano,SSA-174,,,,,,Soporte técnico,,,,Computadoras e impresoras,,data/img/letra-74.svg,data/img/rubro-3.svg,
-59,LIONTEC,Semisótano,SSA-175,,,,,,,,,,,,data/img/letra-76.svg,data/img/rubro-0.svg,
-60,BULLS SECURITY PERU EIRL,Semisótano,SSA-176,,,,,,Sistemas de seguridad,,,,,,data/img/letra-66.svg,data/img/rubro-5.svg,
-61,Soluciones Técnicas Integrales,Semisótano,SSA-179,,,,,,Sistemas de seguridad,,,,,,data/img/letra-83.svg,data/img/rubro-5.svg,
-62,OPEN SERVICES SAC,Semisótano,149,,,,,,Computadoras e impresoras,,,,,,data/img/letra-79.svg,data/img/rubro-1.svg,
-63,CREATEC TECNOLOGIA Y SOPORTE,Semisótano,SSB-101,,,,,,Soporte técnico,,,,,,data/img/letra-67.svg,data/img/rubro-3.svg,
-64,TOCNOLOGÍA MÓVIL,Semisótano,SSB-103,,,,,,Celulares,,,,Zona gamer,,data/img/letra-84.svg,data/img/rubro-2.svg,
-65,SERVICIO TÉCNICO,Semisótano,SSB-106,,,,,,Soporte técnico,,,,,,data/img/letra-83.svg,data/img/rubro-3.svg,
-66,DATA LOCK EIRL,Semisótano,SSB-107,,,,,,Soporte técnico,,,,,,data/img/letra-68.svg,data/img/rubro-3.svg,
-67,P&S PRINTER Y SUMINISTROS,Semisótano,SSB-108,,,,,,Soporte técnico,,,,,,data/img/letra-80.svg,data/img/rubro-3.svg,
-68,SERVICIO TÉCNICO,Semisótano,SSB-109,,,,,,Soporte técnico,,,,,,data/img/letra-83.svg,data/img/rubro-3.svg,
-69,J&R GRUPO SERVICIO TÉCNICO,Semisótano,SSB-111,,,,,,Soporte técnico,,,,,,data/img/letra-74.svg,data/img/rubro-3.svg,
-70,GMS,Semisótano,SSB-115,,,,,,Soporte técnico,,,,"Partes y accesorios, Computadoras e impresoras",,data/img/letra-71.svg,data/img/rubro-3.svg,
-71,A&C WORLD COMPUTER GAMER SAC,Semisótano,SSB-116 -117,,,,,,Soporte técnico,,,,"Partes y accesorios, Computadoras e impresoras",,data/img/letra-65.svg,data/img/rubro-3.svg,
-72,DYCAM TECHNOLOGY,Semisótano,SSB-118,,,,,,Soporte técnico,,,,"Partes y accesorios, Computadoras e impresoras",,data/img/letra-68.svg,data/img/rubro-3.svg,
-73,INFOCOM,Semisótano,SSB-120-121,,,,,,Sistemas de seguridad,,,,,,data/img/letra-73.svg,data/img/rubro-5.svg,
-74,ARTEUS,Semisótano,SSB-122,,,,,,Sistemas de seguridad,,,,,,data/img/letra-65.svg,data/img/rubro-5.svg,
-75,MICRO COMPUTER BMR,Semisótano,SSB-123,,,,,,,,,,,,data/img/letra-77.svg,data/img/rubro-0.svg,
-76,M & M ECOMERCE TECNOLOGY,Semisótano,SSB-124,,,,,,Celulares,,,,,,data/img/letra-77.svg,data/img/rubro-2.svg,
-77,MUNDO LAPTOP,Semisótano,SSB-125,,,,,,,,,,,,data/img/letra-77.svg,data/img/rubro-0.svg,
-78,AVANTECH GROUP,Semisótano,SSB-127-128-129,,,,,,Soporte técnico,,,,"Partes y accesorios, Computadoras e impresoras",,data/img/letra-65.svg,data/img/rubro-3.svg,
-79,ENCOM PERÚ,Semisótano,SSB-134,,,,,,Sistemas de seguridad,,,,"Soporte técnico, Computadoras e impresoras",,data/img/letra-69.svg,data/img/rubro-5.svg,
-80,CYBERTECH COMPUTER SERVICE,Semisótano,SSB-135,,,,,,Soporte técnico,,,,Computadoras e impresoras,,data/img/letra-67.svg,data/img/rubro-3.svg,
-81,CENTRO DE ENTRENAMIENTO TECNOLÓGICO,Semisótano,SSB-136,,,,,,Soporte técnico,,,,,,data/img/letra-67.svg,data/img/rubro-3.svg,
-82,DATA LINK,Semisótano,SSB-137,,,,,,Sistemas de seguridad,,,,,,data/img/letra-68.svg,data/img/rubro-5.svg,
-83,PPCS COMPUTER,Semisótano,SSB-139,,,,,,Soporte técnico,,,,Computadoras e impresoras,,data/img/letra-80.svg,data/img/rubro-3.svg,
-84,GRUPO MULTI SERVICIOS,Semisótano,SSB-140,,,,,,Soporte técnico,,,,"Partes y accesorios, Computadoras e impresoras",,data/img/letra-71.svg,data/img/rubro-3.svg,
-85,MAXIMUM,Semisótano,SSB-142,,,,,,,,,,,,data/img/letra-77.svg,data/img/rubro-0.svg,
-86,CYBER FIGURAS,Semisótano,SSB-143,,,,,,Partes y accesorios,,,,,,data/img/letra-67.svg,data/img/rubro-4.svg,
-87,L&T COLOR PRINT,Semisótano,SSB-144,,,,,,Diseño gráfico,,,,"Soporte técnico, Computadoras e impresoras",,data/img/letra-76.svg,data/img/rubro-7.svg,
-88,MAPTECH,Semisótano,SSB-146,,,,,,,,,,,,data/img/letra-77.svg,data/img/rubro-0.svg,
-89,ALERTA PERU PROYECTOS,Semisótano,SSB-150,,,,,,Sistemas de seguridad,,,,,,data/img/letra-65.svg,data/img/rubro-5.svg,
-90,EQUIPOS DE COMPUTO,Semisótano,SSB-152,,,,,,Soporte técnico,,,,Partes y accesorios,,data/img/letra-69.svg,data/img/rubro-3.svg,
-91,IMPACTO,Semisótano,SSB-154 - 155,,,,,,Soporte técnico,,,,"Partes y accesorios, Computadoras e impresoras",,data/img/letra-73.svg,data/img/rubro-3.svg,
-92,BYTESCOM,Semisótano,SSB-157,,,,,,Soporte técnico,,,,"Partes y accesorios, Computadoras e impresoras",,data/img/letra-66.svg,data/img/rubro-3.svg,
-93,DAMIREX IMPORT,Semisótano,SSB-158,,,,,,,,,,,,data/img/letra-68.svg,data/img/rubro-0.svg,
-94,EAC CONSULTING,Semisótano,SSB-159,,,,,,Celulares,,,,"Sistemas de seguridad, Zona gamer, Partes y accesorios, Computadoras e impresoras",,data/img/letra-69.svg,data/img/rubro-2.svg,
-95,SECUTRONIC DEL PERU,Semisótano,SSB-164,,,,,,Sistemas de seguridad,,,,,,data/img/letra-83.svg,data/img/rubro-5.svg,
-96,ARTEUS,Semisótano,SSB-165,,,,,,Sistemas de seguridad,,,,,,data/img/letra-65.svg,data/img/rubro-5.svg,
-97,SERVICIO TÉCNICO,Semisótano,SSB-166,,,,,,Soporte técnico,,,,,,data/img/letra-83.svg,data/img/rubro-3.svg,
-98,ALARMAX SECURITY DEL PERU,Semisótano,SSB-167,,,,,,Sistemas de seguridad,,,,,,data/img/letra-65.svg,data/img/rubro-5.svg,
-99,GRUPO CYBERHOUSE,1,164-141,,,,,,Zona gamer,,,,,,data/img/letra-71.svg,data/img/rubro-8.svg,
-100,PC-YA STORE,1,1A-101,,,,,,Zona gamer,,,,"Soporte técnico, Computadoras e impresoras",,data/img/letra-80.svg,data/img/rubro-8.svg,
-101,COLOR PERU,1,1A-102,,,,,,Soporte técnico,,,,,,data/img/letra-67.svg,data/img/rubro-3.svg,
-102,GM&G SYSTEM,1,1A-103,,,,,,Soporte técnico,,,,Computadoras e impresoras,,data/img/letra-71.svg,data/img/rubro-3.svg,
-103,PC-YA,1,1A-104,,,,,,Soporte técnico,,,,Computadoras e impresoras,,data/img/letra-80.svg,data/img/rubro-3.svg,
-104,Distribuidora Muñoz,1,1A-106,,,,,,,,,,,,data/img/letra-68.svg,data/img/rubro-0.svg,
-105,GAMING WORLD,1,1A-108,,,,,,,,,,,,data/img/letra-71.svg,data/img/rubro-0.svg,
-106,TECHNOLOGY COMPUTERS,1,1A-109,,,,,,Computadoras e impresoras,,,,,,data/img/letra-84.svg,data/img/rubro-1.svg,
-107,MS&R,1,1A-111,,,,,,Computadoras e impresoras,,,,,,data/img/letra-77.svg,data/img/rubro-1.svg,
-108,WORLD DATA,1,1A-112,,,,,,Partes y accesorios,,,,,,data/img/letra-87.svg,data/img/rubro-4.svg,
-109,Vega.com,1,1A-113,,,,,,,,,,,,data/img/letra-86.svg,data/img/rubro-0.svg,
-110,HC GAMING,1,1A-114,,,,,,Soporte técnico,,,,"Partes y accesorios, Computadoras e impresoras",,data/img/letra-72.svg,data/img/rubro-3.svg,
-111,Abdi Store,1,1A-115,,,,,,Partes y accesorios,,,,Computadoras e impresoras,,data/img/letra-65.svg,data/img/rubro-4.svg,
-112,TECNOPORTATILES SALAZAR,1,1A-117,,,,,,Computadoras e impresoras,,,,,,data/img/letra-84.svg,data/img/rubro-1.svg,
-113,GRUPO MULTI SERVICIOS,1,1A-119,,,,,,Soporte técnico,,,,Partes y accesorios,,data/img/letra-71.svg,data/img/rubro-3.svg,
-114,GADGET STORE,1,1A-120,,,,,,Soporte técnico,,,,"Partes y accesorios, Computadoras e impresoras",,data/img/letra-71.svg,data/img/rubro-3.svg,
-115,INFOTEC,1,1A-122,,,,,,Computadoras e impresoras,,,,,,data/img/letra-73.svg,data/img/rubro-1.svg,
-116,Vega.com,1,1A-123,,,,,,Computadoras e impresoras,,,,,,data/img/letra-86.svg,data/img/rubro-1.svg,
-117,R&M Portátiles,1,1A-124,51978529826,014314655,,,,Computadoras e impresoras,,,,,,data/img/rym-logo.png,data/img/laptop.jpg,https://www.rymportatiles.com.pe/
-118,compulaptops,1,1A-126,,,,,,Computadoras e impresoras,,,,,,data/img/letra-67.svg,data/img/rubro-1.svg,
-119,MATT COMPUTERS,1,1A-127,,,,,,,,,,,,data/img/letra-77.svg,data/img/rubro-0.svg,
-120,Tecnologia Gamers,1,1A-128,,,,,,Zona gamer,,,,Computadoras e impresoras,,data/img/letra-84.svg,data/img/rubro-8.svg,
-121,COMPULENIN,1,1A-129,,,,,,Computadoras e impresoras,,,,,,data/img/letra-67.svg,data/img/rubro-1.svg,
-122,KOBY INVERSIONES,1,1A-130,,,,,,,,,,,,data/img/letra-75.svg,data/img/rubro-0.svg,
-123,VEGAS PORTATILES,1,1A-131,,,,,,Computadoras e impresoras,,,,,,data/img/letra-86.svg,data/img/rubro-1.svg,
-124,D´TECK STORE,1,1A-132,,,,,,Computadoras e impresoras,,,,,,data/img/letra-68.svg,data/img/rubro-1.svg,
-125,PRINTONER PERU,1,1A-133,,,,,,Partes y accesorios,,,,Computadoras e impresoras,,data/img/letra-80.svg,data/img/rubro-4.svg,
-126,R&M PORTATILES,1,1A-134,,,,,,Partes y accesorios,,,,Computadoras e impresoras,,data/img/letra-82.svg,data/img/rubro-4.svg,
-127,VISUAL STORE,1,1A-135,,,,,,Partes y accesorios,,,,Computadoras e impresoras,,data/img/letra-86.svg,data/img/rubro-4.svg,
-128,HC GAMING,1,1A-136,,,,,,Soporte técnico,,,,"Partes y accesorios, Computadoras e impresoras",,data/img/letra-72.svg,data/img/rubro-3.svg,
-129,Mundo Negocios,1,1A-138,,,,,,,,,,,,data/img/letra-77.svg,data/img/rubro-0.svg,
-130,COPIER MARKET,1,1A-139,,,,,,Partes y accesorios,,,,Computadoras e impresoras,,data/img/letra-67.svg,data/img/rubro-4.svg,
-131,J&S NEGOCIOS INFORMATICOS,1,1A-140,,,,,,,,,,,,data/img/letra-74.svg,data/img/rubro-0.svg,
-132,PC online,1,1A-142,,,,,,Partes y accesorios,,,,Computadoras e impresoras,,data/img/letra-80.svg,data/img/rubro-4.svg,
-133,JMAR,1,1A-143,,,,,,Celulares,,,,"Soporte técnico, Partes y accesorios, Computadoras e impresoras",,data/img/letra-74.svg,data/img/rubro-2.svg,
-134,AREA 51,1,1A-144,,,,,,Zona gamer,,,,"Soporte técnico, Partes y accesorios, Computadoras e impresoras",,data/img/letra-65.svg,data/img/rubro-8.svg,
-135,SERVICIO TECNICO 1A-145,1,1A-145,,,,,,Soporte técnico,,,,Partes y accesorios,,data/img/letra-83.svg,data/img/rubro-3.svg,
-136,SALDAÑA CYBER,1,1A-146,,,,,,Computadoras e impresoras,,,,,,data/img/letra-83.svg,data/img/rubro-1.svg,
-137,TECMANIA,1,1A-148,,,,,,,,,,,,data/img/letra-84.svg,data/img/rubro-0.svg,
-138,CENTER 7 PERU,1,1A-149,,,,,,,,,,,,data/img/letra-67.svg,data/img/rubro-0.svg,
-139,A&K,1,1A-150,,,,,,Soporte técnico,,,,Partes y accesorios,,data/img/letra-65.svg,data/img/rubro-3.svg,
-140,GAMING STRIX,1,1A-151,,,,,,Zona gamer,,,,,,data/img/letra-71.svg,data/img/rubro-8.svg,
-141,Gaming World,1,1A-152-153,,,,,,Zona gamer,,,,Computadoras e impresoras,,data/img/letra-71.svg,data/img/rubro-8.svg,
-142,DAMIREX IMPORT,1,1A-154,,,,,,Soporte técnico,,,,Computadoras e impresoras,,data/img/letra-68.svg,data/img/rubro-3.svg,
-143,PC SYSTEM,1,1A-158,,,,,,Soporte técnico,,,,Computadoras e impresoras,,data/img/letra-80.svg,data/img/rubro-3.svg,
-144,DATA SERVICE,1,1A-159,,,,,,Sistemas de seguridad,,,,"Zona gamer, Partes y accesorios, Computadoras e impresoras",,data/img/letra-68.svg,data/img/rubro-5.svg,
-145,GRUPO SYSTECH,1,1A-160,,,,,,Sistemas de seguridad,,,,"Soporte técnico, Partes y accesorios, Computadoras e impresoras",,data/img/letra-71.svg,data/img/rubro-5.svg,
-146,Imteck,1,1A-161,,,,,,Partes y accesorios,,,,Computadoras e impresoras,,data/img/letra-73.svg,data/img/rubro-4.svg,
-147,ELECTRONETWORK,1,1A-162,,,,,,Sistemas de seguridad,,,,"Soporte técnico, Partes y accesorios",,data/img/letra-69.svg,data/img/rubro-5.svg,
-148,PC SYSTEM,1,1A-163,,,,,,Soporte técnico,,,,,,data/img/letra-80.svg,data/img/rubro-3.svg,
-149,Pc City,1,1A-165,,,,,,Computadoras e impresoras,,,,,,data/img/letra-80.svg,data/img/rubro-1.svg,
-150,Dasmitec,1,1A-166-167,,,,,,Impresiones,,,,"Zona gamer, Partes y accesorios, Computadoras e impresoras",,data/img/letra-68.svg,data/img/rubro-6.svg,
-151,CIBERTCOPY,1,1A-168,,,,,,Impresiones,,,,,,data/img/letra-67.svg,data/img/rubro-6.svg,
-152,S&0 ELECTRONICA,1,1A-169,,,,,,Soporte técnico,,,,Computadoras e impresoras,,data/img/letra-83.svg,data/img/rubro-3.svg,
-153,GRUPO SYSTECH,1,1A-170,,,,,,Sistemas de seguridad,,,,"Soporte técnico, Partes y accesorios, Computadoras e impresoras",,data/img/letra-71.svg,data/img/rubro-5.svg,
-154,DATAPLUS,1,1A-171,,,,,,Partes y accesorios,,,,Computadoras e impresoras,,data/img/letra-68.svg,data/img/rubro-4.svg,
-155,PC CUNZA,1,1A-172,,,,,,Diseño gráfico,,,,"Impresiones, Celulares, Sistemas de seguridad, Partes y accesorios, Computadoras e impresoras",,data/img/letra-80.svg,data/img/rubro-7.svg,
-156,AMAL TEC,1,1A-173,,,,,,,,,,,,data/img/letra-65.svg,data/img/rubro-0.svg,
-157,MSI,1,1A-175-176,,,,,,Zona gamer,,,,"Partes y accesorios, Computadoras e impresoras",,data/img/letra-77.svg,data/img/rubro-8.svg,
-158,GRUPO COMPUTEL,1,1A-178-179,,,,,,Computadoras e impresoras,,,,,,data/img/letra-71.svg,data/img/rubro-1.svg,
-159,RED SOLUCIONES,1,K-1041-B,,,,,,Computadoras e impresoras,,,,,,data/img/letra-82.svg,data/img/rubro-1.svg,
-160,NETWORKING AND SOFTWARE SOLUTIONS,1,1B-101,,,,,,Soporte técnico,,,,"Partes y accesorios, Computadoras e impresoras",,data/img/letra-78.svg,data/img/rubro-3.svg,
-161,M&V COMPUDEST,1,1B-102,,,,,,Soporte técnico,,,,Computadoras e impresoras,,data/img/letra-77.svg,data/img/rubro-3.svg,
-162,GAMING WORLD,1,1B-105,,,,,,,,,,,,data/img/letra-71.svg,data/img/rubro-0.svg,
-163,INFOTEL SOLUCIONES,1,1B-107,,,,,,Soporte técnico,,,,,,data/img/letra-73.svg,data/img/rubro-3.svg,
-164,J&D TECNOLOGY,1,1B-108,,,,,,,,,,,,data/img/letra-74.svg,data/img/rubro-0.svg,
-165,GOVATECH,1,1B-110,,,,,,Soporte técnico,,,,Partes y accesorios,,data/img/letra-71.svg,data/img/rubro-3.svg,
-166,DLL CORPORATION,1,1B-112-113,,,,,,Partes y accesorios,,,,Computadoras e impresoras,,data/img/letra-68.svg,data/img/rubro-4.svg,
-167,J&D TECHNOLOGY,1,1B-115,,,,,,Soporte técnico,,,,"Partes y accesorios, Computadoras e impresoras",,data/img/letra-74.svg,data/img/rubro-3.svg,
-168,M&V COMPUDEST,1,1B-117,,,,,,Soporte técnico,,,,Computadoras e impresoras,,data/img/letra-77.svg,data/img/rubro-3.svg,
-169,LAHUANI SAC,1,1B-118,,,,,,Soporte técnico,,,,"Partes y accesorios, Computadoras e impresoras",,data/img/letra-76.svg,data/img/rubro-3.svg,
-170,LAIVA,1,1B-119,,,,,,,,,,,,data/img/letra-76.svg,data/img/rubro-0.svg,
-171,ABDI STORE,1,1B-121,,,,,,Soporte técnico,,,,Computadoras e impresoras,,data/img/letra-65.svg,data/img/rubro-3.svg,
-172,JIGA SUMINISTROS,1,1B-124,,,,,,Soporte técnico,,,,Partes y accesorios,,data/img/letra-74.svg,data/img/rubro-3.svg,
-173,XIOYAM PORTATILES,1,1B-125,,,,,,,,,,,,data/img/letra-88.svg,data/img/rubro-0.svg,
-174,CIBERTRONICK,1,1B-126,,,,,,Soporte técnico,,,,,,data/img/letra-67.svg,data/img/rubro-3.svg,
-175,SM SYSTEMS,1,1B-127,,,,,,,,,,,,data/img/letra-83.svg,data/img/rubro-0.svg,
-176,EURO SYSTEM,1,1B-128,,,,,,Computadoras e impresoras,,,,,,data/img/letra-69.svg,data/img/rubro-1.svg,
-177,MAGIC FIRE,1,1B-129,,,,,,Zona gamer,,,,Computadoras e impresoras,,data/img/letra-77.svg,data/img/rubro-8.svg,
-178,MAGIC CENTER,1,1B-130,,,,,,,,,,,,data/img/letra-77.svg,data/img/rubro-0.svg,
-179,CORPORACION MAXSYSTEM,1,1B-132,,,,,,Sistemas de seguridad,,,,"Zona gamer, Soporte técnico, Computadoras e impresoras",,data/img/letra-67.svg,data/img/rubro-5.svg,
-180,EAGLE GAMING PERU,1,1B-133-134,,,,,,Zona gamer,,,,"Partes y accesorios, Computadoras e impresoras",,data/img/letra-69.svg,data/img/rubro-8.svg,
-181,Comsitec,1,1B-138-139,,,,,,Partes y accesorios,,,,Computadoras e impresoras,,data/img/letra-67.svg,data/img/rubro-4.svg,
-182,QHUANTUM TECHNOLOGY & SERVICES,1,1B-140,,,,,,,,,,,,data/img/letra-81.svg,data/img/rubro-0.svg,
-183,DIBUPERU,1,1B-141,,,,,,Soporte técnico,,,,"Partes y accesorios, Computadoras e impresoras",,data/img/letra-68.svg,data/img/rubro-3.svg,
-184,TECHNOLOGY FES,1,1B-142,,,,,,Zona gamer,,,,"Soporte técnico, Partes y accesorios, Computadoras e impresoras",,data/img/letra-84.svg,data/img/rubro-8.svg,
-185,Avilatec,1,1B-143,,,,,,Soporte técnico,,,,"Partes y accesorios, Computadoras e impresoras",,data/img/letra-65.svg,data/img/rubro-3.svg,
-186,BYHOTECH,1,1B-144,,,,,,Zona gamer,,,,"Partes y accesorios, Computadoras e impresoras",,data/img/letra-66.svg,data/img/rubro-8.svg,
-187,COMPU-H,1,1B-147,,,,,,Soporte técnico,,,,Partes y accesorios,,data/img/letra-67.svg,data/img/rubro-3.svg,
-188,PACISHOP,1,1B-148,,,,,,Zona gamer,,,,"Soporte técnico, Computadoras e impresoras",,data/img/letra-80.svg,data/img/rubro-8.svg,
-189,SERVICIO TECNICO,1,1B-149,,,,,,Soporte técnico,,,,,,data/img/letra-83.svg,data/img/rubro-3.svg,
-190,GRUPO CENTRO TECNOLOGICO,1,1B-150,,,,,,Zona gamer,,,,"Soporte técnico, Partes y accesorios, Computadoras e impresoras",,data/img/letra-71.svg,data/img/rubro-8.svg,
-191,PAMAS,1,1B-151,,,,,,Partes y accesorios,,,,Computadoras e impresoras,,data/img/letra-80.svg,data/img/rubro-4.svg,
-192,HARD TECH SOLUTIOINS,1,1B-152,,,,,,Zona gamer,,,,"Soporte técnico, Computadoras e impresoras",,data/img/letra-72.svg,data/img/rubro-8.svg,
-193,CUBATEC,1,1B-154,,,,,,Partes y accesorios,,,,Computadoras e impresoras,,data/img/letra-67.svg,data/img/rubro-4.svg,
-194,RV SERVITEIN,1,1B-155,,,,,,Soporte técnico,,,,,,data/img/letra-82.svg,data/img/rubro-3.svg,
-195,GRUPO VILLA,1,1B-156-167,,,,,,,,,,,,data/img/letra-71.svg,data/img/rubro-0.svg,
-196,COMPUTER TECHNOLOGY,1,1B-157,,,,,,,,,,,,data/img/letra-67.svg,data/img/rubro-0.svg,
-197,THINKPRO TECHNOLOGY,1,1B-162,,,,,,Soporte técnico,,,,Partes y accesorios,,data/img/letra-84.svg,data/img/rubro-3.svg,
-198,GRUPO 3D TI,1,1B-163,,,,,,Zona gamer,,,,"Soporte técnico, Partes y accesorios, Computadoras e impresoras",,data/img/letra-71.svg,data/img/rubro-8.svg,
-199,PAMAS,1,1B-165-166,,,,,,Partes y accesorios,,,,Computadoras e impresoras,,data/img/letra-80.svg,data/img/rubro-4.svg,
-200,Grupo Villa,1,1B-167,,,,,,Celulares,,,,"Soporte técnico, Partes y accesorios, Computadoras e impresoras",,data/img/letra-71.svg,data/img/rubro-2.svg,
-201,GROUP SELECT zIsac,1,1B-168,,,,,,Soporte técnico,,,,Partes y accesorios,,data/img/letra-71.svg,data/img/rubro-3.svg,
-202,COOL MARK,1,1B-171,,,,,,Partes y accesorios,,,,,,data/img/letra-67.svg,data/img/rubro-4.svg,
-203,A&E SERVITECH,1,1B-172,,,,,,,,,,,,data/img/letra-65.svg,data/img/rubro-0.svg,
-204,R&M PORTATILES,1,1B-174,,,,,,Computadoras e impresoras,,,,,,data/img/letra-82.svg,data/img/rubro-1.svg,
-205,TECHNO CELL,1,1B-176,,,,,,,,,,,,data/img/letra-84.svg,data/img/rubro-0.svg,
-206,AMA GROUP,1,1B-178,,,,,,Soporte técnico,,,,Partes y accesorios,,data/img/letra-65.svg,data/img/rubro-3.svg,
-207,CGS COMPUTER,2,2A-101-102,,,,,,Computadoras e impresoras,,,,,,data/img/letra-67.svg,data/img/rubro-1.svg,
-208,DATA STORE,2,2A-105,,,,,,Partes y accesorios,,,,Computadoras e impresoras,,data/img/letra-68.svg,data/img/rubro-4.svg,
-209,SCOYSER,2,2A-109,,,,,,Computadoras e impresoras,,,,,,data/img/letra-83.svg,data/img/rubro-1.svg,
-210,DANGECY,2,2A-115,,,,,,Diseño gráfico,,,,Impresiones,,data/img/letra-68.svg,data/img/rubro-7.svg,
-211,ALLIN PRINT,2,2A-119,,,,,,Diseño gráfico,,,,Impresiones,,data/img/letra-65.svg,data/img/rubro-7.svg,
-212,PARADA GAMER,2,2A-125,,,,,,Zona gamer,,,,"Soporte técnico, Partes y accesorios, Computadoras e impresoras",,data/img/letra-80.svg,data/img/rubro-8.svg,
-213,ESE SOLUCIONES EFECTIVAS,2,2A-126,,,,,,Impresiones,,,,,,data/img/letra-69.svg,data/img/rubro-6.svg,
-214,EM SOLUTIONS PERU,2,2A-127,,,,,,Zona gamer,,,,,,data/img/letra-69.svg,data/img/rubro-8.svg,
-215,COMPUNAR,2,2A-129,,,,,,Soporte técnico,,,,"Partes y accesorios, Computadoras e impresoras",,data/img/letra-67.svg,data/img/rubro-3.svg,
-216,RED SOLUCIONES,2,2A-130,,,,,,Computadoras e impresoras,,,,,,data/img/letra-82.svg,data/img/rubro-1.svg,
-217,ESE,2,2A-133,,,,,,Impresiones,,,,,,data/img/letra-69.svg,data/img/rubro-6.svg,
-218,CORPORACION AMAO,2,2A-134,,,,,,Soporte técnico,,,,,,data/img/letra-67.svg,data/img/rubro-3.svg,
-219,IMPORTACIONES PEÑALOPEZ,2,2A-135,,,,,,Partes y accesorios,,,,,,data/img/letra-73.svg,data/img/rubro-4.svg,
-220,TARGET COMPUTERS IMPORTACIONES,2,2A-136,,,,,,,,,,,,data/img/letra-84.svg,data/img/rubro-0.svg,
-221,IDEAS & COLORGRAF,2,2A-139,,,,,,Impresiones,,,,,,data/img/letra-73.svg,data/img/rubro-6.svg,
-222,HCP,2,2A-141,,,,,,Impresiones,,,,Partes y accesorios,,data/img/letra-72.svg,data/img/rubro-6.svg,
-223,HYL SERVICE,2,2A-146,,,,,,Soporte técnico,,,,"Partes y accesorios, Computadoras e impresoras",,data/img/letra-72.svg,data/img/rubro-3.svg,
-224,GSP IMPORT,2,2A-150,,,,,,Computadoras e impresoras,,,,,,data/img/letra-71.svg,data/img/rubro-1.svg,
-225,ECONOLAPTOP,2,2A-151,,,,,,Computadoras e impresoras,,,,,,data/img/letra-69.svg,data/img/rubro-1.svg,
-226,GRAFICA VALVERDE,2,2A-159,,,,,,Diseño gráfico,,,,Impresiones,,data/img/letra-71.svg,data/img/rubro-7.svg,
-227,GRUPO SYSTECH PERU,2,2A-160,,,,,,Zona gamer,,,,"Soporte técnico, Partes y accesorios, Computadoras e impresoras",,data/img/letra-71.svg,data/img/rubro-8.svg,
-228,CGS COMPUTER,2,2A-169-170,,,,,,Computadoras e impresoras,,,,,,data/img/letra-67.svg,data/img/rubro-1.svg,
-229,AREA 51,2,2A-177,,,,,,Zona gamer,,,,"Soporte técnico, Partes y accesorios, Computadoras e impresoras",,data/img/letra-65.svg,data/img/rubro-8.svg,
-230,MUNDO DE LAS LAPTOPS,2,2B-101,,,,,,Computadoras e impresoras,,,,,,data/img/letra-77.svg,data/img/rubro-1.svg,
-231,JMP SOLUCIONES,2,2B-102,,,,,,Zona gamer,,,,"Soporte técnico, Partes y accesorios, Computadoras e impresoras",,data/img/letra-74.svg,data/img/rubro-8.svg,
-232,PORTATILES Y REDES,2,2B-103,,,,,,Partes y accesorios,,,,,,data/img/letra-80.svg,data/img/rubro-4.svg,
-233,SERVITEL LAPCOM,2,2B-106,,,,,,Zona gamer,,,,"Soporte técnico, Computadoras e impresoras",,data/img/letra-83.svg,data/img/rubro-8.svg,
-234,FRANKTEC,2,2B-112,,,,,,Computadoras e impresoras,,,,,,data/img/letra-70.svg,data/img/rubro-1.svg,
-235,SMARTPHONES PLACE,2,2B-114,,,,,,Celulares,,,,,,data/img/letra-83.svg,data/img/rubro-2.svg,
-236,GAMERS TECHNOLOGY,2,2B-117,,,,,,Zona gamer,,,,"Soporte técnico, Computadoras e impresoras",,data/img/letra-71.svg,data/img/rubro-8.svg,
-237,MM STORE,2,2B-126,,,,,,Zona gamer,,,,Partes y accesorios,,data/img/letra-77.svg,data/img/rubro-8.svg,
-238,NEMILANDIA,2,2B-129,,,,,,Soporte técnico,,,,,,data/img/letra-78.svg,data/img/rubro-3.svg,
-239,COMPUTER ARMY,2,2B-130-131,,,,,,Zona gamer,,,,"Partes y accesorios, Computadoras e impresoras",,data/img/letra-67.svg,data/img/rubro-8.svg,
-240,ML PHOTOBOOK,2,2B-132,,,,,,Impresiones,,,,,,data/img/letra-77.svg,data/img/rubro-6.svg,
-241,CARGADORES NOTEBOOKS PERU,2,2B-134,,,,,,Partes y accesorios,,,,,,data/img/letra-67.svg,data/img/rubro-4.svg,
-242,EXSUS & LJS,2,2B-136,,,,,,Soporte técnico,,,,Computadoras e impresoras,,data/img/letra-69.svg,data/img/rubro-3.svg,
-243,LA BRUJA STORE,2,2B-140,,,,,,Computadoras e impresoras,,,,,,data/img/letra-76.svg,data/img/rubro-1.svg,
-244,KEA GAMER STORE,2,2B-141,,,,,,Computadoras e impresoras,,,,,,data/img/letra-75.svg,data/img/rubro-1.svg,
-245,TESIS MOTIVACION,2,2B-143,,,,,,,,,,,,data/img/letra-84.svg,data/img/rubro-0.svg,
-246,LAPTOP EVOLUTION,2,2B-144,,,,,,Soporte técnico,,,,Partes y accesorios,,data/img/letra-76.svg,data/img/rubro-3.svg,
-247,PRAVTEC,2,2B-145,,,,,,Soporte técnico,,,,"Partes y accesorios, Computadoras e impresoras",,data/img/letra-80.svg,data/img/rubro-3.svg,
-248,ACTIVAR,2,2B-146,,,,,,,,,,,,data/img/letra-65.svg,data/img/rubro-0.svg,
-249,COMPUTER CORPORACION,2,2B-147,,,,,,Zona gamer,,,,"Soporte técnico, Partes y accesorios, Computadoras e impresoras",,data/img/letra-67.svg,data/img/rubro-8.svg,
-250,TOP SECURITY PERU,2,2B-148,,,,,,Sistemas de seguridad,,,,"Soporte técnico, Partes y accesorios",,data/img/letra-84.svg,data/img/rubro-5.svg,
-251,GRACIAS & COLOR,2,2B-149,,,,,,,,,,,,data/img/letra-71.svg,data/img/rubro-0.svg,
-252,INKTEC,2,2B-150,,,,,,Partes y accesorios,,,,Computadoras e impresoras,,data/img/letra-73.svg,data/img/rubro-4.svg,
-253,M&M ARTEC,2,2B-151,,,,,,Soporte técnico,,,,"Partes y accesorios, Computadoras e impresoras",,data/img/letra-77.svg,data/img/rubro-3.svg,
-254,RYDDICK,2,2B-152,,,,,,,,,,,,data/img/letra-82.svg,data/img/rubro-0.svg,
-255,INVERSIONES DARFABI,2,2B-153,,,,,,,,,,,,data/img/letra-73.svg,data/img/rubro-0.svg,
-256,BOBLINE,2,2B-156,,,,,,Partes y accesorios,,,,Computadoras e impresoras,,data/img/letra-66.svg,data/img/rubro-4.svg,
-257,M&M ARTEC,2,2B-158,,,,,,,,,,,,data/img/letra-77.svg,data/img/rubro-0.svg,
-258,COMPUTER CORPORACION,2,2B-163,,,,,,Zona gamer,,,,"Soporte técnico, Partes y accesorios, Computadoras e impresoras",,data/img/letra-67.svg,data/img/rubro-8.svg,
-259,VT SAC,2,2B-166,,,,,,,,,,,,data/img/letra-86.svg,data/img/rubro-0.svg,
-260,GRUPO M&L,2,2B-174,,,,,,Soporte técnico,,,,"Partes y accesorios, Computadoras e impresoras",,data/img/letra-71.svg,data/img/rubro-3.svg,
-261,HYPROX,2,2B-175,,,,,,Soporte técnico,,,,Computadoras e impresoras,,data/img/letra-72.svg,data/img/rubro-3.svg,
-262,M&M ARTEC,2,2B-176,,,,,,,,,,,,data/img/letra-77.svg,data/img/rubro-0.svg,
-263,WALVERS COMPUTER,2,2B-178,,,,,,,,,,,,data/img/letra-87.svg,data/img/rubro-0.svg,
-264,C&C COMPUTER,2,2B-179,,,,,,,,,,,,data/img/letra-67.svg,data/img/rubro-0.svg,
-265,FITFLOW RETAIL,3,3A-108,,,,,,Sistemas de seguridad,,,,,,data/img/letra-70.svg,data/img/rubro-5.svg,
-266,WORLDCOIN,3,3A-115,,,,,,,,,,,,data/img/letra-87.svg,data/img/rubro-0.svg,
-267,CELULARES PERU SMART,3,3B-107,,,,,,Celulares,,,,Computadoras e impresoras,,data/img/letra-67.svg,data/img/rubro-2.svg,
-268,FOX CELL,3,3B-108,,,,,,Celulares,,,,,,data/img/letra-70.svg,data/img/rubro-2.svg,
-269,SMART SOLUTION IMPORTS,3,3B-120,,,,,,Zona gamer,,,,,,data/img/letra-83.svg,data/img/rubro-8.svg,
+"id","nombre","piso","tienda","whatsapp","telefono_fijo","instagram","facebook","tiktok","categoria","tipo","descripcion_corta","descripcion_larga","productos","servicios","marcas","busqueda","logo","banner","web","foto"
+"1","SEGURIDAD ELECTRONICA MARRUY","Semisótano","SSA-04","","","","","","Sistemas de seguridad","","","","Cámaras de seguridad; Videoporteros; Cerraduras inteligentes; Control de acceso; DVR; UPS","","Hikvision; Dahua; EZVIZ; Imou; ZKTeco","","data/img/letra-83.svg","data/img/rubro-5.svg","","data/fotos/d084622f75d16b"
+"2","SERVICIO TÉCNICO","Semisótano","SSA-101","","","","","","Soporte técnico; Partes y accesorios; Computadoras e impresoras","","","","","","","","data/img/letra-83.svg","data/img/rubro-3.svg","","data/fotos/ed348fb11a04c7"
+"3","DR. APPLE","Semisótano","SSA-102","51921405457","","https://www.instagram.com/drapplessa102?igsh=eXIxY2tqbmxlYW1l","","","Soporte técnico; Computadoras e impresoras","","","","","","","","data/img/letra-68.svg","data/img/rubro-3.svg","","data/fotos/decfb4d258951b"
+"4","Yaselu","Semisótano","SSA-103","51993353185","","https://www.instagram.com/comercial.yaselu/","","","Soporte técnico; Partes y accesorios; Computadoras e impresoras","","","","","","","","data/img/letra-89.svg","data/img/rubro-3.svg","","data/fotos/04e86fd6ba111e"
+"5","AFÉNIX TECHNOLOGY","Semisótano","SSA-104-105","51951124731","","https://instagram.com/afenix_technology","https://facebook.com/AfenixTechnology","https://www.tiktok.com/@afenixtechnology","Sistemas de seguridad","","","","Detectores de humo; Paneles contra incendios; Cámaras IP; Alarmas; Cables de red","","Fire-Lite; Dahua; Imou; ZKTeco","","data/img/letra-65.svg","data/img/rubro-5.svg","https://afenixtechnology.com.pe/","data/fotos/340b06908ea0d0"
+"6","SERVICIO TÉCNICO","Semisótano","SSA-106","","","","","","Partes y accesorios; Computadoras e impresoras","","","","","","","","data/img/letra-83.svg","data/img/rubro-4.svg","","data/fotos/28d844e495ae4d"
+"7","ANDROID SYSTEM","Semisótano","SSA-107","","","","","","Celulares; Partes y accesorios","","","","","","","","data/img/letra-65.svg","data/img/rubro-2.svg","","data/fotos/cc9babe044de48"
+"8","Hik Vision","Semisótano","SSA-109","51964624425","","","","","Sistemas de seguridad; Soporte técnico; Partes y accesorios","","","","","","","","data/img/letra-72.svg","data/img/rubro-5.svg","","data/fotos/c6cfc87421b7d3"
+"9","Umbrellas security store","Semisótano","SSA-110","51920535813","","","","","","","","","CCTV; Videoporteros; Control de acceso","","","","data/img/letra-85.svg","data/img/rubro-0.svg","https://www.umbrellase.com","data/fotos/1a12a0121f5dc3"
+"10","BEST SECURITY DEL PERU SAC","Semisótano","SSA-112-113","51970324178","","https://www.instagram.com/bestperu/","https://www.facebook.com/bsperu","https://www.tiktok.com/@bestsecurity.peru","","","","","Alarmas; Cercos eléctricos; Detectores de incendio; Intercomunicadores","","","","data/img/letra-66.svg","data/img/rubro-0.svg","https://bestsecurityperu.com/","data/fotos/b564fbd888192f"
+"11","MOBILE SHOP","Semisótano","SSA-114","","","","","","Celulares; Partes y accesorios","","","","","","","","data/img/letra-77.svg","data/img/rubro-2.svg","","data/fotos/d027182f176a63"
+"12","NEV SERVICIO TÉCNICO","Semisótano","SSA-115","","","","","","Soporte técnico; Partes y accesorios","","","","","","","","data/img/letra-78.svg","data/img/rubro-3.svg","","data/fotos/0120fe6c71ff7d"
+"13","GT SOLUCIONES","Semisótano","SSA-116","51972167332","","https://www.instagram.com/gt_soluciones","https://www.facebook.com/profile.php?id=100092235820183","https://www.tiktok.com/@gtsoluciones.pe","Partes y accesorios","","","","Software de facturación electrónica; Equipos de punto de venta","Implementación de sistemas de gestión","","","data/img/letra-71.svg","data/img/rubro-4.svg","https://www.gytsoluciones.pe","data/fotos/cc895bd88f607c"
+"14","Samybal Tec","Semisótano","SSA-118","51936329133","","","","","Soporte técnico; Partes y accesorios; Computadoras e impresoras","","","","","","","","data/img/letra-83.svg","data/img/rubro-3.svg","","data/fotos/1b2beba13c3ded"
+"15","CIMATEC","Semisótano","SSA-119","","","","","","Soporte técnico; Partes y accesorios","","","","","","","","data/img/letra-67.svg","data/img/rubro-3.svg","","data/fotos/67070cfa488422"
+"16","ELECTRONICA S&O","Semisótano","SSA-120","","","","","","Celulares; Soporte técnico; Partes y accesorios","","","","","","","","data/img/letra-69.svg","data/img/rubro-2.svg","","data/fotos/d2d16893746a4e"
+"17","GENWA","Semisótano","SSA-121","51966145488","","https://www.instagram.com/genwastore/","https://www.facebook.com/genwaventas","https://www.tiktok.com/@genwastore","Computadoras e impresoras","","","","","","","","data/img/letra-71.svg","data/img/rubro-1.svg","https://genwastore.com/","data/fotos/ada814a4e7c469"
+"18","NEO COPY IMPORT","Semisótano","SSA-123","51934116680","","https://www.instagram.com/neocopyimport?igsh=bW0xcTIycGJsZXd0","https://www.facebook.com/search/top?q=neo%20copy%20import%20sac","https://www.tiktok.com/@neocopyimport","Soporte técnico; Partes y accesorios; Computadoras e impresoras","","","","","","","","data/img/letra-78.svg","data/img/rubro-3.svg","","data/fotos/5ff20ce67d452e"
+"19","GMS","Semisótano","SSA-124","","","","","","Soporte técnico; Partes y accesorios; Computadoras e impresoras","","","","","","","","data/img/letra-71.svg","data/img/rubro-3.svg","","data/fotos/0851db15bc74ee"
+"20","MIKROTIK HUB CENTER","Semisótano","SSA-125","","","","","","Soporte técnico","","","","","","","","data/img/letra-77.svg","data/img/rubro-3.svg","","data/fotos/7ee3f75254a139"
+"21","EAC CONSULTING","Semisótano","SSA-126","51982191722","","https://www.instagram.com/eac.consulting_/?next=%2F","https://www.facebook.com/EACConsultingSAC","https://www.tiktok.com/@eacconsultingoficial","Celulares; Soporte técnico; Partes y accesorios; Computadoras e impresoras","","","","Gabinetes para PC; Cases gamer","","ASUS; Corsair; Gigabyte; MSI; Cooler Master","","data/img/letra-69.svg","data/img/rubro-2.svg","https://eac.com.pe/","data/fotos/adecf673ef8478"
+"22","WORLD DATA","Semisótano","SSA-128","","","","","","Celulares; Partes y accesorios; Computadoras e impresoras","","","","","","","","data/img/letra-87.svg","data/img/rubro-2.svg","","data/fotos/d28545a26632f5"
+"23","TEAM TECHNOLOGY","Semisótano","SSA-129","51924310899","","https://www.instagram.com/teamtechnology.pe/","https://www.facebook.com/teamtechnologysac/?ref=PROFILE_EDIT_xav_ig_profile_page_web#","","Sistemas de seguridad; Partes y accesorios","","","","","","","","data/img/letra-84.svg","data/img/rubro-5.svg","","data/fotos/c97f6e59ab817c"
+"24","SMART VISION PERU","Semisótano","SSA-130","51951454515","","","https://www.facebook.com/profile.php?id=61553395438838&paipv=0&eav=AfZju3Wd1nIY7ny_k1Zz8jPA6GhVtPLAw-ZMM7R47Ks5yCfaClVmYdZaKhMato94RYY","https://www.tiktok.com/@smartvisionperucyber","Sistemas de seguridad","","","","Cámaras de seguridad; Videoporteros; Mirillas digitales","","Hikvision; Imou; EZVIZ","","data/img/letra-83.svg","data/img/rubro-5.svg","https://smartvisionperu.com/index.php","data/fotos/ccd9334cf1f7d4"
+"25","SOLUCIONES TECNICAS INTEGRALES M&P SAC","Semisótano","SSA-132","51980557033","","","","","Sistemas de seguridad","","","","","","","","data/img/letra-83.svg","data/img/rubro-5.svg","","data/fotos/f82188898b12f1"
+"26","TECNOMARKET PERÚ","Semisótano","SSA-133","51994680520","","https://www.instagram.com/tecnomarket.perusac/","https://www.facebook.com/tecnomarketperusac","https://www.tiktok.com/@tecnomarketperusac","Sistemas de seguridad","","","","Antenas; Switches; Routers; Cámaras de seguridad; Fibra óptica; Telefonía IP","","Ubiquiti; TP-Link; MikroTik","","data/img/letra-84.svg","data/img/rubro-5.svg","https://tecnomarketperu.com/","data/fotos/4dd8f3cc3bdd58"
+"27","FENIXTECH","Semisótano","SSA-134","51984677284","","","https://www.facebook.com/people/Fenixtech-Eirl/pfbid0o2xzv5obHWc4hxJu7vc9Tnmm6nmvgBFBGQmXC9b7n1Ri6uzehdvbzgLQ4DWds9ysl/","https://www.tiktok.com/@fenixtechugreen?_r=1&_t=ZS-965Zgd7iJhY","Partes y accesorios; Computadoras e impresoras","","","","","","","","data/img/letra-70.svg","data/img/rubro-4.svg","","data/fotos/320e8b9c305467"
+"28","Sim & Asesoria E.I.R.L.","Semisótano","SSA-135","51997520809","","","","","Soporte técnico","","","","","","","","data/img/letra-83.svg","data/img/rubro-3.svg","","data/fotos/3986da723742cd"
+"29","L&C Compucer","Semisótano","SSA-136","51956304614","","","","","Zona gamer; Partes y accesorios; Computadoras e impresoras","","","","","","","","data/img/letra-76.svg","data/img/rubro-8.svg","","data/fotos/651e235384880a"
+"30","AVILATEC","Semisótano","SSA-137","51932374345","","","","https://www.tiktok.com/@Avilatec","Soporte técnico","","","","","","","","data/img/letra-65.svg","data/img/rubro-3.svg","","data/fotos/34fcd594e7048c"
+"31","EAC CONSULTING","Semisótano","SSA-140","","","","","","Celulares; Sistemas de seguridad; Zona gamer; Partes y accesorios; Computadoras e impresoras","","","","","","","","data/img/letra-69.svg","data/img/rubro-2.svg","","data/fotos/a73371b3914437"
+"32","PC Huasi","Semisótano","SSA-141","51931033249","","https://www.instagram.com/pc_huasi/","https://www.facebook.com/HUASISERVICE/about","https://www.tiktok.com/@pc.huasi","Soporte técnico; Partes y accesorios; Computadoras e impresoras","","","","","","","","data/img/letra-80.svg","data/img/rubro-3.svg","","data/fotos/75d1ca70b12a01"
+"33","SEGURIDAD ELECTRÓNICA MARRUY","Semisótano","SSA-142","51992506316","","https://www.instagram.com/marruysac/","https://www.facebook.com/seguridadelectronicavyvsac/?locale=es_LA","https://www.tiktok.com/@marruysac","Sistemas de seguridad","","","","Cámaras analógicas; Cámaras IP; Grabadores DVR/NVR; Joysticks y decodificadores; Monitores y TV; Discos duros; Micro SD; Barreras peatonales; Cerraduras inteligentes; Controladores; Detectores de metales; Tarjetas y tags; Videoporteros","","","","data/img/letra-83.svg","data/img/rubro-5.svg","https://marruy.com/","data/fotos/b4177984b225f4"
+"34","CYBER FIGURAS","Semisótano","SSA-143","","","","","","Partes y accesorios","","","","","","","","data/img/letra-67.svg","data/img/rubro-4.svg","","data/fotos/caa6a1889bd17c"
+"35","SEGO","Semisótano","SSA-144","","","","","","Sistemas de seguridad","","","","","","","","data/img/letra-83.svg","data/img/rubro-5.svg","","data/fotos/8e091fc0438ff9"
+"36","SEGURIDAD ELECTRÓNICA MARRUY","Semisótano","SSA-145-146","","","","","","","","","","","","","","data/img/letra-83.svg","data/img/rubro-0.svg","","data/fotos/80901f27c0509a"
+"37","SMART RACK PERU","Semisótano","SSA-147","51906691419","","","","","Sistemas de seguridad","","","","","","","","data/img/letra-83.svg","data/img/rubro-5.svg","","data/fotos/0b377c73098c88"
+"38","MASKE SECURITY","Semisótano","SSA-149","51964200150","","","https://www.facebook.com/p/Maske-Security-100067321200240/","https://www.tiktok.com/discover/maske-security","Sistemas de seguridad","","","","","","","","data/img/letra-77.svg","data/img/rubro-5.svg","","data/fotos/dbcb4c8fb84de1"
+"39","CyberCell","Semisótano","SSA-150","51940295463","","","","","Celulares; Partes y accesorios","","","","","","","","data/img/letra-67.svg","data/img/rubro-2.svg","","data/fotos/aade5ccce381a6"
+"40","HIKVISION","Semisótano","SSA-151","","","","","","Sistemas de seguridad","","","","","","","","data/img/letra-72.svg","data/img/rubro-5.svg","","data/fotos/5f27365e92b6b2"
+"41","MEMORY HOUSE","Semisótano","SSA-152","","","","","","Partes y accesorios","","","","","","","","data/img/letra-77.svg","data/img/rubro-4.svg","","data/fotos/7de900893df3e7"
+"42","RED SOLUCIONES","Semisótano","SSA-153","","","","","","Soporte técnico; Computadoras e impresoras","","","","","","","","data/img/letra-82.svg","data/img/rubro-3.svg","","data/fotos/d431a021cd338f"
+"43","JL PRINTER SERVICES","Semisótano","SSA-154","51998153536","","","","","Zona gamer; Soporte técnico; Partes y accesorios; Computadoras e impresoras","","","","","","","","data/img/letra-74.svg","data/img/rubro-8.svg","","data/fotos/56a3fe3b4c8f16"
+"44","Innovación Constante Perú","Semisótano","SSA-155","51978680683","","","","","Impresiones; Soporte técnico; Computadoras e impresoras","","","","","","","","data/img/letra-73.svg","data/img/rubro-6.svg","","data/fotos/049d32f463e22e"
+"45","RYOSVA","Semisótano","SSA-157","51992163274","","","","","Sistemas de seguridad","","","","","","","","data/img/letra-82.svg","data/img/rubro-5.svg","http://www.ryosva.com.pe/","data/fotos/1fd7b4fd8ae85a"
+"46","TECHNO CELL","Semisótano","SSA-158","","","","","","Celulares; Soporte técnico; Partes y accesorios","","","","","","","","data/img/letra-84.svg","data/img/rubro-2.svg","","data/fotos/33ddd88bc76f4e"
+"47","GT Rest","Semisótano","SSA-159","51998967058","","","","","Impresiones; Computadoras e impresoras","","","","","","","","data/img/letra-71.svg","data/img/rubro-6.svg","","data/fotos/4591e60a5ce29a"
+"48","COMPUNEWS AVILA","Semisótano","SSA-160","","","","","","Partes y accesorios; Computadoras e impresoras","","","","","","","","data/img/letra-67.svg","data/img/rubro-4.svg","","data/fotos/763d65109cfaff"
+"49","SECURITY SYSTEM YANIMAR","Semisótano","SSA-161","","","","","","Sistemas de seguridad","","","","","","","","data/img/letra-83.svg","data/img/rubro-5.svg","","data/fotos/88991b28cbdec2"
+"50","COLIMATT / CR COMPUTER","Semisótano","SSA-164","","","","","","Partes y accesorios; Computadoras e impresoras","","","","","","","","data/img/letra-67.svg","data/img/rubro-4.svg","","data/fotos/c3bbf62a4be579"
+"51","PC-YA EMPRESARIAL","Semisótano","SSA-165","51986762484","","https://www.instagram.com/pcya_empresarial?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==","https://www.facebook.com/PcYaPeru/","","Soporte técnico; Partes y accesorios; Computadoras e impresoras","","","","Laptops; Computadoras; Monitores; Teclados; Audífonos","","Lenovo; ASUS; JBL","","data/img/letra-80.svg","data/img/rubro-3.svg","https://www.pcya.pe","data/fotos/51861f533a5fad"
+"52","PC-YA EMPRESARIAL","Semisótano","SSA-168","","","","","","Soporte técnico","","","","","","","","data/img/letra-80.svg","data/img/rubro-3.svg","","data/fotos/0ade3208d08c33"
+"53","Deliblu Moviles","Semisótano","SSA-169","51924737166","","","","","Celulares; Partes y accesorios","","","","","","","","data/img/letra-68.svg","data/img/rubro-2.svg","","data/fotos/427658e442f80c"
+"54","MASKE SECURITY","Semisótano","SSA-170","","","","","","","","","","","","","","data/img/letra-77.svg","data/img/rubro-0.svg","","data/fotos/579a2e60509c66"
+"55","L&C COMPUCER SAC","Semisótano","SSA-171","","","","","","Partes y accesorios; Computadoras e impresoras","","","","","","","","data/img/letra-76.svg","data/img/rubro-4.svg","","data/fotos/311f11bb268f93"
+"56","GIAN SUMINISTROS","Semisótano","SSA-172","","","","","","Partes y accesorios","","","","","","","","data/img/letra-71.svg","data/img/rubro-4.svg","","data/fotos/498d850528bcee"
+"57","INVERSIONES FERVIC SAC","Semisótano","SSA-173","","","","","","Celulares","","","","","","","","data/img/letra-73.svg","data/img/rubro-2.svg","","data/fotos/598b93bc25e9da"
+"58","JH COMPUTERS","Semisótano","SSA-174","","","","","","Soporte técnico; Computadoras e impresoras","","","","","","","","data/img/letra-74.svg","data/img/rubro-3.svg","","data/fotos/d0093b9536ae01"
+"59","LIONTEC","Semisótano","SSA-175","","","","","","","","","","","","","","data/img/letra-76.svg","data/img/rubro-0.svg","","data/fotos/d7599e6ea2dabd"
+"60","BULLS SECURITY PERU EIRL","Semisótano","SSA-176","","","","","","Sistemas de seguridad","","","","","","","","data/img/letra-66.svg","data/img/rubro-5.svg","","data/fotos/57f3d1b3d9749d"
+"61","Soluciones Técnicas Integrales","Semisótano","SSA-179","51967857728","","","","","Sistemas de seguridad","","","","","","","","data/img/letra-83.svg","data/img/rubro-5.svg","","data/fotos/a41797053d6018"
+"62","OPEN SERVICES SAC","Semisótano","149","51945401826","","https://www.instagram.com/openservices.pe/","https://www.facebook.com/OpenServicesPeru/","https://www.tiktok.com/@openservicesperu","Computadoras e impresoras","","","","Fotocopiadoras; Impresoras; Enmicadoras; Anilladoras; Guillotinas","Servicio técnico","Ricoh; Konica Minolta","","data/img/letra-79.svg","data/img/rubro-1.svg","https://openservices.com.pe",""
+"63","CREATEC TECNOLOGIA Y SOPORTE","Semisótano","SSB-101","51995744211","","","","","Soporte técnico","","","","","","","","data/img/letra-67.svg","data/img/rubro-3.svg","http://www.createc-peru.com/","data/fotos/eeb5daafb8ebfe"
+"64","TOCNOLOGÍA MÓVIL","Semisótano","SSB-103","51924979518","","","https://www.facebook.com/TecnologiaMovilPeru/","","Celulares; Zona gamer","","","","","","","","data/img/letra-84.svg","data/img/rubro-2.svg","","data/fotos/03593143293667"
+"65","SERVICIO TÉCNICO","Semisótano","SSB-106","","","","","","Soporte técnico","","","","","","","","data/img/letra-83.svg","data/img/rubro-3.svg","","data/fotos/9f4292dfd84d94"
+"66","DATA LOCK EIRL","Semisótano","SSB-107","","","","","","Soporte técnico","","","","","","","","data/img/letra-68.svg","data/img/rubro-3.svg","","data/fotos/cb43d651bd7a6c"
+"67","P&S PRINTER Y SUMINISTROS","Semisótano","SSB-108","","","","","","Soporte técnico","","","","","","","","data/img/letra-80.svg","data/img/rubro-3.svg","","data/fotos/08e0d77d072c5f"
+"68","SERVICIO TÉCNICO","Semisótano","SSB-109","","","","","","Soporte técnico","","","","","","","","data/img/letra-83.svg","data/img/rubro-3.svg","","data/fotos/da502e32caac7b"
+"69","J&R GRUPO SERVICIO TÉCNICO","Semisótano","SSB-111","","","","","","Soporte técnico","","","","","","","","data/img/letra-74.svg","data/img/rubro-3.svg","","data/fotos/49395e9741a742"
+"70","GMS","Semisótano","SSB-115","","","","","","Soporte técnico; Partes y accesorios; Computadoras e impresoras","","","","","","","","data/img/letra-71.svg","data/img/rubro-3.svg","","data/fotos/1dcaca525be36e"
+"71","A&C WORLD COMPUTER GAMER SAC","Semisótano","SSB-116 -117","","","","","","Soporte técnico; Partes y accesorios; Computadoras e impresoras","","","","","","","","data/img/letra-65.svg","data/img/rubro-3.svg","","data/fotos/1271f09916e6fb"
+"72","DYCAM TECHNOLOGY","Semisótano","SSB-118","","","","","","Soporte técnico; Partes y accesorios; Computadoras e impresoras","","","","","","","","data/img/letra-68.svg","data/img/rubro-3.svg","","data/fotos/3592da4bdb315a"
+"73","INFOCOM","Semisótano","SSB-120-121","51981544346","","https://www.instagram.com/infocomsac","https://www.facebook.com/infocomsac","https://www.tiktok.com/@infocomsac","Sistemas de seguridad","","","","","","","","data/img/letra-73.svg","data/img/rubro-5.svg","https://www.infocomsac.com","data/fotos/b8eb0d4271e536"
+"74","ARTEUS","Semisótano","SSB-122","","","","","","Sistemas de seguridad","","","","","","","","data/img/letra-65.svg","data/img/rubro-5.svg","","data/fotos/6a76fe6405a0ff"
+"75","MICRO COMPUTER BMR","Semisótano","SSB-123","","","","","","","","","","","","","","data/img/letra-77.svg","data/img/rubro-0.svg","","data/fotos/850e4bef749e88"
+"76","M & M ECOMERCE TECNOLOGY","Semisótano","SSB-124","","","","","","Celulares","","","","","","","","data/img/letra-77.svg","data/img/rubro-2.svg","","data/fotos/75e755fe4e1291"
+"77","MUNDO LAPTOP","Semisótano","SSB-125","","","","","","","","","","","","","","data/img/letra-77.svg","data/img/rubro-0.svg","","data/fotos/b6109f632e28c4"
+"78","AVANTECH GROUP","Semisótano","SSB-127-128-129","51981046245","","https://www.instagram.com/avantechgroupeirl_oficial/","https://www.facebook.com/avantechgroupoficial","","Soporte técnico; Partes y accesorios; Computadoras e impresoras","","","","","","","","data/img/letra-65.svg","data/img/rubro-3.svg","https://www.avantechgroup.com.pe/","data/fotos/7f69c1524dc4b9"
+"79","ENCOM PERÚ","Semisótano","SSB-134","51915214532","","https://www.instagram.com/encom.peru","https://www.facebook.com/encomperu","https://www.tiktok.com/@encom.peru?_t=ZS-8zl0Rrrbnvj&_r=1","Sistemas de seguridad; Soporte técnico; Computadoras e impresoras","","","","","","","","data/img/letra-69.svg","data/img/rubro-5.svg","","data/fotos/933ac9240e1d82"
+"80","CYBERTECH COMPUTER SERVICE","Semisótano","SSB-135","","","","","","Soporte técnico; Computadoras e impresoras","","","","","","","","data/img/letra-67.svg","data/img/rubro-3.svg","","data/fotos/8399bc5fa5826e"
+"81","CENTRO DE ENTRENAMIENTO TECNOLÓGICO","Semisótano","SSB-136","","","","","","Soporte técnico","","","","","","","","data/img/letra-67.svg","data/img/rubro-3.svg","","data/fotos/1ab40b34b626a3"
+"82","DATA LINK","Semisótano","SSB-137","","","","","","Sistemas de seguridad","","","","","","","","data/img/letra-68.svg","data/img/rubro-5.svg","","data/fotos/6e6731d822ced4"
+"83","PPCS COMPUTER","Semisótano","SSB-139","51920097713","","","","","Soporte técnico; Computadoras e impresoras","","","","","","","","data/img/letra-80.svg","data/img/rubro-3.svg","","data/fotos/21013a5c37cb56"
+"84","GRUPO MULTI SERVICIOS","Semisótano","SSB-140","","","","","","Soporte técnico; Partes y accesorios; Computadoras e impresoras","","","","","","","","data/img/letra-71.svg","data/img/rubro-3.svg","","data/fotos/9f32b3ad6878e4"
+"85","MAXIMUM","Semisótano","SSB-142","","","","","","","","","","","","","","data/img/letra-77.svg","data/img/rubro-0.svg","","data/fotos/698b728f0cdc53"
+"86","CYBER FIGURAS","Semisótano","SSB-143","","","","","","Partes y accesorios","","","","","","","","data/img/letra-67.svg","data/img/rubro-4.svg","","data/fotos/db31862fe5c327"
+"87","L&T COLOR PRINT","Semisótano","SSB-144","51999911448","","","https://www.facebook.com/PrintColor777/","","Diseño gráfico; Soporte técnico; Computadoras e impresoras","","","","","","","","data/img/letra-76.svg","data/img/rubro-7.svg","",""
+"88","MAPTECH","Semisótano","SSB-146","51936509171","","https://www.instagram.com/maptechperu.pe/","https://www.facebook.com/maptechperu/","","","","","","","","","","data/img/letra-77.svg","data/img/rubro-0.svg","https://wwwmaptechperu.com","data/fotos/3677c3dcbd9d7a"
+"89","ALERTA PERU PROYECTOS","Semisótano","SSB-150","","","","","","Sistemas de seguridad","","","","","","","","data/img/letra-65.svg","data/img/rubro-5.svg","","data/fotos/d4e9acb7b4bc24"
+"90","EQUIPOS DE COMPUTO","Semisótano","SSB-152","","","","","","Soporte técnico; Partes y accesorios","","","","","","","","data/img/letra-69.svg","data/img/rubro-3.svg","","data/fotos/a84bc92ce96461"
+"91","IMPACTO","Semisótano","SSB-154 - 155","","","","","","Soporte técnico; Partes y accesorios; Computadoras e impresoras","","","","","","","","data/img/letra-73.svg","data/img/rubro-3.svg","","data/fotos/8b45de6c8c615f"
+"92","BYTESCOM","Semisótano","SSB-157","","","","","","Soporte técnico; Partes y accesorios; Computadoras e impresoras","","","","","","","","data/img/letra-66.svg","data/img/rubro-3.svg","","data/fotos/48ceb6afe5a395"
+"93","DAMIREX IMPORT","Semisótano","SSB-158","","","","","","","","","","","","","","data/img/letra-68.svg","data/img/rubro-0.svg","","data/fotos/f1431bbb05fda5"
+"94","EAC CONSULTING","Semisótano","SSB-159","","","","","","Celulares; Sistemas de seguridad; Zona gamer; Partes y accesorios; Computadoras e impresoras","","","","","","","","data/img/letra-69.svg","data/img/rubro-2.svg","","data/fotos/673c8ee690c5d9"
+"95","SECUTRONIC DEL PERU","Semisótano","SSB-164","51959115381","","","https://www.facebook.com/CYBERPLAZA/","","Sistemas de seguridad","","","","","","","","data/img/letra-83.svg","data/img/rubro-5.svg","https://secutronicdelperu.com","data/fotos/e1046420291c89"
+"96","ARTEUS","Semisótano","SSB-165","","","","","","Sistemas de seguridad","","","","","","","","data/img/letra-65.svg","data/img/rubro-5.svg","","data/fotos/5b7889e06345e6"
+"97","SERVICIO TÉCNICO","Semisótano","SSB-166","","","","","","Soporte técnico","","","","","","","","data/img/letra-83.svg","data/img/rubro-3.svg","","data/fotos/943c996da0867c"
+"98","ALARMAX SECURITY DEL PERU","Semisótano","SSB-167","51987925448","","","","","Sistemas de seguridad","","","","Videovigilancia; Cables; Cercos eléctricos; Redes","","","","data/img/letra-65.svg","data/img/rubro-5.svg","https://www.alarmaxperu.com","data/fotos/2e428abd57ef8b"
+"99","GRUPO CYBERHOUSE","1","164-141","","","","","","Zona gamer","","","","","","","","data/img/letra-71.svg","data/img/rubro-8.svg","","data/fotos/ff460cd9502ec0"
+"100","PC-YA STORE","1","1A-101","51941102019","","https://www.instagram.com/pcya_sac/","https://www.facebook.com/pcyastore?locale=es_LA","","Zona gamer; Soporte técnico; Computadoras e impresoras","","","","Laptops","","Lenovo","","data/img/letra-80.svg","data/img/rubro-8.svg","https://www.pcya.com.pe","data/fotos/7c684567061020"
+"101","COLOR PERU","1","1A-102","51968203810","","","","","Soporte técnico","","","","","","","","data/img/letra-67.svg","data/img/rubro-3.svg","","data/fotos/c345098603c857"
+"102","GM&G SYSTEM","1","1A-103","51981196987","","","","","Soporte técnico; Computadoras e impresoras","","","","","","","","data/img/letra-71.svg","data/img/rubro-3.svg","","data/fotos/f0418eb2e94150"
+"103","PC-YA","1","1A-104","","","","","","Soporte técnico; Computadoras e impresoras","","","","","","","","data/img/letra-80.svg","data/img/rubro-3.svg","","data/fotos/7a572518f22b77"
+"104","Distribuidora Muñoz","1","1A-106","51994128082","","","","","","","","","","","","","data/img/letra-68.svg","data/img/rubro-0.svg","","data/fotos/5b096466bc9c0e"
+"105","GAMING WORLD","1","1A-108","","","","","","","","","","","","","","data/img/letra-71.svg","data/img/rubro-0.svg","","data/fotos/80616b7a82eeea"
+"106","TECHNOLOGY COMPUTERS","1","1A-109","51945363711","","https://www.instagram.com/jys.technology.computers/","https://www.facebook.com/JSTechnologyComputers/","","Computadoras e impresoras","","","","","","","","data/img/letra-84.svg","data/img/rubro-1.svg","https://jystechnologycomputers.com/","data/fotos/bc7bf979d80530"
+"107","MS&R","1","1A-111","","","","","","Computadoras e impresoras","","","","","","","","data/img/letra-77.svg","data/img/rubro-1.svg","","data/fotos/4021057b524f5c"
+"108","WORLD DATA","1","1A-112","51941874814","","","https://www.facebook.com/worlddata3?locale=es_LA","","Partes y accesorios","","","","","","","","data/img/letra-87.svg","data/img/rubro-4.svg","","data/fotos/ecc1ae19cac7ba"
+"109","Vega.com","1","1A-113","51946368563","","","","","","","","","","","","","data/img/letra-86.svg","data/img/rubro-0.svg","","data/fotos/ec7276b4025a83"
+"110","HC GAMING","1","1A-114","51972202665","","https://www.instagram.com/hcgamingperu/","https://www.facebook.com/hcgamingperu","https://www.tiktok.com/@hc.gaming.peru","Soporte técnico; Partes y accesorios; Computadoras e impresoras","","","","Periféricos gamer; Accesorios de cómputo; Tóner","","","","data/img/letra-72.svg","data/img/rubro-3.svg","https://hca.pe/","data/fotos/9a5075d589342d"
+"111","Abdi Store","1","1A-115","51927272202","","","","","Partes y accesorios; Computadoras e impresoras","","","","","","","","data/img/letra-65.svg","data/img/rubro-4.svg","","data/fotos/1d635132095915"
+"112","TECNOPORTATILES SALAZAR","1","1A-117","51972503226","","","","","Computadoras e impresoras","","","","","","","","data/img/letra-84.svg","data/img/rubro-1.svg","","data/fotos/68ec88867d5637"
+"113","GRUPO MULTI SERVICIOS","1","1A-119","51922005909","","","","","Soporte técnico; Partes y accesorios","","","","","","","","data/img/letra-71.svg","data/img/rubro-3.svg","","data/fotos/548697783a25a6"
+"114","GADGET STORE","1","1A-120","","","","","","Soporte técnico; Partes y accesorios; Computadoras e impresoras","","","","","","","","data/img/letra-71.svg","data/img/rubro-3.svg","","data/fotos/56ad3bf01f0138"
+"115","INFOTEC","1","1A-122","","","","","","Computadoras e impresoras","","","","","","","","data/img/letra-73.svg","data/img/rubro-1.svg","","data/fotos/10c4a14930307d"
+"116","Vega.com","1","1A-123","","","","","","Computadoras e impresoras","","","","","","","","data/img/letra-86.svg","data/img/rubro-1.svg","","data/fotos/ec7276b4025a83"
+"117","R&M Portátiles","1","1A-124","51978529826","014314655","","","","Computadoras e impresoras","","","","Laptops; Toshiba Tecra A40-G","","Toshiba","","data/img/rym-logo.png","data/img/laptop.jpg","https://www.rymportatiles.com.pe/","data/fotos/5a6ed914918d91"
+"118","compulaptops","1","1A-126","51981052069","","","","","Computadoras e impresoras","","","","","","","","data/img/letra-67.svg","data/img/rubro-1.svg","","data/fotos/3929e74a0509eb"
+"119","MATT COMPUTERS","1","1A-127","","","","","","","","","","","","","","data/img/letra-77.svg","data/img/rubro-0.svg","","data/fotos/763a0751c0278c"
+"120","Tecnologia Gamers","1","1A-128","51981052069","","","","","Zona gamer; Computadoras e impresoras","","","","","","","","data/img/letra-84.svg","data/img/rubro-8.svg","","data/fotos/70143f497ff211"
+"121","COMPULENIN","1","1A-129","51981052069","","","","","Computadoras e impresoras","","","","","","","","data/img/letra-67.svg","data/img/rubro-1.svg","","data/fotos/b003f22ab7eb73"
+"122","KOBY INVERSIONES","1","1A-130","51994122227","","https://www.instagram.com/inversioneskoby/","https://facebook.com/VentasOnlineKoby","","","","","","Impresoras de tinta; Escritorios gamer","","","","data/img/letra-75.svg","data/img/rubro-0.svg","https://www.kobyinversiones.com/","data/fotos/2f92c5b3447d62"
+"123","VEGAS PORTATILES","1","1A-131","51946841053","","https://www.instagram.com/vega.comsac?igsh=MWx5c3d2b3E5cG52bQ==","https://www.facebook.com/share/YyEwwXEUVzDVLeV9/?mibextid=qi2Omg","https://www.tiktok.com/@vega.comsac?_t=8nmY7mqtOYY&_r=1","Computadoras e impresoras","","","","Laptops; Tablets; Tabletas gráficas; Pantallas gráficas; Computadoras; Impresoras; Accesorios; Proyectores","","","","data/img/letra-86.svg","data/img/rubro-1.svg","https://vegacomtecnologia.com/","data/fotos/9e0abdc7411087"
+"124","D´TECK STORE","1","1A-132","51975365407","","","","","Computadoras e impresoras","","","","","","","","data/img/letra-68.svg","data/img/rubro-1.svg","","data/fotos/9d69f5ee529145"
+"125","PRINTONER PERU","1","1A-133","51989359564","","","https://www.facebook.com/printonerperu","","Partes y accesorios; Computadoras e impresoras","","","","Mouse inalámbrico; Suministros de cómputo","","Logitech","","data/img/letra-80.svg","data/img/rubro-4.svg","https://www.printonerperu.com/","data/fotos/9c862f5d14814c"
+"126","R&M PORTATILES","1","1A-134","","","","","","Partes y accesorios; Computadoras e impresoras","","","","","","","","data/img/letra-82.svg","data/img/rubro-4.svg","",""
+"127","VISUAL STORE","1","1A-135","51954027963","","","","","Partes y accesorios; Computadoras e impresoras","","","","","","","","data/img/letra-86.svg","data/img/rubro-4.svg","","data/fotos/311c2b52e77b31"
+"128","HC GAMING","1","1A-136","","","","","","Soporte técnico; Partes y accesorios; Computadoras e impresoras","","","","","","","","data/img/letra-72.svg","data/img/rubro-3.svg","","data/fotos/89e23d498eec2f"
+"129","Mundo Negocios","1","1A-138","51975365407","","","","","","","","","","","","","data/img/letra-77.svg","data/img/rubro-0.svg","","data/fotos/234f70139e2f24"
+"130","COPIER MARKET","1","1A-139","","","","","","Partes y accesorios; Computadoras e impresoras","","","","","","","","data/img/letra-67.svg","data/img/rubro-4.svg","","data/fotos/901831503f7ba3"
+"131","J&S NEGOCIOS INFORMATICOS","1","1A-140","","","","","","","","","","","","","","data/img/letra-74.svg","data/img/rubro-0.svg","","data/fotos/edeaa5e5cfd11b"
+"132","PC online","1","1A-142","51960139757","","","","","Partes y accesorios; Computadoras e impresoras","","","","","","","","data/img/letra-80.svg","data/img/rubro-4.svg","",""
+"133","JMAR","1","1A-143","51933067771","","","","","Celulares; Soporte técnico; Partes y accesorios; Computadoras e impresoras","","","","Laptops","Soporte técnico en línea","","","data/img/letra-74.svg","data/img/rubro-2.svg","https://innovacomputer.wixsite.com/jmar","data/fotos/9affb35d3fc406"
+"134","AREA 51","1","1A-144","51934163974","","https://www.instagram.com/area_51ti/","https://www.facebook.com/Area51ti","https://www.tiktok.com/@area_51ti_peru","Zona gamer; Soporte técnico; Partes y accesorios; Computadoras e impresoras","","","","PC gamer; Laptops gamer","Servicio técnico","MSI","","data/img/letra-65.svg","data/img/rubro-8.svg","https://tienda.area51ti.com/","data/fotos/8f2863023561e3"
+"135","SERVICIO TECNICO 1A-145","1","1A-145","","","","","","Soporte técnico; Partes y accesorios","","","","","","","","data/img/letra-83.svg","data/img/rubro-3.svg","","data/fotos/3d8b7e9e54f4ac"
+"136","SALDAÑA CYBER","1","1A-146","","","","","","Computadoras e impresoras","","","","","","","","data/img/letra-83.svg","data/img/rubro-1.svg","","data/fotos/9d2a222b32acd0"
+"137","TECMANIA","1","1A-148","","","","","","","","","","","","","","data/img/letra-84.svg","data/img/rubro-0.svg","","data/fotos/277f06bf710ffb"
+"138","CENTER 7 PERU","1","1A-149","51968261184","","","","","","","","","","","","","data/img/letra-67.svg","data/img/rubro-0.svg","","data/fotos/17f2bcd1f4b449"
+"139","A&K","1","1A-150","","","","","","Soporte técnico; Partes y accesorios","","","","","","","","data/img/letra-65.svg","data/img/rubro-3.svg","","data/fotos/f5cf5a42048016"
+"140","GAMING STRIX","1","1A-151","","","","","","Zona gamer","","","","","","","","data/img/letra-71.svg","data/img/rubro-8.svg","","data/fotos/6c8cfddd582b5c"
+"141","Gaming World","1","1A-152-153","","","","","","Zona gamer; Computadoras e impresoras","","","","","","","","data/img/letra-71.svg","data/img/rubro-8.svg","","data/fotos/23b78a2edb6449"
+"142","DAMIREX IMPORT","1","1A-154","51981046523","","","","","Soporte técnico; Computadoras e impresoras","","","","","","","","data/img/letra-68.svg","data/img/rubro-3.svg","","data/fotos/521a372a552ba9"
+"143","PC SYSTEM","1","1A-158","51994258329","","","","","Soporte técnico; Computadoras e impresoras","","","","","","","","data/img/letra-80.svg","data/img/rubro-3.svg","","data/fotos/3ccb92c7a7e028"
+"144","DATA SERVICE","1","1A-159","51998151977","","","","","Sistemas de seguridad; Zona gamer; Partes y accesorios; Computadoras e impresoras","","","","Impresoras; Tintas; Accesorios; Adaptadores; Cámaras web; Coolers; Hubs; Mouse; Parlantes; Teclados; Discos duros; Discos sólidos SSD; Memorias; All in One; Laptops","","Brother; Canon; Epson; Genius; HP; iDock; Kingston; Kyocera; LG; Logitech; MSI; Razer; Redragon; Samsung; TP-Link; Ugreen","","data/img/letra-68.svg","data/img/rubro-5.svg","https://www.ssdataservice.com/","data/fotos/0e70c0e3e8fb31"
+"145","GRUPO SYSTECH","1","1A-160","51974746572","","https://www.instagram.com/grupo_systech_oficial/","https://www.facebook.com/GrupoSystemTechnology","","Sistemas de seguridad; Soporte técnico; Partes y accesorios; Computadoras e impresoras","","","","","","","","data/img/letra-71.svg","data/img/rubro-5.svg","https://gruposystechperu.com/","data/fotos/cf20e235b98890"
+"146","Imteck","1","1A-161","51907858119","","","","","Partes y accesorios; Computadoras e impresoras","","","","","","","","data/img/letra-73.svg","data/img/rubro-4.svg","","data/fotos/0b23508fe5c1d0"
+"147","ELECTRONETWORK","1","1A-162","51980557033","","","","","Sistemas de seguridad; Soporte técnico; Partes y accesorios","","","","","","","","data/img/letra-69.svg","data/img/rubro-5.svg","","data/fotos/e064933e0ed600"
+"148","PC SYSTEM","1","1A-163","","","","","","Soporte técnico","","","","","","","","data/img/letra-80.svg","data/img/rubro-3.svg","","data/fotos/a05aaf0a63329c"
+"149","Pc City","1","1A-165","51991942273","","","","","Computadoras e impresoras","","","","","","","","data/img/letra-80.svg","data/img/rubro-1.svg","","data/fotos/401fa5d7f83a34"
+"150","Dasmitec","1","1A-166-167","51918229726","","","","","Impresiones; Zona gamer; Partes y accesorios; Computadoras e impresoras","","","","","","","","data/img/letra-68.svg","data/img/rubro-6.svg","","data/fotos/575c88c4dddcac"
+"151","CIBERTCOPY","1","1A-168","","","","","","Impresiones","","","","","","","","data/img/letra-67.svg","data/img/rubro-6.svg","","data/fotos/1bfe365739ede9"
+"152","S&0 ELECTRONICA","1","1A-169","","","","","","Soporte técnico; Computadoras e impresoras","","","","","","","","data/img/letra-83.svg","data/img/rubro-3.svg","","data/fotos/d2910bcf5ecdd2"
+"153","GRUPO SYSTECH","1","1A-170","","","","","","Sistemas de seguridad; Soporte técnico; Partes y accesorios; Computadoras e impresoras","","","","","","","","data/img/letra-71.svg","data/img/rubro-5.svg","","data/fotos/8ce209e2c96915"
+"154","DATAPLUS","1","1A-171","51970423194","","","","","Partes y accesorios; Computadoras e impresoras","","","","","","","","data/img/letra-68.svg","data/img/rubro-4.svg","","data/fotos/af4d26d8ffff6d"
+"155","PC CUNZA","1","1A-172","51993565279","","","","","Diseño gráfico; Impresiones; Celulares; Sistemas de seguridad; Partes y accesorios; Computadoras e impresoras","","","","","","","","data/img/letra-80.svg","data/img/rubro-7.svg","",""
+"156","AMAL TEC","1","1A-173","51941533400","","","","","","","","","","","","","data/img/letra-65.svg","data/img/rubro-0.svg","",""
+"157","MSI","1","1A-175-176","","","","","","Zona gamer; Partes y accesorios; Computadoras e impresoras","","","","","","","","data/img/letra-77.svg","data/img/rubro-8.svg","","data/fotos/1a570b5062892c"
+"158","GRUPO COMPUTEL","1","1A-178-179","51951685509","","","https://www.facebook.com/GrupoComputelPeru/?locale=es_LA","","Computadoras e impresoras","","","","","","","","data/img/letra-71.svg","data/img/rubro-1.svg","https://www.grupocomputel.com","data/fotos/d38a39c13a3beb"
+"159","RED SOLUCIONES","1","K-1041-B","","","","","","Computadoras e impresoras","","","","","","","","data/img/letra-82.svg","data/img/rubro-1.svg","","data/fotos/e49712da2910df"
+"160","NETWORKING AND SOFTWARE SOLUTIONS","1","1B-101","","","","","","Soporte técnico; Partes y accesorios; Computadoras e impresoras","","","","","","","","data/img/letra-78.svg","data/img/rubro-3.svg","","data/fotos/d9bb6bbe4bad80"
+"161","M&V COMPUDEST","1","1B-102","51912158017","","","","","Soporte técnico; Computadoras e impresoras","","","","","","","","data/img/letra-77.svg","data/img/rubro-3.svg","","data/fotos/e7e96e338480be"
+"162","GAMING WORLD","1","1B-105","","","","","","","","","","","","","","data/img/letra-71.svg","data/img/rubro-0.svg","","data/fotos/ebdd6c29bfdb6c"
+"163","INFOTEL SOLUCIONES","1","1B-107","","","","","","Soporte técnico","","","","","","","","data/img/letra-73.svg","data/img/rubro-3.svg","","data/fotos/1cfc9a224aaa77"
+"164","J&D TECNOLOGY","1","1B-108","","","","","","","","","","","","","","data/img/letra-74.svg","data/img/rubro-0.svg","","data/fotos/b25fbac62c1543"
+"165","GOVATECH","1","1B-110","51953279440","","","","","Soporte técnico; Partes y accesorios","","","","","","","","data/img/letra-71.svg","data/img/rubro-3.svg","","data/fotos/ed88ce489537a2"
+"166","DLL CORPORATION","1","1B-112-113","","","","","","Partes y accesorios; Computadoras e impresoras","","","","","","","","data/img/letra-68.svg","data/img/rubro-4.svg","","data/fotos/cf5d287be9f717"
+"167","J&D TECHNOLOGY","1","1B-115","51988815902","","","","","Soporte técnico; Partes y accesorios; Computadoras e impresoras","","","","","","","","data/img/letra-74.svg","data/img/rubro-3.svg","","data/fotos/a2d0333054584c"
+"168","M&V COMPUDEST","1","1B-117","","","","","","Soporte técnico; Computadoras e impresoras","","","","","","","","data/img/letra-77.svg","data/img/rubro-3.svg","",""
+"169","LAHUANI SAC","1","1B-118","51960230123","","https://www.instagram.com/lahuani","https://www.facebook.com/profile.php?id=61565441069630","https://www.tiktok.com/@lahuani.sac","Soporte técnico; Partes y accesorios; Computadoras e impresoras","","","","","","","","data/img/letra-76.svg","data/img/rubro-3.svg","","data/fotos/65767610a44a74"
+"170","LAIVA","1","1B-119","","","","","","","","","","","","","","data/img/letra-76.svg","data/img/rubro-0.svg","","data/fotos/013a77c475e6cd"
+"171","ABDI STORE","1","1B-121","","","","","","Soporte técnico; Computadoras e impresoras","","","","","","","","data/img/letra-65.svg","data/img/rubro-3.svg","","data/fotos/a30679489e09c3"
+"172","JIGA SUMINISTROS","1","1B-124","","","","","","Soporte técnico; Partes y accesorios","","","","","","","","data/img/letra-74.svg","data/img/rubro-3.svg","","data/fotos/787b6c68301b45"
+"173","XIOYAM PORTATILES","1","1B-125","","","","","","","","","","","","","","data/img/letra-88.svg","data/img/rubro-0.svg","","data/fotos/0dbcc8935e32c8"
+"174","CIBERTRONICK","1","1B-126","","","","","","Soporte técnico","","","","","","","","data/img/letra-67.svg","data/img/rubro-3.svg","","data/fotos/cb2f7637fb377b"
+"175","SM SYSTEMS","1","1B-127","","","","","","","","","","","","","","data/img/letra-83.svg","data/img/rubro-0.svg","","data/fotos/c29c02011ef336"
+"176","EURO SYSTEM","1","1B-128","","","","","","Computadoras e impresoras","","","","","","","","data/img/letra-69.svg","data/img/rubro-1.svg","","data/fotos/1319920ea03bb9"
+"177","MAGIC FIRE","1","1B-129","","","","","","Zona gamer; Computadoras e impresoras","","","","","","","","data/img/letra-77.svg","data/img/rubro-8.svg","","data/fotos/fd646993252627"
+"178","MAGIC CENTER","1","1B-130","51913308007","","","","","","","","","","","","","data/img/letra-77.svg","data/img/rubro-0.svg","","data/fotos/3492c37bcf555c"
+"179","CORPORACION MAXSYSTEM","1","1B-132","51998165062","","https://www.instagram.com/maxsystem.sac/","https://www.facebook.com/profile.php?id=100063749780384","","Sistemas de seguridad; Zona gamer; Soporte técnico; Computadoras e impresoras","","","","","","","","data/img/letra-67.svg","data/img/rubro-5.svg","https://www.maxsystem.com.pe/","data/fotos/1883b54a7c3f00"
+"180","EAGLE GAMING PERU","1","1B-133-134","51986638034","","","https://www.facebook.com/profile.php?id=100083259551457","","Zona gamer; Partes y accesorios; Computadoras e impresoras","","","","Componentes de PC","","","","data/img/letra-69.svg","data/img/rubro-8.svg","https://eaglegamingperu.com/","data/fotos/30cc7e6e45866f"
+"181","Comsitec","1","1B-138-139","51923926562","","https://www.instagram.com/tiendascomsitec/","https://www.facebook.com/tiendascomsitec","https://www.tiktok.com/@comsitec_oficial?is_from_webapp=1&sender_device=pc","Partes y accesorios; Computadoras e impresoras","","","","","","","","data/img/letra-67.svg","data/img/rubro-4.svg","https://www.comsitec.tech/","data/fotos/9d0a7c5f1a2e1b"
+"182","QHUANTUM TECHNOLOGY & SERVICES","1","1B-140","51991891885","","","","","","","","","","","","","data/img/letra-81.svg","data/img/rubro-0.svg","","data/fotos/0d5862f72981e7"
+"183","DIBUPERU","1","1B-141","51971212260","","https://www.instagram.com/dibutecai/","https://www.facebook.com/profile.php?id=100093226561886&sk=about","https://www.tiktok.com/@dibuperu.sac?is_from_webapp=1&sender_device=pc","Soporte técnico; Partes y accesorios; Computadoras e impresoras","","","","","","","","data/img/letra-68.svg","data/img/rubro-3.svg","https://www.dibuperusac.com/","data/fotos/fb972fef381dc1"
+"184","TECHNOLOGY FES","1","1B-142","51971124820","","https://www.instagram.com/technologyfes/","https://www.facebook.com/technologyfes/","https://www.tiktok.com/@technology.fes","Zona gamer; Soporte técnico; Partes y accesorios; Computadoras e impresoras","","","","","","","","data/img/letra-84.svg","data/img/rubro-8.svg","https://technologyfes.com/","data/fotos/03707206e78d7d"
+"185","Avilatec","1","1B-143","","","","","","Soporte técnico; Partes y accesorios; Computadoras e impresoras","","","","","","","","data/img/letra-65.svg","data/img/rubro-3.svg","","data/fotos/cf8104e113d929"
+"186","BYHOTECH","1","1B-144","51984119326","","https://www.instagram.com/byhotech/","https://www.facebook.com/ByhotechLima","","Zona gamer; Partes y accesorios; Computadoras e impresoras","","","","Computadoras; Laptops; Accesorios de cómputo","","Genius","","data/img/letra-66.svg","data/img/rubro-8.svg","https://www.byhotech.com","data/fotos/d8894148a601ac"
+"187","COMPU-H","1","1B-147","","","","","","Soporte técnico; Partes y accesorios","","","","","","","","data/img/letra-67.svg","data/img/rubro-3.svg","","data/fotos/73306bec3f4818"
+"188","PACISHOP","1","1B-148","51968761820","","https://www.instagram.com/pacishop.peru/","https://www.facebook.com/PACISHOP.LIMA","","Zona gamer; Soporte técnico; Computadoras e impresoras","","","","","","","","data/img/letra-80.svg","data/img/rubro-8.svg","","data/fotos/500fdd943081bc"
+"189","SERVICIO TECNICO","1","1B-149","","","","","","Soporte técnico","","","","","","","","data/img/letra-83.svg","data/img/rubro-3.svg","","data/fotos/1ea65283ca6581"
+"190","GRUPO CENTRO TECNOLOGICO","1","1B-150","51983403884","","https://www.instagram.com/gct_laptop?igsh=MTZ5ajloaWN5Ymhzcg%3D%3D&utm_source=qr","https://www.facebook.com/share/K2cd9B6ytt4LKmPE/?mibextid=LQQJ4d","https://www.tiktok.com/@gct_laptop?_t=8eQzNk4HYkY&_r=1","Zona gamer; Soporte técnico; Partes y accesorios; Computadoras e impresoras","","","","Laptops; Computadoras; Monitores; Componentes; Periféricos; Impresión; Accesorios","","","","data/img/letra-71.svg","data/img/rubro-8.svg","https://www.grupocentrotecnologico.com/","data/fotos/88d7b8fd42bb33"
+"191","PAMAS","1","1B-151","51912265501","","https://www.instagram.com/tonerpamas/","https://www.facebook.com/pamasperu","https://www.tiktok.com/@pamasprint","Partes y accesorios; Computadoras e impresoras","","","","Audífonos Bluetooth; Headsets; Audífonos in-ear; Parlantes Bluetooth; Parlantes para PC; Gamepads; Headsets gaming; Monitores gaming; Mouse gaming; Mousepads gaming; Sim racing; Streaming; Teclados gaming; Impresoras láser; Impresoras de sublimación; Impresoras de tanque de tinta; Impresoras térmicas","","","","data/img/letra-80.svg","data/img/rubro-4.svg","https://pamas.com.pe/","data/fotos/5da0c520243b65"
+"192","HARD TECH SOLUTIOINS","1","1B-152","","","","","","Zona gamer; Soporte técnico; Computadoras e impresoras","","","","","","","","data/img/letra-72.svg","data/img/rubro-8.svg","","data/fotos/434e512a5a8530"
+"193","CUBATEC","1","1B-154","51952499310","","","","","Partes y accesorios; Computadoras e impresoras","","","","","","","","data/img/letra-67.svg","data/img/rubro-4.svg","","data/fotos/c992ebd7455155"
+"194","RV SERVITEIN","1","1B-155","51999456781","","","","","Soporte técnico","","","","","","","","data/img/letra-82.svg","data/img/rubro-3.svg","","data/fotos/b3da38eb1c4991"
+"195","GRUPO VILLA","1","1B-156-167","51987229264","","","https://www.facebook.com/grupovillahnos?_rdc=1&_rdr","","","","","","","","","","data/img/letra-71.svg","data/img/rubro-0.svg","",""
+"196","COMPUTER TECHNOLOGY","1","1B-157","","","","","","","","","","","","","","data/img/letra-67.svg","data/img/rubro-0.svg","","data/fotos/39b4c1c775560c"
+"197","THINKPRO TECHNOLOGY","1","1B-162","","","","","","Soporte técnico; Partes y accesorios","","","","","","","","data/img/letra-84.svg","data/img/rubro-3.svg","","data/fotos/ad9739651adf14"
+"198","GRUPO 3D TI","1","1B-163","51947107970","","","","","Zona gamer; Soporte técnico; Partes y accesorios; Computadoras e impresoras","","","","Impresoras láser; Impresoras de tinta; Monitores; Laptops; Proyectores","","Epson; ViewSonic","","data/img/letra-71.svg","data/img/rubro-8.svg","https://grupo3dtieirl.com/","data/fotos/01690574265bc5"
+"199","PAMAS","1","1B-165-166","","","","","","Partes y accesorios; Computadoras e impresoras","","","","","","","","data/img/letra-80.svg","data/img/rubro-4.svg","","data/fotos/523bf163679247"
+"200","Grupo Villa","1","1B-167","","","","","","Celulares; Soporte técnico; Partes y accesorios; Computadoras e impresoras","","","","","","","","data/img/letra-71.svg","data/img/rubro-2.svg","",""
+"201","GROUP SELECT zIsac","1","1B-168","51928163320","","","","","Soporte técnico; Partes y accesorios","","","","","","","","data/img/letra-71.svg","data/img/rubro-3.svg","","data/fotos/4658641ae0789e"
+"202","COOL MARK","1","1B-171","","","","","","Partes y accesorios","","","","","","","","data/img/letra-67.svg","data/img/rubro-4.svg","","data/fotos/622e1c81b2763f"
+"203","A&E SERVITECH","1","1B-172","","","","","","","","","","","","","","data/img/letra-65.svg","data/img/rubro-0.svg","","data/fotos/2bfbef612a58dd"
+"204","R&M PORTATILES","1","1B-174","","","","","","Computadoras e impresoras","","","","","","","","data/img/letra-82.svg","data/img/rubro-1.svg","","data/fotos/96535c8768e7a1"
+"205","TECHNO CELL","1","1B-176","51947142676","","","","","","","","","","","","","data/img/letra-84.svg","data/img/rubro-0.svg","","data/fotos/5ff977361fda9a"
+"206","AMA GROUP","1","1B-178","","","","","","Soporte técnico; Partes y accesorios","","","","","","","","data/img/letra-65.svg","data/img/rubro-3.svg","","data/fotos/06cc988d8933f0"
+"207","CGS COMPUTER","2","2A-101-102","","","","","","Computadoras e impresoras","","","","","","","","data/img/letra-67.svg","data/img/rubro-1.svg","","data/fotos/ce495213a8ff19"
+"208","DATA STORE","2","2A-105","51933478684","","","https://www.facebook.com/DataStore","https://www.tiktok.com/@datastore_gaming","Partes y accesorios; Computadoras e impresoras","","","","","","","","data/img/letra-68.svg","data/img/rubro-4.svg","https://datasstore.shop/","data/fotos/ef99501396bf9b"
+"209","SCOYSER","2","2A-109","51935567307","","https://www.instagram.com/scoyser/?igsh=MXVnaHI3MW10aGdhcA%3D%3D","https://www.facebook.com/SCOYSER?mibextid=ZbWKwL","https://www.tiktok.com/@scoyseroficial?_t=8nWaw5Gzlgc&_r=1","Computadoras e impresoras","","","","","","","","data/img/letra-83.svg","data/img/rubro-1.svg","","data/fotos/df110a79001297"
+"210","DANGECY","2","2A-115","51946556504","","https://www.instagram.com/dagency.pe/","https://www.facebook.com/profile.php?id=100081443049632","","Diseño gráfico; Impresiones","","","","","","","","data/img/letra-68.svg","data/img/rubro-7.svg","",""
+"211","ALLIN PRINT","2","2A-119","51981152985","","https://www.instagram.com/allinprintpe/","https://www.facebook.com/allinprintpe","","Diseño gráfico; Impresiones","","","","","Impresión publicitaria","","","data/img/letra-65.svg","data/img/rubro-7.svg","http://allinprint.pe/","data/fotos/654d8d30618e65"
+"212","PARADA GAMER","2","2A-125","51972012232","","","https://www.facebook.com/ParadaGamerStore","https://www.tiktok.com/@paradagamerstore","Zona gamer; Soporte técnico; Partes y accesorios; Computadoras e impresoras","","","","Teclados gamer; Mouse gamer; Combos de teclado y mouse; Teclados inalámbricos; Mouse inalámbricos; Teclados Bluetooth; Mouse Bluetooth; Mousepads gamer; Soportes para audífonos gamer","","","","data/img/letra-80.svg","data/img/rubro-8.svg","https://paradagamer.com/","data/fotos/f8670c979dfbf9"
+"213","ESE SOLUCIONES EFECTIVAS","2","2A-126","","","","","","Impresiones","","","","","","","","data/img/letra-69.svg","data/img/rubro-6.svg","","data/fotos/1c2777d00938c3"
+"214","EM SOLUTIONS PERU","2","2A-127","","","","","","Zona gamer","","","","","","","","data/img/letra-69.svg","data/img/rubro-8.svg","","data/fotos/51c8496a9e9e90"
+"215","COMPUNAR","2","2A-129","51942750642","","https://www.instagram.com/grupo_compunar/?igsh=NDBtMnltcThzbTJ2","https://www.facebook.com/people/COMPUNAR/100041555475213/?mibextid=ZbWKwL","","Soporte técnico; Partes y accesorios; Computadoras e impresoras","","","","","","","","data/img/letra-67.svg","data/img/rubro-3.svg","","data/fotos/97fe7ba26e12f4"
+"216","RED SOLUCIONES","2","2A-130","","","","","","Computadoras e impresoras","","","","","","","","data/img/letra-82.svg","data/img/rubro-1.svg","","data/fotos/020174cec31ab2"
+"217","ESE","2","2A-133","","","","","","Impresiones","","","","","","","","data/img/letra-69.svg","data/img/rubro-6.svg","","data/fotos/37ced7ab62a093"
+"218","CORPORACION AMAO","2","2A-134","51941932014","","","","","Soporte técnico","","","","","","","","data/img/letra-67.svg","data/img/rubro-3.svg","","data/fotos/fdb4b1400d3968"
+"219","IMPORTACIONES PEÑALOPEZ","2","2A-135","51941928914","","","","","Partes y accesorios","","","","","","","","data/img/letra-73.svg","data/img/rubro-4.svg","","data/fotos/92bdd6f1814fb4"
+"220","TARGET COMPUTERS IMPORTACIONES","2","2A-136","51998236581","","","","","","","","","","","","","data/img/letra-84.svg","data/img/rubro-0.svg","","data/fotos/84406c9f0f95ed"
+"221","IDEAS & COLORGRAF","2","2A-139","51971130622","","","","","Impresiones","","","","","","","","data/img/letra-73.svg","data/img/rubro-6.svg","","data/fotos/557f7f2543ee41"
+"222","HCP","2","2A-141","51934523161","","https://www.instagram.com/dibutecai/","https://www.facebook.com/people/Dibutec-AI/pfbid02AhiZd1WYxJ93hXjsvAPEoGd13KHy1whSWLwPNzrABBtF9RwCNW2Qq7MUpgFrb3YLl/?sk=about","https://www.tiktok.com/@dibuperu.sac?is_from_webapp=1&sender_device=pc","Impresiones; Partes y accesorios","","","","","","","","data/img/letra-72.svg","data/img/rubro-6.svg","https://www.dibuperusac.com/","data/fotos/55c84ef7d0ce89"
+"223","HYL SERVICE","2","2A-146","51969871299","","","","","Soporte técnico; Partes y accesorios; Computadoras e impresoras","","","","","","","","data/img/letra-72.svg","data/img/rubro-3.svg","",""
+"224","GSP IMPORT","2","2A-150","51937531996","","https://www.instagram.com/gsp.import?igsh=MXg1ajEyYzlnNW56OQ%3D%3D","https://www.facebook.com/profile.php?id=61558150965581&mibextid=LQQJ4d","https://www.tiktok.com/@gsp.import?_t=8nJOhzjmIon&_r=","Computadoras e impresoras","","","","","","","","data/img/letra-71.svg","data/img/rubro-1.svg","","data/fotos/bad3e722fd7d5a"
+"225","ECONOLAPTOP","2","2A-151","51982088623","","https://www.instagram.com/econolaptop/","https://www.facebook.com/econolaptop","","Computadoras e impresoras","","","","Computadoras; Laptops; Tablets; Consolas","","","","data/img/letra-69.svg","data/img/rubro-1.svg","https://www.econolaptop.com/","data/fotos/d583eaec4f7316"
+"226","GRAFICA VALVERDE","2","2A-159","51961701660","","","https://www.facebook.com/profile.php?id=100064067771000","","Diseño gráfico; Impresiones","","","","","","","","data/img/letra-71.svg","data/img/rubro-7.svg","https://www.instagram.com/graficavalverde/",""
+"227","GRUPO SYSTECH PERU","2","2A-160","51974746572","","https://www.instagram.com/grupo_systech_oficial/","https://www.facebook.com/GrupoSystemTechnology","","Zona gamer; Soporte técnico; Partes y accesorios; Computadoras e impresoras","","","","","","","","data/img/letra-71.svg","data/img/rubro-8.svg","https://gruposystechperu.com/","data/fotos/2aefc8462f58e4"
+"228","CGS COMPUTER","2","2A-169-170","51922211531","","https://www.instagram.com/cgscomputer_oficial/","https://www.facebook.com/CGSComputeroficial","https://www.tiktok.com/@cgs_computer","Computadoras e impresoras","","","","","","","","data/img/letra-67.svg","data/img/rubro-1.svg","https://cgs-computer.pe/public_html/CYM/index.php","data/fotos/b1b27ca6bd7f17"
+"229","AREA 51","2","2A-177","","","","","","Zona gamer; Soporte técnico; Partes y accesorios; Computadoras e impresoras","","","","PC gamer; Laptops gamer","Servicio técnico","MSI","","data/img/letra-65.svg","data/img/rubro-8.svg","","data/fotos/16a462ab0a2ff2"
+"230","MUNDO DE LAS LAPTOPS","2","2B-101","51964397800","","https://www.instagram.com/mundolaptopperu/","https://www.facebook.com/mundodelaptop","","Computadoras e impresoras","","","","Laptops; Computadoras; Impresoras; Tablets; Accesorios para laptop","","Lenovo","","data/img/letra-77.svg","data/img/rubro-1.svg","https://www.mundolaptops.com/","data/fotos/42672838da83f9"
+"231","JMP SOLUCIONES","2","2B-102","51991221333","","https://www.instagram.com/jmpsoluciones/","https://www.facebook.com/jmpsolucionesperu/","","Zona gamer; Soporte técnico; Partes y accesorios; Computadoras e impresoras","","","","","","","","data/img/letra-74.svg","data/img/rubro-8.svg","https://jmpsoluciones.com/","data/fotos/0ed2684954d31f"
+"232","PORTATILES Y REDES","2","2B-103","51960446746","","","https://www.facebook.com/PortatilesyRedesSac","","Partes y accesorios","","","","","","","","data/img/letra-80.svg","data/img/rubro-4.svg","",""
+"233","SERVITEL LAPCOM","2","2B-106","51965878181","","https://www.instagram.com/invites/contact/?igsh=1drgay9sbiqi1&utm_content=kkq5da1","https://www.facebook.com/share/1CusB9RRsk/?mibextid=wwXIfr","https://www.tiktok.com/@servitellapcomeirl?_r=1&_t=ZS-95x7WR9kCZg","Zona gamer; Soporte técnico; Computadoras e impresoras","","","","Laptops","Mantenimiento y reparación de laptops; Soporte remoto; Desarrollo de software","","","data/img/letra-83.svg","data/img/rubro-8.svg","","data/fotos/02a26a91409c68"
+"234","FRANKTEC","2","2B-112","51910894992","","","https://www.facebook.com/profile.php?id=61573389926178&rdid=4MIkZj59mlseQsiz&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F18NwNLNVka%2F#","https://www.tiktok.com/@franktec.per?_r=1&_t=ZS-95vG2CoB3Lh","Computadoras e impresoras","","","","Laptops; PC gamer; Computadoras; Monitores; Proyectores","Soporte técnico; Reparaciones","HP; Lenovo; Acer","","data/img/letra-70.svg","data/img/rubro-1.svg","https://franktecperu.com/","data/fotos/efa0957b751d98"
+"235","SMARTPHONES PLACE","2","2B-114","51922552003","","","","","Celulares","","","","","","","","data/img/letra-83.svg","data/img/rubro-2.svg","","data/fotos/6fef83b1530238"
+"236","GAMERS TECHNOLOGY","2","2B-117","","","","","","Zona gamer; Soporte técnico; Computadoras e impresoras","","","","","","","","data/img/letra-71.svg","data/img/rubro-8.svg","","data/fotos/b807ab874ab2df"
+"237","MM STORE","2","2B-126","51922035904","","https://www.instagram.com/mmstorepe/","https://www.facebook.com/mmstorepe","https://www.tiktok.com/@mmstorepe","Zona gamer; Partes y accesorios","","","","Teclados; Audífonos; Mouse; Mousepads","","Logitech; Razer; HyperX; Corsair; Redragon","","data/img/letra-77.svg","data/img/rubro-8.svg","https://mmstoreperu.com/es-pe","data/fotos/0b6fe327434b9d"
+"238","NEMILANDIA","2","2B-129","51935306019","","https://www.instagram.com/nemilandia/","https://www.facebook.com/p/Nemilandia-SAC-100083072775415/","https://www.tiktok.com/@nemilandia.sac?is_from_webapp=1&sender_device=pc","Soporte técnico","","","","","","","","data/img/letra-78.svg","data/img/rubro-3.svg","https://nemilandiasac.com/","data/fotos/f7c553ea9b2d1d"
+"239","COMPUTER ARMY","2","2B-130-131","51903039171","","","https://www.facebook.com/share/1BLvYMRa4j/","https://www.tiktok.com/@computer_army_peru?_t=ZS-90iPhOtjpOZ&_r=1","Zona gamer; Partes y accesorios; Computadoras e impresoras","","","","Laptops; Procesadores; Tarjetas de video; Memorias RAM; SSD; Fuentes de poder","","Intel; AMD; Corsair; Kingston; ASUS; Lenovo; HP; Dell","","data/img/letra-67.svg","data/img/rubro-8.svg","https://www.compuarmy.com","data/fotos/db4da9502d5228"
+"240","ML PHOTOBOOK","2","2B-132","","","","","","Impresiones","","","","","","","","data/img/letra-77.svg","data/img/rubro-6.svg","","data/fotos/26d89579c10215"
+"241","CARGADORES NOTEBOOKS PERU","2","2B-134","","","","","","Partes y accesorios","","","","","","","","data/img/letra-67.svg","data/img/rubro-4.svg","","data/fotos/844eb134aa83f2"
+"242","EXSUS & LJS","2","2B-136","51996491692","","","","","Soporte técnico; Computadoras e impresoras","","","","","","","","data/img/letra-69.svg","data/img/rubro-3.svg","","data/fotos/493fa2352fab30"
+"243","LA BRUJA STORE","2","2B-140","51908667083","","https://www.instagram.com/labrujastoreaqp","https://www.facebook.com/LaBrujaStoreOficial","https://www.tiktok.com/@labrujastoreaqp","Computadoras e impresoras","","","","Laptops; Procesadores; Memorias RAM; Monitores; Fuentes de poder","Armado de PC","Cooler Master","","data/img/letra-76.svg","data/img/rubro-1.svg","https://labrujastore.com.pe/","data/fotos/d228db549ebed4"
+"244","KEA GAMER STORE","2","2B-141","51902524157","","https://www.instagram.com/kea.gamer.store/","https://www.facebook.com/kea.gamer.store","","Computadoras e impresoras","","","","PC gamer; Laptops; Monitores; Tarjetas gráficas; Teclados; Mouse; Audífonos; Sillas gamer","Armado de PC a medida","Intel; AMD; NVIDIA; ASUS; MSI; Gigabyte; Razer","","data/img/letra-75.svg","data/img/rubro-1.svg","https://keagamerstore.com/","data/fotos/062e27961cfb7c"
+"245","TESIS MOTIVACION","2","2B-143","","","","","","","","","","","","","","data/img/letra-84.svg","data/img/rubro-0.svg","","data/fotos/996192a6ce5cb8"
+"246","LAPTOP EVOLUTION","2","2B-144","","","","","","Soporte técnico; Partes y accesorios","","","","","","","","data/img/letra-76.svg","data/img/rubro-3.svg","","data/fotos/48b3e7e839128d"
+"247","PRAVTEC","2","2B-145","51946049556","","https://www.instagram.com/pravtec?igsh=YXg2dXliajdoYnVz","https://www.facebook.com/PRAVTEC","","Soporte técnico; Partes y accesorios; Computadoras e impresoras","","","","Impresoras; Plotters; Repuestos para copiadoras; Tintas","","Canon","","data/img/letra-80.svg","data/img/rubro-3.svg","https://www.pravtec.com.pe/","data/fotos/f52d2952a6e151"
+"248","ACTIVAR","2","2B-146","","","","","","","","","","","","","","data/img/letra-65.svg","data/img/rubro-0.svg","","data/fotos/b485ae7b5763cf"
+"249","COMPUTER CORPORACION","2","2B-147","","","","","","Zona gamer; Soporte técnico; Partes y accesorios; Computadoras e impresoras","","","","","","","","data/img/letra-67.svg","data/img/rubro-8.svg","","data/fotos/3296fcb65049de"
+"250","TOP SECURITY PERU","2","2B-148","51983428926","","https://www.instagram.com/topsecurityperu/","https://www.facebook.com/cctvtopperu","","Sistemas de seguridad; Soporte técnico; Partes y accesorios","","","","Cámaras de seguridad; Alarmas; Videoporteros; Cerraduras; Control de acceso","Instalación de cámaras y alarmas","Hikvision","","data/img/letra-84.svg","data/img/rubro-5.svg","https://www.topsecurityperu.com/","data/fotos/a33b15c56765f7"
+"251","GRACIAS & COLOR","2","2B-149","","","","","","","","","","","","","","data/img/letra-71.svg","data/img/rubro-0.svg","","data/fotos/ce37c09ef7fba0"
+"252","INKTEC","2","2B-150","51998199960","","https://www.instagram.com/inktecperu_oficial/","https://www.facebook.com/inktec.oficial.peru","","Partes y accesorios; Computadoras e impresoras","","","","","","","","data/img/letra-73.svg","data/img/rubro-4.svg","","data/fotos/24c32132a40242"
+"253","M&M ARTEC","2","2B-151","","","","","","Soporte técnico; Partes y accesorios; Computadoras e impresoras","","","","","","","","data/img/letra-77.svg","data/img/rubro-3.svg","","data/fotos/f4c7899481fee3"
+"254","RYDDICK","2","2B-152","51981749206","","","","","","","","","","","","","data/img/letra-82.svg","data/img/rubro-0.svg","https://ryddickperu.com/","data/fotos/6f348664ae3213"
+"255","INVERSIONES DARFABI","2","2B-153","51942481438","","","","","","","","","","","","","data/img/letra-73.svg","data/img/rubro-0.svg","","data/fotos/344de48cf9c440"
+"256","BOBLINE","2","2B-156","","","","","","Partes y accesorios; Computadoras e impresoras","","","","","","","","data/img/letra-66.svg","data/img/rubro-4.svg","","data/fotos/16512292659fae"
+"257","M&M ARTEC","2","2B-158","","","","","","","","","","","","","","data/img/letra-77.svg","data/img/rubro-0.svg","","data/fotos/83dd54d7fe5327"
+"258","COMPUTER CORPORACION","2","2B-163","51936876401","","https://www.instagram.com/computer.corporacion/","https://www.facebook.com/profile.php?id=61553627290916","https://www.tiktok.com/@computercorporacion?is_from_webapp=1&sender_device=pc","Zona gamer; Soporte técnico; Partes y accesorios; Computadoras e impresoras","","","","","","","","data/img/letra-67.svg","data/img/rubro-8.svg","","data/fotos/24ab0eb3bf146f"
+"259","VT SAC","2","2B-166","","","","","","","","","","","","","","data/img/letra-86.svg","data/img/rubro-0.svg","","data/fotos/87d0a9312501f3"
+"260","GRUPO M&L","2","2B-174","51910681492","","","https://www.facebook.com/grupomylsac","","Soporte técnico; Partes y accesorios; Computadoras e impresoras","","","","","","","","data/img/letra-71.svg","data/img/rubro-3.svg","","data/fotos/16a9d2b9f83ec5"
+"261","HYPROX","2","2B-175","","","","","","Soporte técnico; Computadoras e impresoras","","","","","","","","data/img/letra-72.svg","data/img/rubro-3.svg","","data/fotos/6bd5252c991ed7"
+"262","M&M ARTEC","2","2B-176","","","","","","","","","","","","","","data/img/letra-77.svg","data/img/rubro-0.svg","","data/fotos/5c7e42728964f9"
+"263","WALVERS COMPUTER","2","2B-178","","","","","","","","","","","","","","data/img/letra-87.svg","data/img/rubro-0.svg","","data/fotos/80b8448af7c4fc"
+"264","C&C COMPUTER","2","2B-179","","","","","","","","","","Laptops; Servidores; Monitores; Procesadores; Tarjetas de video; Impresoras; SSD","","MSI; ASUS; AMD; Kingston; Seagate","","data/img/letra-67.svg","data/img/rubro-0.svg","https://cyccomputer.pe/","data/fotos/44b2166eeab6be"
+"265","FITFLOW RETAIL","3","3A-108","51981203709","","https://www.instagram.com/fitflowretail?igsh=dnoyazhwb2ltd2xy","https://www.facebook.com/fitflowretail?mibextid=ZbWKwL","","Sistemas de seguridad","","","","Rociadores; Detectores de incendio; Tuberías; Válvulas; Mangueras contra incendios","","","","data/img/letra-70.svg","data/img/rubro-5.svg","https://fitflowretail.com/","data/fotos/a1eeea3f9aa765"
+"267","CELULARES PERU SMART","3","3B-107","51902744165","","https://www.instagram.com/perusmartoficial/","https://www.facebook.com/perusmartp","https://www.tiktok.com/@celularesperusmart","Celulares; Computadoras e impresoras","","","","Celulares; Laptops; Tablets; Relojes inteligentes","","Apple; Samsung; Xiaomi; Infinix; Honor","","data/img/letra-67.svg","data/img/rubro-2.svg","https://www.peru-smart.com/","data/fotos/f2028e53fbc3f4"
+"268","FOX CELL","3","3B-108","51964997786","","https://www.instagram.com/foxcell_peru/","https://www.facebook.com/profile.php?id=100063744630875","","Celulares","","","","","","","","data/img/letra-70.svg","data/img/rubro-2.svg","",""
+"269","SMART SOLUTION IMPORTS","3","3B-120","51932487091","","https://www.instagram.com/smartsolutionsimports/","https://www.facebook.com/SSolutionsimports/","","Zona gamer","","","","Accesorios gamer","Distribución mayorista","Redragon; T-Dagger","","data/img/letra-83.svg","data/img/rubro-8.svg","https://www.ssimportsperu.com/","data/fotos/2bfd6e92f56720"

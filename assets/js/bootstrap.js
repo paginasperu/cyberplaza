@@ -2,7 +2,7 @@
 (() => {
   const entry = document.getElementById("directoryModule").href;
   const panel = document.getElementById("loadError");
-  const grid = document.getElementById("providerGrid");
+  const grid = document.getElementById("grid");
   const retry = panel.querySelector("button");
   let running = false;
   let generation = 0;
@@ -25,7 +25,12 @@
       try {
         app = await Promise.race([
           import(url.href),
-          new Promise((_, reject) => { timer = setTimeout(() => reject(new Error("El programa no terminó de descargar")), 8000); }),
+          new Promise((_, reject) => {
+            timer = setTimeout(
+              () => reject(new Error("El programa no terminó de descargar")),
+              8000,
+            );
+          }),
         ]);
         break;
       } catch (error) {
@@ -33,21 +38,27 @@
         console.error(error);
         document.getElementById("resultsCount").textContent = "Reconectando…";
         if (attempt < 2) await wait(attempt === 0 ? 500 : 1500);
-      } finally { clearTimeout(timer); }
+      } finally {
+        clearTimeout(timer);
+      }
     }
     if (app) {
       retry.onclick = null;
       try {
-        app.start();
+        await app.start();
         // La instalación es opcional; tampoco demora DOMContentLoaded.
-        const install = document.getElementById("directoryModule").dataset.installSrc;
-        if (install) void import(new URL(install, location.href).href).catch(console.error);
+        const install =
+          document.getElementById("directoryModule").dataset.installSrc;
+        if (install)
+          void import(new URL(install, location.href).href).catch(
+            console.error,
+          );
         running = false;
         return;
       } catch (error) {
         lastError = error;
         // No repetir la inicialización si ya llegó a registrar eventos.
-        retry.onclick = () => location.reload();
+        retry.onclick = run;
       }
     } else {
       retry.onclick = run;
@@ -55,10 +66,15 @@
     console.error("No se pudo iniciar Cyber Plaza", lastError);
     grid.replaceChildren();
     grid.setAttribute("aria-busy", "false");
-    document.getElementById("resultsCount").textContent = "No se pudo abrir el directorio";
-    panel.querySelector("p").textContent = "No pudimos completar la conexión. Puedes intentarlo de nuevo.";
+    document.getElementById("resultsCount").textContent =
+      "No se pudo abrir el directorio";
+    panel.querySelector("p").textContent =
+      "No pudimos completar la conexión. Puedes intentarlo de nuevo.";
     panel.hidden = false;
     running = false;
   }
+  window.addEventListener("online", () => {
+    if (!panel.hidden) run();
+  });
   void run();
 })();
