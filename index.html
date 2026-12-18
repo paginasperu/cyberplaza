@@ -6,10 +6,11 @@
       name="viewport"
       content="width=device-width,initial-scale=1,viewport-fit=cover"
     />
-    <title>Cyber Plaza | Negocios, descuentos y premios</title>
+    <meta name="umami-website-id" content="93d69c99-7982-49da-9eeb-e3cea241b11c" />
+    <title>Cyber Plaza</title>
     <meta
       name="description"
-      content="Explora las tiendas de Cyber Plaza. Busca productos, servicios y marcas, encuentra descuentos y contacta a los negocios por WhatsApp."
+      content="Directorio web gratuito para explorar negocios, descuentos y premios en Cyber Plaza."
     />
     <link rel="canonical" href="https://cyberplaza.oficial.pe/" />
     <meta name="theme-color" content="#ffffff" />
@@ -25,41 +26,41 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       property="og:title"
-      content="Cyber Plaza | Negocios, descuentos y premios"
+      content="Cyber Plaza"
     />
     <meta
       property="og:description"
-      content="Explora tiendas, descuentos y premios de Cyber Plaza."
+      content="Directorio web de negocios, descuentos y premios."
     />
     <meta
       property="og:image"
-      content="https://cyberplaza.oficial.pe/assets/img/cyber-plaza-v2.png"
+      content="https://cyberplaza.oficial.pe/assets/img/cyber-plaza-social.png"
     />
     <meta
       property="og:image:alt"
-      content="Cyber Plaza · Negocios, descuentos y premios"
+      content="Cyber Plaza"
     />
     <meta
       name="twitter:title"
-      content="Cyber Plaza | Negocios, descuentos y premios"
+      content="Cyber Plaza"
     />
     <meta
       name="twitter:description"
-      content="Explora tiendas, descuentos y premios de Cyber Plaza."
+      content="Directorio web de negocios, descuentos y premios."
     />
     <meta
       name="twitter:image"
-      content="https://cyberplaza.oficial.pe/assets/img/cyber-plaza-v2.png"
+      content="https://cyberplaza.oficial.pe/assets/img/cyber-plaza-social.png"
     />
     <meta
       name="twitter:image:alt"
-      content="Cyber Plaza · Negocios, descuentos y premios"
+      content="Cyber Plaza"
     />
-    <link rel="stylesheet" href="style.css?v=6ce01430b810" />
+    <link rel="stylesheet" href="style.css?v=e462b3e72f65" />
     <link
       rel="modulepreload"
       id="directoryModule"
-      href="assets/js/directory.js?v=564de49c19c4"
+      href="assets/js/directory.js?v=83f795e19a29"
     />
   </head>
   <body>
@@ -75,13 +76,14 @@
       >Activa JavaScript para explorar las tiendas de Cyber Plaza.</noscript
     >
 
+    <aside id="installBanner" hidden><img src="assets/img/icon-192.png?v=82d890b51b1f" alt="" width="32" height="32"><strong>Cyber Plaza</strong><button id="installApp">Instalar</button><button id="dismissInstall">Ahora no</button></aside>
     <header>
       <label id="search"></label
       ><button id="filters" aria-label="Filtros"></button>
     </header>
     <nav></nav>
     <div id="hint" role="status"></div>
-    <main id="grid"></main>
+    <div id="sectionStatus" role="status" hidden></div><main id="grid"></main>
     <p id="empty" hidden></p>
     <dialog id="panel"></dialog>
     <dialog id="post"></dialog>

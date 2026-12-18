@@ -217,8 +217,8 @@ select {
 }
 .sheet {
   display: grid;
-  grid-template-columns: 1.1fr 1fr;
-  grid-template-rows: auto 1fr auto;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  grid-template-rows: auto minmax(0, 1fr) auto;
   height: min(85vh, 690px);
 }
 .photo {
@@ -478,6 +478,16 @@ button:active {
   padding: 16px 18px;
   overflow-wrap: anywhere;
 }
+.copy .offer {
+  text-align: left;
+  justify-content: space-between;
+  gap: 10px;
+  width: 100%;
+}
+.copy .offer::after {
+  content: "→";
+  flex: none;
+}
 .copy p {
   margin: 0 0 12px;
   color: #42454b;
@@ -573,7 +583,7 @@ button:active {
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  dialog[open] {
+  #panel[open] {
     animation: appear 0.17s ease-out;
   }
   nav button {
@@ -619,4 +629,79 @@ nav button:active {
 body:has(#grid[aria-busy="true"]) nav,
 body:has(#loadError:not([hidden])) nav {
   display: none;
+}
+#installBanner:not([hidden]) {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 600px;
+  margin: auto;
+  padding: 10px 12px;
+  font-size: 14px;
+}
+#installBanner strong {
+  margin-right: auto;
+  letter-spacing: -0.3px;
+}
+#installBanner button {
+  font-weight: 600;
+  min-height: 38px;
+}
+#installApp {
+  background: #18181b;
+  color: white;
+  border-radius: 22px;
+  padding: 0 17px;
+}
+#dismissInstall,
+.number {
+  color: #56606b;
+}
+#sectionStatus {
+  text-align: center;
+  padding: 20px;
+}
+#sectionStatus button {
+  font-weight: 600;
+  text-decoration: underline;
+}
+#post .photo {
+  background: #f4f5f7;
+}
+#post .photo img {
+  display: block;
+  background: linear-gradient(105deg, #f4f5f7, #e8eaed, #f4f5f7);
+  color: transparent;
+}
+#post .photo .blank {
+  height: 100%;
+  min-height: 160px;
+}
+#post .number {
+  font-size: 14px;
+}
+#grid button {
+  -webkit-tap-highlight-color: transparent;
+}
+@media (max-width: 350px) {
+  #installBanner:not([hidden]) {
+    gap: 7px;
+    font-size: 13px;
+  }
+  #installApp {
+    padding: 0 12px;
+  }
+}
+@media (min-width: 761px) {
+  #post .photo {
+    min-width: 0;
+    overflow: clip;
+  }
+  #post .copy {
+    min-height: 0;
+    overscroll-behavior: contain;
+  }
+  #post .photo img {
+    background: #101114;
+  }
 }

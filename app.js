@@ -1,3 +1,5 @@
+import { track } from "./assets/js/metrics.js";
+import ratios from "./assets/js/photo-ratios.json";
 import { parseCsv } from "./assets/js/csv.js";
 import { fetchText } from "./assets/js/request.js";
 import { money } from "./assets/js/data.js";
@@ -10,6 +12,7 @@ function installed() {
 function markInstalled() {
   installedHere = true;
   promptEvent = null;
+  document.querySelector("#installBanner").hidden = true;
   const button = document.querySelector("#install");
   if (button) button.hidden = true;
 }
@@ -35,24 +38,74 @@ window.addEventListener("appinstalled", markInstalled);
 document.addEventListener("visibilitychange", () => {
   if (!document.hidden) checkInstalled();
 });
+const snooze = "cyberplaza.install.snoozedUntil";
+function showBanner() {
+  let later = false;
+  try {
+    later = Number(localStorage.getItem(snooze)) > Date.now();
+  } catch {}
+  const supported =
+    /Chrome|Chromium|Edg\//.test(navigator.userAgent) ||
+    (/iPhone|iPad|iPod/.test(navigator.userAgent) &&
+      /Safari/.test(navigator.userAgent));
+  document.querySelector("#installBanner").hidden = !!(
+    installed() ||
+    later ||
+    (!promptEvent && !supported)
+  );
+}
+function sessionOrder() {
+  let seed = crypto.getRandomValues(new Uint32Array(1))[0];
+  try {
+    seed = Number(sessionStorage.getItem("cp.seed")) || seed;
+    sessionStorage.setItem("cp.seed", seed);
+  } catch {}
+  return (id) => {
+    let x = Number(id) ^ seed;
+    x = Math.imul(x ^ (x >>> 16), 0x7feb352d);
+    x = Math.imul(x ^ (x >>> 15), 0x846ca68b);
+    return (x ^ (x >>> 16)) >>> 0;
+  };
+}
 export async function start() {
   checkInstalled();
-  const [locales, all] = await Promise.all(
-    ["negocios", "promociones"].map(async (n) =>
-      parseCsv(await fetchText("data/" + n + ".csv")),
-    ),
-  );
-  if (!locales.length) throw Error("CSV de negocios vacío");
+  const locales = [],
+    all = [],
+    items = [],
+    offers = [];
+  const state = ["pending", "pending"],
+    files = ["negocios", "promociones"];
+  const random = sessionOrder();
+  async function load(i) {
+    state[i] = "pending";
+    try {
+      const raw = await fetchText("data/" + files[i] + ".csv", {
+        timeout: 4500,
+        attempts: 2,
+      });
+      const rows = parseCsv(raw);
+      const keys = i
+        ? ["id", "negocio_id", "titulo", "tipo", "categoria"]
+        : ["id", "nombre", "tienda", "piso", "categoria"];
+      if (
+        !keys.every((k) =>
+          raw.split(/\r?\n/, 1)[0].replaceAll('"', "").split(",").includes(k),
+        ) ||
+        (!i && !rows.length) ||
+        rows.some((r) => !r.id || !keys.every((k) => k in r))
+      )
+        throw Error("Archivo inválido");
+      const target = i ? all : locales;
+      target.splice(0, target.length, ...rows);
+      state[i] = "ready";
+    } catch {
+      state[i] = "failed";
+    }
+  }
+  const tasks = [load(0), load(1)];
   const today = new Date().toLocaleDateString("sv-SE", {
     timeZone: "America/Lima",
   });
-  const promos = all.filter(
-    (p) =>
-      p.ejemplo !== "1" &&
-      (!p.vigencia_hasta || p.vigencia_hasta >= today) &&
-      locales.some((b) => b.id === p.negocio_id),
-  );
-
   const grid = document.querySelector("#grid"),
     hint = document.querySelector("#hint"),
     filters = document.querySelector("#filters"),
@@ -106,42 +159,71 @@ export async function start() {
         "</button>",
     )
     .join("");
-  const items = locales.map((b) => ({ b, ...b })),
-    offers = promos.map((p) => ({
-      b: locales.find((b) => b.id === p.negocio_id) || {},
-      ...p,
-    }));
-  for (const r of items.concat(offers))
-    r.index = [
-      "nombre",
-      "categoria",
-      "tipo",
-      "productos",
-      "servicios",
-      "marcas",
-      "busqueda",
-      "descripcion_corta",
-      "descripcion_larga",
-      "web",
-      "instagram",
-      "facebook",
-      "tiktok",
-      "whatsapp",
-      "telefono_fijo",
-      "tienda",
-      "piso",
-    ]
-      .map((k) => r.b[k])
-      .concat(
-        r.titulo,
-        r.descripcion,
-        r.especificaciones,
+  function indexData() {
+    const promos = all.filter(
+      (p) =>
+        p.ejemplo !== "1" &&
+        (!p.vigencia_hasta || p.vigencia_hasta >= today) &&
+        (state[0] !== "ready" || locales.some((b) => b.id === p.negocio_id)),
+    );
+    items.splice(
+      0,
+      items.length,
+      ...locales.map((b) => ({ b, ...b, rank: random(b.id) })),
+    );
+    offers.splice(
+      0,
+      offers.length,
+      ...promos.map((p) => ({
+        b: locales.find((b) => b.id === p.negocio_id) || {},
+        ...p,
+      })),
+    );
+    for (const r of items.concat(offers))
+      r.index = [
+        "nombre",
+        "categoria",
+        "tipo",
+        "productos",
+        "servicios",
+        "marcas",
+        "busqueda",
+        "descripcion_corta",
+        "descripcion_larga",
+        "web",
+        "instagram",
+        "facebook",
+        "tiktok",
+        "whatsapp",
+        "telefono_fijo",
+        "tienda",
+        "piso",
+      ]
+        .map((k) => r.b[k])
+        .concat(
+          r.titulo,
+          r.descripcion,
+          r.especificaciones,
+          r.categoria,
+          "piso " + (r.b.piso || ""),
+          "local " + (r.b.tienda || ""),
+        )
+        .filter(Boolean)
+        .map(norm);
+    for (const r of items.concat(offers))
+      r.words = [
+        r.b.nombre,
         r.categoria,
-        "piso " + (r.b.piso || ""),
-        "local " + (r.b.tienda || ""),
-      )
-      .filter(Boolean)
-      .map(norm);
+        r.b.productos,
+        r.b.servicios,
+        r.b.marcas,
+        r.titulo,
+      ]
+        .join(" ")
+        .split(/[^\p{L}0-9]+/u)
+        .map(norm)
+        .filter(Boolean);
+  }
   const initial = new URLSearchParams(location.search);
   let mode =
       history.state?.view ??
@@ -157,6 +239,43 @@ export async function start() {
     f.cat = initial.get("cat") || "";
     f.floor = initial.get("piso") || "";
   }
+  const priceCodes = ["hasta50", "50-100", "100-200", "200+"];
+  const orders = [
+    "A–Z",
+    "Z–A",
+    "Piso",
+    "Menor precio",
+    "Mayor precio",
+    "Vencimiento",
+    "Con promociones",
+  ];
+  if (!history.state?.filters && orders.includes(initial.get("orden")))
+    f.order = initial.get("orden");
+  function listUrl() {
+    const u = new URL(location.href);
+    for (const k of [
+      "q",
+      "piso",
+      "cat",
+      "precio",
+      "orden",
+      "negocio",
+      "promo",
+      "view",
+      "tipo",
+    ])
+      u.searchParams.delete(k);
+    for (const [k, v] of Object.entries({
+      q: q.value.trim(),
+      piso: f.floor,
+      cat: f.cat,
+      precio: priceCodes[Object.keys(prices).indexOf(f.price)],
+      orden: f.order,
+      tipo: ["", "descuentos", "premios"][mode],
+    }))
+      if (v) u.searchParams.set(k, v);
+    return u.pathname + u.search;
+  }
   function picture(r, full = false) {
     const path = r.foto
       ? r.foto + (full ? "" : "-sm") + ".webp"
@@ -164,7 +283,18 @@ export async function start() {
         ? r.banner
         : "";
     return path
-      ? '<img loading="lazy" alt="' +
+      ? "<img " +
+          (full
+            ? 'style="aspect-ratio:' +
+              (ratios[path] || 1) +
+              (r.foto && /^data\/fotos\/[a-f0-9]+$/.test(r.foto)
+                ? ";background-image:url(" +
+                  r.foto +
+                  "-sm.webp);background-repeat:no-repeat;background-position:center;background-size:contain"
+                : "") +
+              '" '
+            : "") +
+          'loading="lazy" alt="' +
           esc(r.titulo || r.nombre) +
           '" src="' +
           esc(path) +
@@ -184,30 +314,36 @@ export async function start() {
         a.slice(i + 2) === b.slice(i + 2))
     );
   }
-  for (const r of items.concat(offers))
-    r.words = [
-      r.b.nombre,
-      r.categoria,
-      r.b.productos,
-      r.b.servicios,
-      r.b.marcas,
-      r.titulo,
-    ]
-      .join(" ")
-      .split(/[^\p{L}0-9]+/u)
-      .map(norm)
-      .filter(Boolean);
   const prices = {
-    "Hasta S/ 50": (n) => n <= 50,
-    "S/ 50 a 100": (n) => n >= 50 && n <= 100,
-    "S/ 100 a 200": (n) => n >= 100 && n <= 200,
-    "Desde S/ 200": (n) => n >= 200,
+    "Hasta S/ 50": (n) => n > 0 && n <= 50,
+    "S/ 50 a 100": (n) => n > 50 && n <= 100,
+    "S/ 100 a 200": (n) => n > 100 && n <= 200,
+    "Más de S/ 200": (n) => n > 200,
   };
+  if (!history.state?.filters && mode === 1)
+    f.price =
+      Object.keys(prices)[priceCodes.indexOf(initial.get("precio"))] || "";
   function draw() {
+    const detail = /[?&](promo|negocio)=/.test(location.search);
+    const status = $("#sectionStatus"),
+      i = mode ? 1 : 0;
+    status.hidden = state[i] === "ready";
+    status.textContent =
+      state[i] === "pending"
+        ? "Cargando…"
+        : state[i] === "failed"
+          ? "No se pudo cargar esta sección. "
+          : "";
+    if (state[i] === "failed") {
+      const retry = document.createElement("button");
+      retry.textContent = "Reintentar";
+      retry.onclick = recover;
+      status.append(retry);
+    }
     history.replaceState(
       { ...history.state, view: mode, query: q.value, filters: f },
       "",
-      location.href,
+      detail ? location.href : listUrl(),
     );
     const terms = q.value.trim().split(/\s+/).map(norm).filter(Boolean);
     hint.replaceChildren();
@@ -223,7 +359,7 @@ export async function start() {
         (!f.floor || r.b.piso === f.floor) &&
         (!f.price || prices[f.price]?.(Number(r.precio_rebajado))),
     );
-    if (q.value.trim()) {
+    if (q.value.trim() && state[i] === "ready") {
       const base = list;
       list = base.filter(
         (r) =>
@@ -270,7 +406,11 @@ export async function start() {
                   .flatMap((r) => (r.categoria || "").split("; "))
                   .filter(Boolean),
               ),
-            ].slice(0, 2);
+            ]
+              .filter((c) =>
+                terms.some((t) => t.length > 2 && norm(c).includes(t)),
+              )
+              .slice(0, 2);
         for (const s of [...choices, "Borrar búsqueda"]) {
           const btn = document.createElement("button");
           btn.textContent = s;
@@ -283,7 +423,24 @@ export async function start() {
         }
       }
     }
-    if (f.order === "Piso")
+    if (f.order === "Con promociones") {
+      const promoted = new Set(offers.map((o) => o.negocio_id));
+      list.sort(
+        (a, b) =>
+          Number(promoted.has(b.id)) - Number(promoted.has(a.id)) ||
+          a.rank - b.rank,
+      );
+    } else if (f.order === "Vencimiento")
+      list.sort((a, b) =>
+        (a.vigencia_hasta || "9999").localeCompare(b.vigencia_hasta || "9999"),
+      );
+    else if (["Menor precio", "Mayor precio"].includes(f.order))
+      list.sort(
+        (a, b) =>
+          (a.precio_rebajado - b.precio_rebajado) *
+          (f.order === "Menor precio" ? 1 : -1),
+      );
+    else if (f.order === "Piso")
       list.sort(
         (a, b) =>
           (Number(a.b.piso) || 0) - (Number(b.b.piso) || 0) ||
@@ -295,7 +452,11 @@ export async function start() {
           (f.order === "A–Z" ? 1 : -1) *
           (a.nombre || a.titulo).localeCompare(b.nombre || b.titulo, "es"),
       );
-    else list.sort((a, b) => Number(!!b.foto) - Number(!!a.foto));
+    else
+      list.sort(
+        (a, b) =>
+          Number(!!b.foto) - Number(!!a.foto) || (a.rank || 0) - (b.rank || 0),
+      );
     const n = Object.values(f).filter(Boolean).length;
     filters.innerHTML = ico(4) + (n ? "<span id=badge>" + n + "</span>" : "");
     document
@@ -315,7 +476,7 @@ export async function start() {
           "</button>",
       )
       .join("");
-    empty.hidden = !!list.length || !!hint.textContent;
+    empty.hidden = state[i] !== "ready" || !!list.length || !!hint.textContent;
     empty.textContent =
       mode === 1 && !offers.some((r) => r.tipo === "Descuento")
         ? "Descuentos · Próximamente"
@@ -329,7 +490,16 @@ export async function start() {
     draw();
     scrollTo(0, 0);
   }
+  let queryTimer;
   q.oninput = () => {
+    clearTimeout(queryTimer);
+    queryTimer = setTimeout(() => {
+      if (q.value.trim())
+        track(list.length ? "busqueda" : "sin-resultados", {
+          resultados: list.length,
+          seccion: sections[mode],
+        });
+    }, 750);
     draw();
     scrollTo(0, 0);
   };
@@ -371,7 +541,7 @@ export async function start() {
       field(
         "cat",
         "Categoría",
-        locales.flatMap((b) => b.categoria.split("; ")),
+        (mode ? offers : locales).flatMap((b) => b.categoria.split("; ")),
       ) +
         field(
           "floor",
@@ -379,7 +549,17 @@ export async function start() {
           locales.map((b) => b.piso),
         ) +
         (mode === 1 ? field("price", "Precio", Object.keys(prices)) : "") +
-        field("order", "Ordenar", ["A–Z", "Z–A", "Piso"]) +
+        field(
+          "order",
+          "Ordenar",
+          orders.filter(
+            (_, i) =>
+              i < 3 ||
+              (!mode && i === 6) ||
+              (mode && i === 5) ||
+              (mode === 1 && (i === 3 || i === 4)),
+          ),
+        ) +
         "<button id=clear>Limpiar filtros</button><button class=apply>Aplicar</button>",
     );
     const fields = [...panel.querySelectorAll("select")];
@@ -405,11 +585,24 @@ export async function start() {
     '">' +
     esc(label) +
     "</a>";
+  const banner = $("#installBanner");
+  $("#dismissInstall").onclick = () => {
+    banner.hidden = true;
+    try {
+      localStorage.setItem(snooze, String(Date.now() + 7 * 86400000));
+    } catch {}
+  };
+  $("#installApp").onclick = () => installApp();
+  showBanner();
+  window.addEventListener("beforeinstallprompt", showBanner);
+  standalone.onchange = showBanner;
   function menu() {
     const wa = (title, msg) =>
       link(
         "https://wa.me/51950141414?text=" +
-          encodeURIComponent("Hola, " + msg + " en Cyber Plaza."),
+          encodeURIComponent(
+            "Hola, " + msg + " en https://cyberplaza.oficial.pe",
+          ),
         title,
       );
     pop(
@@ -429,26 +622,27 @@ export async function start() {
       );
     const install = $("#install");
     install.hidden = installed();
-    install.onclick = async () => {
-      panel.close();
-      if (!promptEvent) {
-        pop(
-          "Instalar aplicación",
-          /iPad|iPhone|iPod/.test(navigator.userAgent)
-            ? "En Safari, toca Compartir y luego Añadir a pantalla de inicio."
-            : "En el menú del navegador, elige Instalar aplicación o Añadir a pantalla de inicio.",
-        );
-        return;
-      }
-      const event = promptEvent;
-      promptEvent = null;
-      try {
-        await event.prompt();
-        if ((await event.userChoice).outcome === "accepted") markInstalled();
-      } catch {
-        checkInstalled();
-      }
-    };
+    install.onclick = installApp;
+  }
+  async function installApp() {
+    panel.close();
+    if (!promptEvent) {
+      pop(
+        "Instalar aplicación",
+        /iPad|iPhone|iPod/.test(navigator.userAgent)
+          ? "En Safari, toca Compartir y luego Añadir a pantalla de inicio."
+          : "En el menú del navegador, elige Instalar aplicación o Añadir a pantalla de inicio.",
+      );
+      return;
+    }
+    const event = promptEvent;
+    promptEvent = null;
+    try {
+      await event.prompt();
+      if ((await event.userChoice).outcome === "accepted") markInstalled();
+    } catch {
+      checkInstalled();
+    }
   }
   document.querySelectorAll("nav button").forEach(
     (b, i) =>
@@ -461,6 +655,7 @@ export async function start() {
           return;
         }
         mode = i;
+        track("seccion", { seccion: sections[i] });
         history.pushState(
           { view: i },
           "",
@@ -475,12 +670,12 @@ export async function start() {
     const b = r.b,
       p = !!r.titulo,
       i = list.indexOf(r),
-      name = b.nombre || "Ejemplo",
+      name = b.nombre || "Cyber Plaza",
       loc = b.tienda
         ? (b.piso === "Semisótano" ? b.piso : "Piso " + b.piso) +
           " · Local " +
           b.tienda
-        : "Promoción ilustrativa";
+        : "Datos del local pendientes";
     const prev = i > 0,
       next = i >= 0 && i < list.length - 1;
     const details = [
@@ -546,8 +741,10 @@ export async function start() {
                   '">' +
                   esc(o.titulo) +
                   " · " +
-                  money(o.precio_rebajado) +
-                  " →</button>",
+                  (o.tipo === "Descuento"
+                    ? money(o.precio_rebajado)
+                    : esc(o.tipo)) +
+                  "</button>",
               )
               .join("");
     const backBar =
@@ -555,7 +752,11 @@ export async function start() {
       ico(7) +
       "</button>Explorar</div>";
     const markup =
-      "<div class=sheet><div class=photo>" +
+      '<div class=sheet data-business="' +
+      esc(b.id || r.negocio_id) +
+      '" data-promo="' +
+      esc(p ? r.id : "") +
+      '"><div class=photo>' +
       picture(r, true) +
       '</div><div class="identity row">' +
       (b.logo && !b.logo.includes("letra-")
@@ -571,6 +772,14 @@ export async function start() {
       promo +
       esc(b.descripcion_larga || b.descripcion_corta) +
       details +
+      (b.whatsapp
+        ? '<p class="number">WhatsApp · ' +
+          esc(b.whatsapp.replace(/^51(\d{3})(\d{3})(\d{3})$/, "+51 $1 $2 $3")) +
+          "</p>"
+        : "") +
+      (!details && !links && !p && !b.whatsapp && !b.telefono_fijo
+        ? '<p class="number">Consulta directamente en el local.</p>'
+        : "") +
       links +
       (b.telefono_fijo ? link("tel:" + b.telefono_fijo, b.telefono_fijo) : "") +
       '</div><div class="actions row">' +
@@ -581,7 +790,7 @@ export async function start() {
           encodeURIComponent(
             "Hola, vi " +
               (r.titulo || name) +
-              " en Cyber Plaza. Quisiera más información.",
+              " en https://cyberplaza.oficial.pe y quisiera más información.",
           ) +
           '">WhatsApp</a>'
         : p
@@ -599,7 +808,24 @@ export async function start() {
         : "");
     return { markup, arrows, backBar };
   }
+  function detailUrl(r) {
+    return (
+      location.pathname + "?" + (r.titulo ? "promo" : "negocio") + "=" + r.id
+    );
+  }
+  function viewed(r) {
+    track("ficha", {
+      negocio: r.b.id || r.negocio_id,
+      promo: r.titulo ? r.id : "",
+    });
+  }
+  let scrollFrame;
   function openItem(r, replace = false) {
+    if (!r) return;
+    cancelAnimationFrame(scrollFrame);
+    post.onscroll = null;
+    if (!post.open || active?.id !== r.id || !!active?.titulo !== !!r.titulo)
+      viewed(r);
     feed?.disconnect();
     active = r;
     const url =
@@ -630,6 +856,7 @@ export async function start() {
         ) {
           const el = document.createElement("article");
           el.innerHTML = render(sequence[cursor]).markup;
+          el.dataset.position = cursor;
           stream.append(el);
         }
         if (cursor < sequence.length) feed.observe(stream.lastElementChild);
@@ -642,6 +869,25 @@ export async function start() {
         { root: post, rootMargin: "500px" },
       );
       add();
+      post.onscroll = () => {
+        cancelAnimationFrame(scrollFrame);
+        scrollFrame = requestAnimationFrame(() => {
+          if (!post.open || !stream.isConnected) return;
+          const rect = post.getBoundingClientRect();
+          const current = document
+            .elementFromPoint(
+              rect.x + rect.width / 2,
+              rect.y + Math.min(190, rect.height * 0.38),
+            )
+            ?.closest("#stream article");
+          const item = sequence[current?.dataset.position];
+          if (item && active !== item) {
+            active = item;
+            history.replaceState(history.state, "", detailUrl(item));
+            viewed(item);
+          }
+        });
+      };
     }
     post.querySelectorAll(".close").forEach((el) => (el.onclick = back));
     post
@@ -718,7 +964,12 @@ export async function start() {
         offers.find((o) => o.id === u.get("promo")) ||
         items.find((o) => o.id === u.get("negocio"));
     if (r) {
-      if (!post.open && !history.state?.detail && r.titulo && mode === 0) {
+      if (
+        !post.open &&
+        !history.state?.detail &&
+        r.titulo &&
+        mode !== (r.tipo === "Descuento" ? 1 : 2)
+      ) {
         mode = r.tipo === "Descuento" ? 1 : 2;
         draw();
       }
@@ -726,6 +977,11 @@ export async function start() {
     } else {
       feed?.disconnect();
       post.close();
+      if (
+        (u.has("promo") && state[1] !== "ready") ||
+        (u.has("negocio") && state[0] !== "ready")
+      )
+        return;
       if (u.has("promo") || u.has("negocio")) {
         pop(
           "Ficha no disponible",
@@ -751,9 +1007,43 @@ export async function start() {
     }
     route();
   };
-  draw();
-  route();
-
+  function refresh() {
+    indexData();
+    draw();
+    if (!post.open) route();
+    else if (active) {
+      const refreshed = (active.titulo ? offers : items).find(
+        (r) => r.id === active.id,
+      );
+      if (refreshed) {
+        const y = post.scrollTop;
+        openItem(refreshed, true);
+        post.scrollTop = y;
+      }
+    }
+  }
+  async function recover() {
+    const pending = state.flatMap((s, i) => (s === "failed" ? [load(i)] : []));
+    if (!pending.length) return;
+    draw();
+    await Promise.all(pending);
+    refresh();
+  }
+  window.addEventListener("online", recover);
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) recover();
+  });
+  if (initial.has("promo") && !history.state?.detail) mode = 1;
+  await Promise.race([
+    Promise.all(tasks),
+    new Promise((done) => setTimeout(done, 650)),
+  ]);
+  const waiting = state.includes("pending");
+  refresh();
+  if (waiting)
+    tasks.forEach((task, i) => {
+      if (state[i] === "pending") task.then(refresh);
+    });
   grid.setAttribute("aria-busy", "false");
   document.querySelector("#resultsCount").textContent = "";
 }

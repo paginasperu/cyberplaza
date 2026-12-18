@@ -29,6 +29,8 @@ async function run(width) {
   p.on("pageerror", (e) => errors.push(e.message));
   p.setDefaultTimeout(5000);
   let retry = 0;
+  // No contar sesiones automatizadas en Umami.
+  await p.route("https://cloud.umami.is/**", (r) => r.abort());
   if (!live)
     await p.route("**/*", (route) => {
       const u = new URL(route.request().url());
