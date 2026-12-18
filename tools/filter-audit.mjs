@@ -20,6 +20,133 @@ const browser = await chromium.launch({
   ...(process.platform === "win32" ? { channel: "chrome" } : {}),
   ignoreDefaultArgs: ["--hide-scrollbars"],
 });
+// Mount probes only in the isolated test page. The site's own event handlers
+// decide when to retry, when to show a thumbnail and when to show the name.
+async function auditPhotos(page, refs) {
+  const simulate = process.argv.includes("--simulate-photos");
+  assert.ok(!live || !simulate, "Las simulaciones solo se ejecutan en local");
+  const paths = [...new Set(refs.map((r) => r.src))];
+  const failures = new Map();
+  const key = (url) => new URL(url).pathname.slice(1);
+  const record = (url, reason) => {
+    const path = key(url);
+    failures.set(path, [...(failures.get(path) || []), reason]);
+  };
+  page.on("response", (r) => {
+    if (r.status() >= 400) record(r.url(), "HTTP " + r.status());
+  });
+  page.on("requestfailed", (r) => record(r.url(), r.failure()?.errorText));
+  if (simulate) {
+    const [a, , c, , , d] = paths;
+    await page.route("**/data/fotos/**", (r) => {
+      const url = new URL(r.request().url());
+      const path = key(url);
+      if (
+        (path === a && url.search !== "?retry=0-2") ||
+        path === c ||
+        path === d
+      )
+        return r.abort("connectionreset");
+      return r.fallback();
+    });
+  }
+  const results = await page.evaluate(
+    async ({ paths, simulate }) => {
+      const probe = (src) =>
+        new Promise((resolve) => {
+          const full = /\/fotos\/[^/]+(?<!-sm)\.webp$/.test(src);
+          const box = document.createElement("div");
+          if (full) box.className = "photo";
+          box.style.cssText =
+            "position:fixed;left:-500px;top:0;width:80px;height:80px";
+          const img = new Image();
+          img.alt = src;
+          box.append(img);
+          document.getElementById(full ? "post" : "grid").append(box);
+          const errors = [];
+          let done = false;
+          const finish = (status) => {
+            if (done) return;
+            done = true;
+            clearTimeout(timer);
+            box.remove();
+            resolve({ src, status, errors });
+          };
+          const timer = setTimeout(() => finish("inconclusa"), 30000);
+          img.onerror = () => {
+            errors.push(img.currentSrc || img.src);
+            if (
+              box.querySelector(".blank") &&
+              img.classList.contains("photo-hidden")
+            )
+              finish("soloNombre");
+          };
+          img.onload = async () => {
+            try {
+              await img.decode();
+            } catch {
+              finish("inconclusa");
+              return;
+            }
+            if (!img.naturalWidth || img.classList.contains("photo-retrying"))
+              return finish("inconclusa");
+            const fallback =
+              full && new URL(img.src).pathname.endsWith("-sm.webp");
+            finish(
+              fallback ? "miniatura" : errors.length ? "recuperada" : "directa",
+            );
+          };
+          // Force a fresh request for the injected thumbnail failure only.
+          img.src = simulate && src === paths[5] ? src + "?simulation=1" : src;
+        });
+      const output = [];
+      let next = 0;
+      await Promise.all(
+        Array.from({ length: 6 }, async () => {
+          while (next < paths.length) output.push(await probe(paths[next++]));
+        }),
+      );
+      return output;
+    },
+    { paths, simulate },
+  );
+  const byPath = new Map(results.map((r) => [r.src, r]));
+  const summary = {
+    directa: 0,
+    recuperada: 0,
+    miniatura: 0,
+    soloNombre: 0,
+    inconclusa: 0,
+  };
+  for (const { src } of refs) summary[byPath.get(src).status]++;
+  for (const r of results.filter((r) => r.status !== "directa")) {
+    console.log(
+      r.status,
+      r.src,
+      "IDs",
+      refs.filter((x) => x.src === r.src).map((x) => x.id),
+      "errores",
+      r.errors.length,
+      failures.get(r.src) || [],
+    );
+  }
+  console.log(
+    "Fotos",
+    refs.length,
+    "referencias",
+    paths.length,
+    "archivos únicos",
+    summary,
+  );
+  assert.equal(results.length, paths.length);
+  if (simulate) {
+    assert.equal(byPath.get(paths[0]).status, "recuperada");
+    assert.equal(byPath.get(paths[2]).status, "miniatura");
+    assert.equal(byPath.get(paths[5]).status, "soloNombre");
+  } else if (summary.miniatura + summary.soloNombre + summary.inconclusa)
+    process.exitCode = 1;
+}
+
 async function run(width) {
   const p = await browser.newPage({
     viewport: { width, height: 800 },
@@ -27,7 +154,7 @@ async function run(width) {
   });
   const errors = [];
   p.on("pageerror", (e) => errors.push(e.message));
-  p.setDefaultTimeout(5000);
+  p.setDefaultTimeout(live ? 15000 : 5000);
   let retry = 0;
   // No contar sesiones automatizadas en Umami.
   await p.route("https://cloud.umami.is/**", (r) => r.abort());
@@ -44,7 +171,10 @@ async function run(width) {
     nav = (i) => click("nav button:nth-child(" + i + ")");
   const count = () => p.locator("#grid button").count();
   const go = async (path = "/") => {
-    await p.goto(origin + path);
+    await p.goto(origin + path, {
+      waitUntil: live ? "domcontentloaded" : "load",
+      timeout: live ? 30000 : 15000,
+    });
     await p.waitForSelector("#grid[aria-busy=false]");
   };
   await go();
@@ -145,25 +275,16 @@ async function run(width) {
   });
   assert.deepEqual(await ids(), expected(rows));
   if (width === 390) {
-    const urls = rows
+    const refs = rows
       .filter((r) => r.foto)
-      .flatMap((r) => [r.foto + ".webp", r.foto + "-sm.webp"])
-      .concat(promos.map((r) => r.banner));
-    await p.evaluate(async (urls) => {
-      while (urls.length)
-        await Promise.all(
-          urls.splice(0, 8).map(async (src) => {
-            const img = new Image();
-            img.src = src;
-            try {
-              await img.decode();
-            } catch (error) {
-              throw new Error(src + " · " + error.message);
-            }
-          }),
-        );
-    }, urls);
-    console.log("Imágenes decodificadas", urls.length);
+      .flatMap((r) =>
+        [r.foto + ".webp", r.foto + "-sm.webp"].map((src) => ({
+          src,
+          id: r.id,
+        })),
+      )
+      .concat(promos.map((r) => ({ src: r.banner, id: "promo-" + r.id })));
+    await auditPhotos(p, refs);
   }
   assert.deepEqual(errors, []);
   console.log("OK filtros", width, checks);
