@@ -155,7 +155,11 @@ async function run(width) {
           urls.splice(0, 8).map(async (src) => {
             const img = new Image();
             img.src = src;
-            await img.decode();
+            try {
+              await img.decode();
+            } catch (error) {
+              throw new Error(src + " · " + error.message);
+            }
           }),
         );
     }, urls);

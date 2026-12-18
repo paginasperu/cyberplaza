@@ -1,3 +1,4 @@
+import { setupPhotoRecovery } from "./assets/js/photo-recovery.js";
 import { track } from "./assets/js/metrics.js";
 import ratios from "./assets/js/photo-ratios.json";
 import { parseCsv } from "./assets/js/csv.js";
@@ -284,16 +285,7 @@ export async function start() {
         : "";
     return path
       ? "<img " +
-          (full
-            ? 'style="aspect-ratio:' +
-              (ratios[path] || 1) +
-              (r.foto && /^data\/fotos\/[a-f0-9]+$/.test(r.foto)
-                ? ";background-image:url(" +
-                  r.foto +
-                  "-sm.webp);background-repeat:no-repeat;background-position:center;background-size:contain"
-                : "") +
-              '" '
-            : "") +
+          (full ? 'style="aspect-ratio:' + (ratios[path] || 1) + '" ' : "") +
           'loading="lazy" alt="' +
           esc(r.titulo || r.nombre) +
           '" src="' +
@@ -756,7 +748,11 @@ export async function start() {
       esc(b.id || r.negocio_id) +
       '" data-promo="' +
       esc(p ? r.id : "") +
-      '"><div class=photo>' +
+      '"><div class=photo' +
+      (r.foto && /^data\/fotos\/[a-f0-9]+$/.test(r.foto)
+        ? ' style="background-image:url(' + r.foto + '-sm.webp)"'
+        : "") +
+      ">" +
       picture(r, true) +
       '</div><div class="identity row">' +
       (b.logo && !b.logo.includes("letra-")
@@ -942,18 +938,7 @@ export async function start() {
         panel.close();
     }
   };
-  document.addEventListener(
-    "error",
-    (e) => {
-      if (e.target.tagName === "IMG") {
-        const d = document.createElement("span");
-        d.className = "blank";
-        d.textContent = e.target.alt;
-        e.target.replaceWith(d);
-      }
-    },
-    true,
-  );
+  setupPhotoRecovery();
   grid.onclick = (e) => {
     const t = e.target.closest("button");
     if (t) openItem(list[t.dataset.i]);

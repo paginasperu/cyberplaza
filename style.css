@@ -632,6 +632,7 @@ body:has(#loadError:not([hidden])) nav {
 }
 #installBanner:not([hidden]) {
   display: flex;
+  justify-content: center;
   align-items: center;
   gap: 10px;
   max-width: 600px;
@@ -640,7 +641,6 @@ body:has(#loadError:not([hidden])) nav {
   font-size: 14px;
 }
 #installBanner strong {
-  margin-right: auto;
   letter-spacing: -0.3px;
 }
 #installBanner button {
@@ -666,11 +666,11 @@ body:has(#loadError:not([hidden])) nav {
   text-decoration: underline;
 }
 #post .photo {
-  background: #f4f5f7;
+  background: #f4f5f7 center / contain no-repeat;
 }
 #post .photo img {
   display: block;
-  background: linear-gradient(105deg, #f4f5f7, #e8eaed, #f4f5f7);
+  background: transparent;
   color: transparent;
 }
 #post .photo .blank {
@@ -701,7 +701,21 @@ body:has(#loadError:not([hidden])) nav {
     min-height: 0;
     overscroll-behavior: contain;
   }
-  #post .photo img {
-    background: #101114;
+  #post .photo {
+    background-color: #101114;
+  }
+}
+
+#grid img.photo-retrying,
+#post .photo img.photo-retrying {
+  visibility: hidden;
+}
+#grid img.photo-hidden,
+#post .photo img.photo-hidden {
+  display: none;
+}
+@media (min-width: 761px) {
+  body:has(#installBanner:not([hidden])) header {
+    height: 68px;
   }
 }
