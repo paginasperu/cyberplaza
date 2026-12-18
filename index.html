@@ -56,18 +56,18 @@
       name="twitter:image:alt"
       content="Cyber Plaza"
     />
-    <link rel="stylesheet" href="style.css?v=e708e19e3221" />
+    <link rel="stylesheet" href="style.css?v=95980f96d286" />
     <link
       rel="modulepreload"
       id="directoryModule"
-      href="assets/js/directory.js?v=038f4f0a6ffd"
+      href="assets/js/directory.js?v=f3c2180bab6c"
     />
   </head>
   <body>
     <h1 class="sr">
       Cyber Plaza · Directorio independiente de negocios, descuentos y premios
     </h1>
-    <div id="resultsCount" role="status"></div>
+    <div id="resultsCount" class="sr" role="status"></div>
     <section id="loadError" hidden>
       <p></p>
       <button>Reintentar</button>
@@ -77,6 +77,20 @@
     >
 
     <aside id="installBanner" hidden><img src="assets/img/icon-192.png?v=82d890b51b1f" alt="" width="32" height="32"><strong>Cyber Plaza</strong><button id="installApp">Instalar</button><button id="dismissInstall">Ahora no</button></aside>
+    <script>
+      // Resolve visibility before the header is painted, even on a slow network.
+      (() => {
+        let dismissed = false;
+        try {
+          dismissed = Number(localStorage.getItem("cyberplaza.install.snoozedUntil")) > Date.now();
+        } catch {}
+        const ua = navigator.userAgent;
+        const supported = /Chrome|Chromium|Edg\//.test(ua) ||
+          (/iPhone|iPad|iPod/.test(ua) && /Safari/.test(ua));
+        document.getElementById("installBanner").hidden = dismissed || !supported ||
+          matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+      })();
+    </script>
     <header>
       <label id="search"></label
       ><button id="filters" aria-label="Filtros"></button>
@@ -105,6 +119,7 @@
     running = true;
     panel.hidden = true;
     grid.setAttribute("aria-busy", "true");
+    grid.innerHTML = '<i aria-hidden="true"></i>'.repeat(12);
     document.getElementById("resultsCount").textContent = "Cargando…";
     let app;
     let lastError;

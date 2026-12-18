@@ -48,7 +48,7 @@ try {
   await p.click("#dismissInstall");
   await go();
   assert.ok(!(await p.isVisible("#installBanner")));
-  assert.deepEqual(await ids(), initial);
+  assert.notDeepEqual(await ids(), initial);
   await p.fill("input", "toshbia");
   await p.waitForURL("**/?q=toshbia");
   assert.deepEqual(await ids(), ["117"]);

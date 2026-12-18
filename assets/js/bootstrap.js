@@ -13,6 +13,7 @@
     running = true;
     panel.hidden = true;
     grid.setAttribute("aria-busy", "true");
+    grid.innerHTML = '<i aria-hidden="true"></i>'.repeat(12);
     document.getElementById("resultsCount").textContent = "Cargando…";
     let app;
     let lastError;

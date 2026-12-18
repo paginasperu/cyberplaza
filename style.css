@@ -615,7 +615,6 @@ nav button:active {
   overflow: hidden;
   clip-path: inset(50%);
 }
-#resultsCount:not(:empty),
 #loadError {
   text-align: center;
   padding: 18px;
@@ -657,7 +656,7 @@ body:has(#loadError:not([hidden])) nav {
 .number {
   color: #56606b;
 }
-#sectionStatus {
+#sectionStatus:not(.sr) {
   text-align: center;
   padding: 20px;
 }
@@ -718,4 +717,9 @@ body:has(#loadError:not([hidden])) nav {
   body:has(#installBanner:not([hidden])) header {
     height: 68px;
   }
+}
+
+#grid[aria-busy="true"] > i {
+  aspect-ratio: 3/4;
+  background: #f3f4f6;
 }

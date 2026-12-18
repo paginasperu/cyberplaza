@@ -55,12 +55,9 @@ function showBanner() {
     (!promptEvent && !supported)
   );
 }
-function sessionOrder() {
-  let seed = crypto.getRandomValues(new Uint32Array(1))[0];
-  try {
-    seed = Number(sessionStorage.getItem("cp.seed")) || seed;
-    sessionStorage.setItem("cp.seed", seed);
-  } catch {}
+// One seed per document. Redraws, filters and history keep the same ranking.
+function pageOrder() {
+  const seed = crypto.getRandomValues(new Uint32Array(1))[0];
   return (id) => {
     let x = Number(id) ^ seed;
     x = Math.imul(x ^ (x >>> 16), 0x7feb352d);
@@ -76,7 +73,7 @@ export async function start() {
     offers = [];
   const state = ["pending", "pending"],
     files = ["negocios", "promociones"];
-  const random = sessionOrder();
+  const random = pageOrder();
   async function load(i) {
     state[i] = "pending";
     try {
@@ -320,6 +317,8 @@ export async function start() {
     const status = $("#sectionStatus"),
       i = mode ? 1 : 0;
     status.hidden = state[i] === "ready";
+    status.classList.toggle("sr", state[i] === "pending");
+    grid.setAttribute("aria-busy", String(state[i] === "pending"));
     status.textContent =
       state[i] === "pending"
         ? "Cargando…"
@@ -468,6 +467,8 @@ export async function start() {
           "</button>",
       )
       .join("");
+    if (state[i] === "pending")
+      grid.innerHTML = '<i aria-hidden="true"></i>'.repeat(12);
     empty.hidden = state[i] !== "ready" || !!list.length || !!hint.textContent;
     empty.textContent =
       mode === 1 && !offers.some((r) => r.tipo === "Descuento")
@@ -1029,6 +1030,6 @@ export async function start() {
     tasks.forEach((task, i) => {
       if (state[i] === "pending") task.then(refresh);
     });
-  grid.setAttribute("aria-busy", "false");
+
   document.querySelector("#resultsCount").textContent = "";
 }
