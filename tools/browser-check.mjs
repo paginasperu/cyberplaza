@@ -58,7 +58,14 @@ async function run(width) {
   };
   const go = async (path = "/") => {
     await p.goto(origin + path);
-    await p.waitForSelector("#grid[aria-busy=false]");
+    await p.waitForFunction(() => {
+      const grid = document.querySelector("#grid");
+      const empty = document.querySelector("#empty");
+      return (
+        grid?.getAttribute("aria-busy") === "false" &&
+        (grid.querySelector("button") || (empty && !empty.hidden))
+      );
+    });
   };
   await go();
   const firstBatch = await count();

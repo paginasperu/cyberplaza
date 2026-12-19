@@ -38,7 +38,14 @@ try {
   });
   async function go(s = "") {
     await p.goto(u + s);
-    await p.waitForSelector("#grid[aria-busy=false]");
+    await p.waitForFunction(() => {
+      const grid = document.querySelector("#grid");
+      const empty = document.querySelector("#empty");
+      return (
+        grid?.getAttribute("aria-busy") === "false" &&
+        (grid.querySelector("button") || (empty && !empty.hidden))
+      );
+    });
   }
   const ids = () =>
     p.locator("#grid button").evaluateAll((a) => a.map((el) => el.dataset.id));

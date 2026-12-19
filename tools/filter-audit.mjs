@@ -193,7 +193,14 @@ async function run(width) {
       waitUntil: live ? "domcontentloaded" : "load",
       timeout: live ? 30000 : 15000,
     });
-    await p.waitForSelector("#grid[aria-busy=false]");
+    await p.waitForFunction(() => {
+      const grid = document.querySelector("#grid");
+      const empty = document.querySelector("#empty");
+      return (
+        grid?.getAttribute("aria-busy") === "false" &&
+        (grid.querySelector("button") || (empty && !empty.hidden))
+      );
+    });
   };
   await go();
   assert.ok((await count()) > 0 && (await count()) < rows.length);
@@ -250,7 +257,11 @@ async function run(width) {
   const saved = await ids();
   assert.ok(saved.includes("3"));
   await p.reload();
-  await p.waitForSelector("#grid[aria-busy=false]");
+  await p.waitForFunction(
+    () =>
+      document.querySelector("#grid")?.getAttribute("aria-busy") === "false" &&
+      !!document.querySelector('#grid button[data-id="3"]'),
+  );
   assert.deepEqual(await ids(), saved);
   await nav(2);
   const discounts = promos.filter((r) => r.tipo === "Descuento");
