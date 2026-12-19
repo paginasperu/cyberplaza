@@ -36,9 +36,17 @@ try {
           });
     });
     const ids = async () => {
-      await p.waitForFunction(
-        () => document.querySelectorAll("#grid button").length === 268,
-      );
+      for (let attempt = 0; attempt < 20; attempt++) {
+        const before = await p.locator("#grid button").count();
+        if (before === 268) break;
+        await p.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+        await p.waitForFunction(
+          (n) => document.querySelectorAll("#grid button").length > n,
+          before,
+        );
+      }
+      assert.equal(await p.locator("#grid button").count(), 268);
+      await p.evaluate(() => scrollTo(0, 0));
       return p
         .locator("#grid button")
         .evaluateAll((btns) => btns.map((b) => b.dataset.id));

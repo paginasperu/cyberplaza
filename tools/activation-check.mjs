@@ -42,6 +42,19 @@ try {
   }
   const ids = () =>
     p.locator("#grid button").evaluateAll((a) => a.map((el) => el.dataset.id));
+  const allIds = async (total) => {
+    for (let attempt = 0; (await p.locator("#grid button").count()) < total; attempt++) {
+      assert.ok(attempt < 20, "La cuadrícula no completó sus tandas");
+      const before = await p.locator("#grid button").count();
+      await p.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+      await p.waitForFunction(
+        (n) => document.querySelectorAll("#grid button").length > n,
+        before,
+      );
+    }
+    await p.evaluate(() => scrollTo(0, 0));
+    return ids();
+  };
   await go("?utm_source=qr");
   assert.ok(await p.isVisible("#installBanner"));
   const initial = await ids();
@@ -72,7 +85,7 @@ try {
   await p.waitForURL(u);
   fail = "promociones.csv";
   await go();
-  assert.equal((await ids()).length, 268);
+  assert.equal((await allIds(268)).length, 268);
   await p.click("nav button:nth-child(2)");
   await p.waitForSelector("#sectionStatus button");
   fail = "";

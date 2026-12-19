@@ -41,6 +41,7 @@ document.addEventListener("visibilitychange", () => {
   if (!document.hidden) checkInstalled();
 });
 const snooze = "cyberplaza.install.snoozedUntil";
+const GRID_BATCH_SIZE = 36;
 function showBanner() {
   let later = false;
   try {
@@ -66,8 +67,73 @@ function pageOrder() {
     return (x ^ (x >>> 16)) >>> 0;
   };
 }
+function setupHeaderScroll() {
+  const header = document.querySelector("header");
+  const origin = document.getElementById("headerOrigin");
+  if (!header || !origin) return;
+
+  const readStart = () => origin.getBoundingClientRect().top + window.scrollY;
+  const readY = () =>
+    Math.max(
+      0,
+      Math.min(
+        window.scrollY,
+        document.documentElement.scrollHeight - window.innerHeight,
+      ),
+    );
+  let stickyStart = readStart();
+  let hidden = Math.max(0, Math.min(header.offsetHeight, readY() - stickyStart));
+  let lastY = readY();
+
+  const render = () => {
+    header.style.transform =
+      hidden > 0.5 ? `translate3d(0, ${-hidden}px, 0)` : "";
+  };
+
+  render();
+  window.addEventListener(
+    "scroll",
+    () => {
+      const y = readY();
+      const previousY = lastY;
+      const delta = y - previousY;
+      const height = header.offsetHeight;
+      lastY = y;
+
+      if (y <= stickyStart) {
+        hidden = 0;
+      } else if (delta > 0.5) {
+        const distance = y - Math.max(previousY, stickyStart);
+        hidden = Math.min(height, hidden + Math.max(0, distance));
+      } else if (delta < -0.5) {
+        hidden = Math.max(0, Math.min(height, hidden + delta));
+        if (y <= stickyStart) hidden = Math.min(hidden, y - stickyStart);
+      }
+
+      render();
+    },
+    { passive: true },
+  );
+
+  function refreshGeometry() {
+    stickyStart = readStart();
+    const y = readY();
+    const distance = Math.max(0, y - stickyStart);
+    hidden = Math.min(header.offsetHeight, distance, Math.max(0, hidden));
+    lastY = y;
+    render();
+  }
+  window.addEventListener("resize", refreshGeometry);
+  if (typeof ResizeObserver !== "undefined") {
+    const geometryObserver = new ResizeObserver(refreshGeometry);
+    geometryObserver.observe(header);
+    const installBanner = document.getElementById("installBanner");
+    if (installBanner) geometryObserver.observe(installBanner);
+  }
+}
 export async function start() {
   checkInstalled();
+  setupHeaderScroll();
   const locales = [],
     all = [],
     items = [],
@@ -79,8 +145,13 @@ export async function start() {
     state[i] = "pending";
     try {
       const raw = await fetchText("data/" + files[i] + ".csv", {
-        timeout: 4500,
-        attempts: 2,
+        timeout: 8000,
+        attempts: 3,
+        onRetry() {
+          if ((mode ? 1 : 0) === i)
+            document.querySelector("#sectionStatus").textContent =
+              "Reconectando…";
+        },
       });
       const rows = parseCsv(raw);
       const keys = i
@@ -360,6 +431,75 @@ export async function start() {
     "S/ 100 a 200": (n) => n > 100 && n <= 200,
     "Más de S/ 200": (n) => n > 200,
   };
+  let gridObserver = null;
+  let gridGeneration = 0;
+  let renderedCount = 0;
+
+  function cardMarkup(r, i) {
+    return (
+      '<button data-id="' +
+      esc(r.id) +
+      '" data-i="' +
+      i +
+      '" aria-label="' +
+      esc((r.titulo || r.nombre) + " " + (r.b.tienda || "")) +
+      '">' +
+      picture(r) +
+      (discountPercent(r)
+        ? '<span class=discount-badge aria-hidden=true>−' +
+          discountPercent(r) +
+          "%</span>"
+        : "") +
+      "</button>"
+    );
+  }
+
+  function appendGridBatch(generation) {
+    if (generation !== gridGeneration) return;
+    const start = renderedCount;
+    const end = Math.min(start + GRID_BATCH_SIZE, list.length);
+    grid.insertAdjacentHTML(
+      "beforeend",
+      list.slice(start, end).map((r, offset) => cardMarkup(r, start + offset)).join(""),
+    );
+    renderedCount = end;
+    if (renderedCount >= list.length) return;
+
+    if (typeof IntersectionObserver === "undefined") {
+      appendGridBatch(generation);
+      return;
+    }
+    gridObserver?.disconnect();
+    const lastCard = grid.lastElementChild;
+    gridObserver = new IntersectionObserver(
+      (entries) => {
+        if (
+          generation !== gridGeneration ||
+          !entries.some((entry) => entry.isIntersecting)
+        )
+          return;
+        gridObserver.disconnect();
+        appendGridBatch(generation);
+      },
+      { rootMargin: "700px 0px" },
+    );
+    gridObserver.observe(lastCard);
+  }
+
+  function renderGrid(sectionIndex) {
+    gridGeneration++;
+    gridObserver?.disconnect();
+    gridObserver = null;
+    renderedCount = 0;
+    grid.replaceChildren();
+    if (state[sectionIndex] === "pending") {
+      grid.innerHTML = '<i aria-hidden="true"></i>'.repeat(12);
+      return;
+    }
+    if (state[sectionIndex] !== "ready" || !list.length) return;
+    appendGridBatch(gridGeneration);
+  }
+
   if (!history.state?.filters && mode === 1)
     f.price =
       Object.keys(prices)[priceCodes.indexOf(initial.get("precio"))] || "";
@@ -505,27 +645,7 @@ export async function start() {
     document
       .querySelectorAll("nav button")
       .forEach((b, i) => b.setAttribute("aria-current", i === mode));
-    grid.innerHTML = list
-      .map(
-        (r, i) =>
-          '<button data-id="' +
-          esc(r.id) +
-          '" data-i="' +
-          i +
-          '" aria-label="' +
-          esc((r.titulo || r.nombre) + " " + (r.b.tienda || "")) +
-          '">' +
-          picture(r) +
-          (discountPercent(r)
-            ? '<span class=discount-badge aria-hidden=true>−' +
-              discountPercent(r) +
-              "%</span>"
-            : "") +
-          "</button>",
-      )
-      .join("");
-    if (state[i] === "pending")
-      grid.innerHTML = '<i aria-hidden="true"></i>'.repeat(12);
+    renderGrid(i);
     empty.hidden = state[i] !== "ready" || !!list.length || !!hint.textContent;
     empty.textContent =
       mode === 1 && !offers.some((r) => r.tipo === "Descuento")

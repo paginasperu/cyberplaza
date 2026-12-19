@@ -43,11 +43,31 @@ async function run(width) {
   const click = (s) => p.locator(s).first().click(),
     nav = (i) => click("nav button:nth-child(" + i + ")");
   const count = () => p.locator("#grid button").count();
+  const loadAll = async (total) => {
+    for (let attempt = 0; (await count()) < total; attempt++) {
+      assert.ok(attempt < 20, "La cuadrícula no completó sus tandas");
+      const before = await count();
+      await p.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+      await p.waitForFunction(
+        (n) => document.querySelectorAll("#grid button").length > n,
+        before,
+      );
+    }
+    assert.equal(await count(), total);
+    await p.evaluate(() => scrollTo(0, 0));
+  };
   const go = async (path = "/") => {
     await p.goto(origin + path);
     await p.waitForSelector("#grid[aria-busy=false]");
   };
   await go();
+  const firstBatch = await count();
+  assert.ok(firstBatch > 0 && firstBatch < rows.length);
+  assert.ok(
+    (await p.locator("#grid img[loading=lazy]").count()) <
+      rows.filter((r) => r.foto).length,
+  );
+  await loadAll(rows.length);
   assert.equal(await count(), rows.length);
   if (!live) assert.equal(retry, 2);
   const ids = () =>
@@ -56,6 +76,19 @@ async function run(width) {
       .evaluateAll((ts) => ts.map((t) => t.dataset.id).sort());
   const expected = (rs) => rs.map((r) => r.id).sort();
   assert.deepEqual(await ids(), expected(rows));
+  await p.mouse.move(Math.min(width - 20, 300), 400);
+  await p.mouse.wheel(0, 800);
+  await p.waitForFunction(
+    () => document.querySelector("header").getBoundingClientRect().bottom <= 1,
+  );
+  await p.mouse.wheel(0, -24);
+  await p.waitForFunction(
+    () => document.querySelector("header").getBoundingClientRect().bottom > 1,
+  );
+  await p.mouse.wheel(0, -1000);
+  await p.waitForFunction(
+    () => scrollY === 0 && document.querySelector("header").style.transform === "",
+  );
   assert.equal(
     await p.locator('nav button[aria-label="Descuentos"] .tag-percent').textContent(),
     "%",
@@ -135,9 +168,9 @@ async function run(width) {
     await p.locator('meta[property="og:image"]').getAttribute("content"),
   );
   assert.ok(await p.locator("link[rel=canonical]").count());
-  assert.equal(
-    await p.locator("#grid img[loading=lazy]").count(),
-    rows.filter((r) => r.foto).length,
+  assert.ok(
+    (await p.locator("#grid img[loading=lazy]").count()) <
+      rows.filter((r) => r.foto).length,
   );
   await nav(4);
   assert.deepEqual(

@@ -170,6 +170,24 @@ async function run(width) {
   const click = (s) => p.locator(s).first().click(),
     nav = (i) => click("nav button:nth-child(" + i + ")");
   const count = () => p.locator("#grid button").count();
+  const ids = () =>
+    p
+      .locator("#grid button")
+      .evaluateAll((ts) => ts.map((t) => t.dataset.id).sort());
+  const allIds = async (total) => {
+    for (let attempt = 0; (await count()) < total; attempt++) {
+      assert.ok(attempt < 20, "La cuadrícula no completó sus tandas");
+      const before = await count();
+      await p.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+      await p.waitForFunction(
+        (n) => document.querySelectorAll("#grid button").length > n,
+        before,
+      );
+    }
+    assert.equal(await count(), total);
+    await p.evaluate(() => scrollTo(0, 0));
+    return ids();
+  };
   const go = async (path = "/") => {
     await p.goto(origin + path, {
       waitUntil: live ? "domcontentloaded" : "load",
@@ -178,14 +196,10 @@ async function run(width) {
     await p.waitForSelector("#grid[aria-busy=false]");
   };
   await go();
-  assert.equal(await count(), rows.length);
+  assert.ok((await count()) > 0 && (await count()) < rows.length);
   if (!live) assert.equal(retry, 2);
-  const ids = () =>
-    p
-      .locator("#grid button")
-      .evaluateAll((ts) => ts.map((t) => t.dataset.id).sort());
   const expected = (rs) => rs.map((r) => r.id).sort();
-  assert.deepEqual(await ids(), expected(rows));
+  assert.deepEqual(await allIds(rows.length), expected(rows));
   const coords = () =>
     p
       .locator("nav svg")
@@ -215,10 +229,10 @@ async function run(width) {
       await click("#filters");
       await p.selectOption("#" + field, { label: v });
       await click(".apply");
-      assert.deepEqual(
-        await ids(),
-        expected(rows.filter((r) => !path || r[path].split("; ").includes(v))),
+      const matches = rows.filter(
+        (r) => !path || r[path].split("; ").includes(v),
       );
+      assert.deepEqual(await allIds(matches.length), expected(matches));
       assert.equal(await p.innerText("#badge"), "1");
       await checkLayout();
       await click("#filters");
@@ -240,7 +254,7 @@ async function run(width) {
   assert.deepEqual(await ids(), saved);
   await nav(2);
   const discounts = promos.filter((r) => r.tipo === "Descuento");
-  assert.deepEqual(await ids(), expected(discounts));
+  assert.deepEqual(await allIds(discounts.length), expected(discounts));
   assert.deepEqual(await coords(), start);
   for (const [i, lo, hi] of [
     [1, 0, 50],
@@ -251,29 +265,23 @@ async function run(width) {
     await click("#filters");
     await p.selectOption("#price", { index: i });
     await click(".apply");
-    assert.deepEqual(
-      await ids(),
-      expected(
-        discounts.filter(
-          (d) => +d.precio_rebajado >= lo && +d.precio_rebajado <= hi,
-        ),
-      ),
+    const matches = discounts.filter(
+      (d) => +d.precio_rebajado >= lo && +d.precio_rebajado <= hi,
     );
+    assert.deepEqual(await allIds(matches.length), expected(matches));
     checks++;
   }
   await nav(3);
   assert.deepEqual(await coords(), start);
-  assert.deepEqual(
-    await ids(),
-    expected(promos.filter((r) => r.tipo !== "Descuento")),
-  );
+  const prizes = promos.filter((r) => r.tipo !== "Descuento");
+  assert.deepEqual(await allIds(prizes.length), expected(prizes));
   await p.evaluate(() => {
     for (let i = 0; i < 8; i++)
       for (const b of [...document.querySelectorAll("nav button")].slice(0, 3))
         b.click();
     document.querySelector("nav button").click();
   });
-  assert.deepEqual(await ids(), expected(rows));
+  assert.deepEqual(await allIds(rows.length), expected(rows));
   if (width === 390) {
     const refs = rows
       .filter((r) => r.foto)

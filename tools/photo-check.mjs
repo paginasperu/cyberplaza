@@ -49,6 +49,16 @@ try {
   await retry(targets[0]).evaluate((i) => i.decode());
   assert.equal(await retry(targets[0]).isVisible(), true);
   for (const target of targets) assert.equal(hits.get(target), 3);
+  for (let attempt = 0; attempt < 20; attempt++) {
+    const count = await p.locator("#grid button").count();
+    if (count === 268) break;
+    await p.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+    await p.waitForFunction(
+      (n) => document.querySelectorAll("#grid button").length > n,
+      count,
+    );
+  }
+  assert.equal(await p.locator("#grid button").count(), 268);
   assert.equal(await p.locator("#grid .blank").count(), 15);
   await p.evaluate(() => dispatchEvent(new Event("online")));
   await retry(targets[1]).evaluate((i) => i.decode());
