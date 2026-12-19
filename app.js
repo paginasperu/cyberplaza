@@ -4,6 +4,7 @@ import ratios from "./assets/js/photo-ratios.json";
 import { parseCsv } from "./assets/js/csv.js";
 import { fetchText } from "./assets/js/request.js";
 import { money } from "./assets/js/data.js";
+import { formatWhatsApp, formatLandline } from "./assets/js/contact-format.js";
 let promptEvent,
   installedHere = false;
 const standalone = matchMedia("(display-mode: standalone)");
@@ -114,8 +115,9 @@ export async function start() {
   const $ = (s) => document.querySelector(s),
     paths = [
       "M3 10l9-7 9 7v10h-6v-7H9v7H3Z",
-      "M3 3h9l10 10-9 9L3 12Z M8 8h.1",
-      "M2 7h20v4H2Z M4 11v10h16V11M12 7v14M12 7C1 8 5-4 12 7C19-4 23 8 12 7",
+      // Lucide tag, without hole. See assets/lucide-LICENSE.txt
+      "M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42z",
+      "M2 7H22V11H20V21H4V11H2Z",
       "M3 5h18M3 12h18M3 19h18",
       "M3 6h5m4 0h9M3 12h11m4 0h3M3 18h4m4 0h10M8 6a2 2 0 1 0 4 0a2 2 0 1 0-4 0M14 12a2 2 0 1 0 4 0a2 2 0 1 0-4 0M7 18a2 2 0 1 0 4 0a2 2 0 1 0-4 0",
       "M17 10a7 7 0 1 1-14 0a7 7 0 1 1 14 0M15 15l6 6",
@@ -125,10 +127,41 @@ export async function start() {
       "M15 6l-6 6 6 6",
       "M9 6l6 6-6 6",
     ];
-  const ico = (i) =>
-      '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="' +
-      paths[i] +
+  const glyphs = {
+    whatsapp:
+      "M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L4 20l1.1-4.2A8.5 8.5 0 1 1 20.5 11.5ZM8.5 8.3c.2-.4.4-.4.7-.4h.4c.2 0 .3.1.4.3l.7 1.6c.1.2 0 .3-.1.5l-.5.5c.5.9 1.2 1.6 2.1 2l.5-.5c.2-.2.3-.2.5-.1l1.6.7c.2.1.3.2.3.4v.4c0 .3-.2.5-.5.7-.4.3-1 .3-1.6.1-1.7-.6-3.4-2.2-4-4-.2-.6-.2-1.2.1-1.6Z",
+    web: "M21 12a9 9 0 1 1-18 0a9 9 0 0 1 18 0ZM3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18",
+    instagram:
+      "M7 3h10a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V7a4 4 0 0 1 4-4ZM12 8a4 4 0 1 0 0 8a4 4 0 0 0 0-8ZM17.5 6.5h.01",
+    facebook:
+      "M14 21v-8h3l.5-3H14V8c0-.9.4-1.5 1.5-1.5H17V4.1c-.8-.1-1.5-.1-2.2-.1C12.4 4 11 5.5 11 8v2H8v3h3v8h3Z",
+    tiktok:
+      "M14 4v10.2a3.4 3.4 0 1 1-3-3.37V7.3l7-1.6v7.4a3.4 3.4 0 1 1-3-3.37V4Z",
+    phone:
+      "M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3.1 4.2 2 2 0 0 1 5.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L9 9.9a16 16 0 0 0 5 5l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.8 2.1Z",
+    phoneOff:
+      "M21 15v4a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-9.2-3.5M5 5.1A2 2 0 0 1 5.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L9 9.9a16 16 0 0 0 2.5 2.8M15 15a16 16 0 0 0 1.5-.6c.6-.2 1.2 0 1.7.4M3 3l18 18",
+  };
+  const glyph = (name) =>
+      '<svg class="contact-icon contact-icon-' +
+      name +
+      '" viewBox="0 0 24 24" aria-hidden="true"><path d="' +
+      glyphs[name] +
       '"/></svg>',
+    ico = (i) => {
+      const iconPaths =
+        i === 2
+          ? '<path d="' + paths[i] + '"/><path class=icon-detail d="M4 11H20 M12 7v14"/><path class=icon-detail d="M12 7C1 8 5-4 12 7C19-4 23 8 12 7"/>'
+          : '<path d="' + paths[i] + '"/>';
+      return (
+        '<svg viewBox="0 0 24 24" aria-hidden="true">' +
+        iconPaths +
+        (i === 1
+          ? '<text class=tag-percent x=11.5 y=15.5 text-anchor=middle>%</text>'
+          : "") +
+        "</svg>"
+      );
+    },
     esc = (x) =>
       String(x ?? "")
         .replaceAll("&", "&amp;")
@@ -142,8 +175,12 @@ export async function start() {
         .replace(/[^a-z0-9]/g, "");
   search.innerHTML =
     ico(5) +
-    '<input type=search aria-label="Buscar en Cyber Plaza" placeholder="Busca">';
-  const q = $("input"),
+    '<input id=searchInput type=search aria-label="Buscar en Cyber Plaza" placeholder="Busca">' +
+    '<button id=clearSearch type=button aria-label="Borrar búsqueda" aria-controls=searchInput hidden>' +
+    ico(6) +
+    "</button>";
+  const q = $("#searchInput"),
+    clearSearch = $("#clearSearch"),
     sections = ["Inicio", "Descuentos", "Premios", "Menú"];
   $("nav").innerHTML = sections
     .map(
@@ -274,6 +311,20 @@ export async function start() {
       if (v) u.searchParams.set(k, v);
     return u.pathname + u.search;
   }
+  function discountPercent(r) {
+    const regular = Number(r.precio_regular),
+      sale = Number(r.precio_rebajado);
+    if (
+      r.tipo !== "Descuento" ||
+      !Number.isFinite(regular) ||
+      !Number.isFinite(sale) ||
+      regular <= 0 ||
+      sale < 0 ||
+      sale >= regular
+    )
+      return "";
+    return Math.round(((regular - sale) / regular) * 100);
+  }
   function picture(r, full = false) {
     const path = r.foto
       ? r.foto + (full ? "" : "-sm") + ".webp"
@@ -313,6 +364,7 @@ export async function start() {
     f.price =
       Object.keys(prices)[priceCodes.indexOf(initial.get("precio"))] || "";
   function draw() {
+    clearSearch.hidden = !q.value;
     const detail = /[?&](promo|negocio)=/.test(location.search);
     const status = $("#sectionStatus"),
       i = mode ? 1 : 0;
@@ -402,11 +454,11 @@ export async function start() {
                 terms.some((t) => t.length > 2 && norm(c).includes(t)),
               )
               .slice(0, 2);
-        for (const s of [...choices, "Borrar búsqueda"]) {
+        for (const s of choices) {
           const btn = document.createElement("button");
           btn.textContent = s;
           btn.onclick = () => {
-            q.value = s === "Borrar búsqueda" ? "" : s;
+            q.value = s;
             draw();
             scrollTo(0, 0);
           };
@@ -464,6 +516,11 @@ export async function start() {
           esc((r.titulo || r.nombre) + " " + (r.b.tienda || "")) +
           '">' +
           picture(r) +
+          (discountPercent(r)
+            ? '<span class=discount-badge aria-hidden=true>−' +
+              discountPercent(r) +
+              "%</span>"
+            : "") +
           "</button>",
       )
       .join("");
@@ -496,6 +553,11 @@ export async function start() {
     draw();
     scrollTo(0, 0);
   };
+  clearSearch.onclick = () => {
+    q.value = "";
+    q.focus();
+    q.dispatchEvent(new Event("input", { bubbles: true }));
+  };
   function pop(title, body) {
     panel.onchange = null;
     panel.setAttribute("aria-label", title);
@@ -507,7 +569,7 @@ export async function start() {
       ico(6) +
       "</button></div>" +
       body;
-    panel.showModal();
+    if (!panel.open) panel.showModal();
   }
   filters.onclick = () => {
     const field = (k, l, a) =>
@@ -572,11 +634,13 @@ export async function start() {
       scrollTo(0, 0);
     };
   };
-  const link = (url, label) =>
-    '<a target="_blank" rel="noopener" href="' +
+  const link = (url, label, icon) =>
+    '<a' +
+    (icon ? ' class="contact-link contact-link-' + icon + '"' : "") +
+    ' target="_blank" rel="noopener" href="' +
     esc(url) +
     '">' +
-    esc(label) +
+    (icon ? glyph(icon) + "<span>" + esc(label) + "</span>" : esc(label)) +
     "</a>";
   const banner = $("#installBanner");
   $("#dismissInstall").onclick = () => {
@@ -600,18 +664,18 @@ export async function start() {
       );
     pop(
       "Menú",
-      wa("Suscríbete", "quiero suscribirme al directorio de OFICIAL") +
+      wa("Solicitar ayuda", "necesito ayuda con el directorio") +
         wa("Registra tu negocio", "quiero registrar mi negocio") +
-        wa("Anuncia aquí", "quiero anunciar mi negocio") +
-        wa("WhatsApp", "quiero información del directorio") +
-        link("https://www.instagram.com/oficial.pe_/", "Instagram") +
-        link("mailto:rrhh@oficial.pe", "Correo") +
         "<button id=about>Acerca del directorio</button><button id=install>Instalar aplicación</button>",
     );
     $("#about").onclick = () =>
       pop(
         "Acerca del directorio",
-        "Directorio independiente de negocios y promociones. Sin vínculo con la administración de Cyber Plaza.",
+        "<p class=about-copy>" +
+          esc(
+            "Este directorio web es gratuito e independiente. Usa el nombre Cyber Plaza de forma genérica sin que tenga relación con algún lugar comercial o negocio, no usa ni representa alguna marca de terceros. El objetivo de este sitio es dar publicidad gratuita a los negocios locales y permitir que las personas encuentren más rápido lo que necesitan.",
+          ) +
+          "</p>",
       );
     const install = $("#install");
     install.hidden = installed();
@@ -689,14 +753,38 @@ export async function start() {
         link(
           b[k],
           {
-            web: "Sitio web",
+            web: "Página web",
             instagram: "Instagram",
             facebook: "Facebook",
             tiktok: "TikTok",
           }[k],
+          k,
         ),
       )
       .join("");
+    const contactItems = [
+      b.whatsapp
+        ? '<span class=contact-number><span class=sr>WhatsApp</span>' +
+          glyph("whatsapp") +
+          "<strong>" +
+          esc(formatWhatsApp(b.whatsapp)) +
+          "</strong></span>"
+        : "",
+      links,
+      b.telefono_fijo
+        ? link(
+            "tel:" + b.telefono_fijo,
+            formatLandline(b.telefono_fijo),
+            "phone",
+          )
+        : "",
+    ]
+      .filter(Boolean)
+      .join("");
+    const contactBlock = contactItems
+      ? '<div class=contact-links>' + contactItems + "</div>"
+      : "";
+    const percent = p ? discountPercent(r) : "";
     const promo =
       p && r.tipo !== "Descuento"
         ? "<h2>" +
@@ -709,11 +797,17 @@ export async function start() {
         : p
           ? "<h2>" +
             esc(r.titulo) +
-            "</h2><strong>" +
+            "</h2><p class=promo-price><strong>" +
             money(r.precio_rebajado) +
-            "</strong> <s>" +
+            "</strong><s>" +
             money(r.precio_regular) +
-            "</s><p>Ahorras " +
+            "</s>" +
+            (percent
+              ? '<span class="discount-badge detail-badge">−' +
+                percent +
+                "%</span>"
+              : "") +
+            "</p><p>Ahorras " +
             money(Number(r.precio_regular) - Number(r.precio_rebajado)) +
             "</p><p>" +
             esc(r.descripcion) +
@@ -769,19 +863,13 @@ export async function start() {
       promo +
       esc(b.descripcion_larga || b.descripcion_corta) +
       details +
-      (b.whatsapp
-        ? '<p class="number">WhatsApp · ' +
-          esc(b.whatsapp.replace(/^51(\d{3})(\d{3})(\d{3})$/, "+51 $1 $2 $3")) +
-          "</p>"
-        : "") +
-      (!details && !links && !p && !b.whatsapp && !b.telefono_fijo
+      (!details && !contactItems && !p
         ? '<p class="number">Consulta directamente en el local.</p>'
         : "") +
-      links +
-      (b.telefono_fijo ? link("tel:" + b.telefono_fijo, b.telefono_fijo) : "") +
+      contactBlock +
       '</div><div class="actions row">' +
       (b.whatsapp
-        ? '<a class=cta target=_blank rel=noopener href="https://wa.me/' +
+        ? '<a class=cta aria-label="Contactar por WhatsApp" target=_blank rel=noopener href="https://wa.me/' +
           b.whatsapp +
           "?text=" +
           encodeURIComponent(
@@ -789,10 +877,14 @@ export async function start() {
               (r.titulo || name) +
               " en https://cyberplaza.oficial.pe y quisiera más información.",
           ) +
-          '">WhatsApp</a>'
+          '">' +
+          glyph("whatsapp") +
+          "<span>WhatsApp</span></a>"
         : p
           ? ""
-          : "<span class=missing>Sin WhatsApp</span>") +
+          : '<span class=missing>' +
+            glyph("phoneOff") +
+            "<span>Sin WhatsApp</span></span>") +
       "</div></div>";
     const arrows =
       (prev

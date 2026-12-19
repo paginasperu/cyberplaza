@@ -1,0 +1,72 @@
+/* Portada móvil Cyber Plaza. Distribución minimalista con acentos suaves. */
+@media (max-width: 767px) {
+  body.fm-page { background: #fff; color: #172033; }
+  .app-tabbar { display: none !important; }
+  .app-header { background: #fff; border-bottom: 1px solid #edf1f6; }
+  .app-search-row { display: grid; grid-template-columns: minmax(0,1fr) auto; grid-template-rows: 42px 44px; gap: 13px 10px; padding: 11px 16px 12px; }
+  .app-search-row .app-brand-inline { width: auto; height: 42px; align-items: center; }
+  .app-search-row .header-brand-name { display: inline-flex; align-items: center; gap: 8px; color: #18243a; font-size: 19px; font-weight: 800; letter-spacing: -.04em; line-height: 1; white-space: nowrap; }
+  .app-search-row .header-brand-name::before { content: ""; display: inline-block; width: 11px; height: 11px; margin: 0; border-radius: 3px; background: #347fe3; box-shadow: 0 0 0 4px #eaf2ff; }
+  .app-search-row .app-subscribe-mobile { grid-column: 2; grid-row: 1; display: inline-flex; align-items: center; justify-self: end; gap: 6px; min-height: 36px; padding: 0 12px; border: 1px solid #b9d1f5; border-radius: 999px; background: #fff; color: #235fae; font-size: 13px; font-weight: 700; white-space: nowrap; }
+  .app-subscribe-mobile svg { width: 16px; height: 16px; }
+  .app-search-row #mobileSearch { grid-column: 1 / -1; grid-row: 2; width: 100%; min-width: 0; }
+  .app-search-row #mobileSearch input { height: 44px; padding: 0 42px 0 42px; border: 1px solid #dce4ef; border-radius: 13px; background: #f5f8fc; color: #192536; font-size: 14px; }
+  .app-search-row #mobileSearch input::placeholder { color: #778397; }
+  .app-search-row .app-input-btn { width: 42px; height: 44px; color: #68768b; }
+
+  .home-actions { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 10px; max-width: 540px; margin: 14px auto 13px; padding: 0 16px; }
+  .home-action { display: flex; min-width: 0; flex-direction: row; align-items: center; justify-content: center; gap: 9px; padding: 11px 10px; border: 1px solid #dbe5f2; border-radius: 13px; background: #f8fbff; color: #20344e; font-size: 14px; font-weight: 700; line-height: 1.2; }
+  .home-actions .home-action .home-action__icon { display: grid; width: 29px; max-width: 29px; height: 29px; aspect-ratio: 1; flex: none; place-items: center; border-radius: 9px; background: #e9f2ff; background-image: none; color: #3475cf; }
+  .home-actions .home-action .home-action__icon svg { display: block; width: 18px; height: 18px; }
+  .home-action:active { background: #eef5ff; }
+
+  .campaign { display: grid; grid-template-columns: minmax(0,1fr) 42px; grid-template-rows: auto auto auto; align-items: center; gap: 4px 12px; width: calc(100% - 32px); max-width: 540px; min-height: 118px; box-sizing: border-box; margin: 0 auto 14px; padding: 15px 16px; border: 1px solid #d6e5f8; border-radius: 16px; background: linear-gradient(112deg,#f1f7ff 0%,#e4efff 100%); color: #1d3455; text-decoration: none; }
+  .campaign > strong { grid-column: 1; grid-row: 1; margin: 0; color: #1d3455; font-size: 16px; font-weight: 750; line-height: 1.2; letter-spacing: -.025em; }
+  .campaign > span:not(.campaign-mark) { grid-column: 1; grid-row: 2; margin: 0; color: #64748b; font-size: 12px; line-height: 1.35; }
+  .campaign > b { grid-column: 1; grid-row: 3; justify-self: start; margin: 3px 0 0; padding: 6px 10px; border-radius: 999px; background: #dceaff; color: #2865b5; font-size: 11px; font-weight: 700; }
+  .campaign::before { display: none !important; }
+  .campaign-mark { grid-column: 2; grid-row: 1 / 4; display: grid; width: 40px; height: 40px; place-items: center; border-radius: 13px; background: #d8e8ff; color: #3976ca; }
+  .campaign-mark svg { width: 23px; height: 23px; }
+  body[data-view="promos"] .campaign { display: none; }
+
+  .app-cats { border: 0; background: #fff; }
+  .app-cats__inner { min-height: 0; padding: 5px 16px 11px; }
+  .app-cats .category-strip { margin: 0; }
+  .app-cats #categoryList { display: flex; gap: 7px; overflow-x: auto; padding: 0 0 2px; scrollbar-width: none; mask-image: linear-gradient(90deg,#000 0%,#000 calc(100% - 22px),transparent 100%); }
+  .app-cats #categoryList::-webkit-scrollbar { display: none; }
+  .app-cats #categoryList .category-option { display: block; width: auto; min-width: max-content; flex: none; padding: 0 13px; border: 1px solid #e1e7f0; border-radius: 999px; background: #fff; color: #536176; font-size: 12px; font-weight: 600; line-height: 32px; }
+  .app-cats #categoryList .category-option.is-active { border-color: #d1e2fa; background: #eaf3ff; color: #285f9f; }
+  .app-cats #categoryList .category-option__icon { display: none; }
+
+  .fm-main { padding: 0 16px 36px; background: #fff; }
+  #resultsToolbar { display: flex; align-items: center; justify-content: space-between; gap: 7px; margin: 8px 0 10px; }
+  #resultsCount { margin: 0 auto 0 0; color: #202b3d; font-size: 15px; font-weight: 700; white-space: nowrap; }
+  #resultsToolbar .results-controls { display: flex; width: auto; gap: 7px; }
+  #filterToggle, #resultsToolbar .results-actions { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 5px; width: auto; height: 34px; padding: 0 9px; border: 1px solid #d8e1ed; border-radius: 10px; background: #fff; color: #3a4b63; font-size: 12px; font-weight: 600; }
+  #resultsToolbar .results-actions svg { position: static; width: 15px; height: 15px; color: #59708d; transform: none; }
+  #sortSelect { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; }
+  #providerGrid { display: flex; flex-direction: column; gap: 0; }
+  #providerGrid .d1-row-card { display: grid; grid-template-columns: minmax(0,1fr) 38px 15px; align-items: center; gap: 5px; padding: 10px 0; border: 0; border-top: 1px solid #e8edf4; border-radius: 0; background: #fff; box-shadow: none; }
+  #providerGrid .d1-row-card .d1-hit { display: grid; grid-column: 1; grid-template-columns: 48px minmax(0,1fr); align-items: center; gap: 10px; min-width: 0; }
+  #providerGrid .d1-row-card .d1-avatar { display: grid; width: 48px; height: 48px; place-items: center; border-radius: 12px; background: #edf4fd; color: #3474c5; font-size: 23px; font-weight: 800; }
+  #providerGrid .d1-row-card .d1-body { min-width: 0; padding: 0; }
+  #providerGrid .d1-row-card .d1-name { display: block; color: #1d2736; font-size: 14px; font-weight: 700; line-height: 1.2; }
+  #providerGrid .d1-row-card .d1-desc { display: block; margin: 2px 0; color: #657287; font-size: 11px; line-height: 1.2; white-space: normal; }
+  #providerGrid .d1-row-card .d1-meta { display: inline-flex; align-items: center; gap: 4px; max-width: 100%; margin: 3px 0 0; padding: 3px 7px; border-radius: 8px; background: #f0f5fc; color: #49678e; font-size: 12px; line-height: 1.2; vertical-align: top; }
+  #providerGrid .d1-row-card .d1-meta svg { width: 13px; height: 13px; flex: none; }
+  #providerGrid .d1-row-card .d1-meta span { min-width: 0; overflow-wrap: anywhere; }
+  #providerGrid .d1-row-card .d1-footer { display: contents; }
+  #providerGrid .d1-row-card .d1-cta { display: grid; grid-column: 2; width: 34px; height: 34px; place-items: center; padding: 0; border: 0; background: #edf8f0; color: #24864b; }
+  #providerGrid .d1-row-card .d1-cta svg { width: 19px; height: 19px; }
+  #providerGrid .d1-row-card .d1-cta span { display: none; }
+  #providerGrid .d1-row-card .d1-cta--off { visibility: hidden; }
+  #providerGrid .d1-row-card .d1-open { grid-column: 3; color: #8490a0; }
+  #providerGrid .d1-row-card .d1-open svg { width: 17px; height: 17px; }
+
+  #loadMoreWrap:not([hidden]) { display: flex; flex-direction: column; align-items: center; gap: 5px; margin: 15px 0 8px; }
+  #loadMore { min-height: 37px; padding: 0 18px; border: 1px solid #d8e1ed; border-radius: 10px; background: #fff; color: #315d92; font-size: 12px; font-weight: 700; }
+  #loadMoreNote { color: #7b8798; font-size: 11px; }
+  .site-footer { border-top: 1px solid #e8edf4; background: #fafbfd; }
+  .footer-links a { color: #536983; }
+  .footer-legal { color: #7a8595; }
+}

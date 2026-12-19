@@ -56,6 +56,65 @@ async function run(width) {
       .evaluateAll((ts) => ts.map((t) => t.dataset.id).sort());
   const expected = (rs) => rs.map((r) => r.id).sort();
   assert.deepEqual(await ids(), expected(rows));
+  assert.equal(
+    await p.locator('nav button[aria-label="Descuentos"] .tag-percent').textContent(),
+    "%",
+  );
+  assert.doesNotMatch(
+    await p.locator('nav button[aria-label="Descuentos"] svg path').getAttribute("d"),
+    /M8 8h\.1/,
+  );
+  assert.ok(
+    await p.locator('nav button[aria-label="Descuentos"] svg path').evaluate((el) => el.getBBox().width >= 19.9),
+  );
+  assert.equal(
+    await p.locator('nav button[aria-label="Descuentos"] svg').getAttribute("viewBox"),
+    "0 0 24 24",
+  );
+  assert.equal(
+    await p.locator('nav button[aria-label="Descuentos"] svg').evaluate((el) => getComputedStyle(el).width),
+    "24px",
+  );
+  assert.equal(
+    await p.locator('nav button[aria-label="Descuentos"] .tag-percent').getAttribute("x"),
+    "11.5",
+  );
+  assert.equal(
+    await p.locator('nav button[aria-label="Descuentos"] .tag-percent').evaluate((el) => getComputedStyle(el).fontSize),
+    "11px",
+  );
+  assert.equal(await p.locator("#installBanner img").count(), 0);
+  assert.equal(await p.locator("#installBanner strong").innerText(), "Aplicación Cyber Plaza");
+  assert.equal(await p.locator("#installApp").evaluate((el) => getComputedStyle(el).backgroundColor), "rgba(0, 0, 0, 0)");
+  assert.equal(await p.locator("#installApp").evaluate((el) => getComputedStyle(el).borderTopWidth), "2px");
+  assert.equal(await p.locator("#installApp").evaluate((el) => getComputedStyle(el).minHeight), "34px");
+  assert.equal(await p.locator("#clearSearch").isHidden(), true);
+  await nav(3);
+  assert.equal(
+    await p.locator('nav button[aria-label="Premios"] svg > path:not(.icon-detail)').first().evaluate((el) => getComputedStyle(el).strokeWidth),
+    "2.3px",
+  );
+  assert.deepEqual(
+    await p.locator('nav button[aria-label="Premios"] svg .icon-detail').evaluateAll(els => els.map(el => getComputedStyle(el).strokeWidth)),
+    ["2.05px", "2.05px"],
+  );
+  await nav(1);
+  await click("#filters");
+  await p.locator("#cat").focus();
+  assert.equal(
+    await p.locator("#cat").evaluate((el) => getComputedStyle(el).outlineWidth),
+    "2px",
+  );
+  assert.equal(
+    await p.locator("#cat").evaluate((el) =>
+      getComputedStyle(el.closest("label")).outlineStyle,
+    ),
+    "none",
+  );
+  await p.keyboard.press("Escape");
+  await nav(2);
+  assert.equal(await p.locator("#grid .discount-badge").innerText(), "−20%");
+  await nav(1);
   const coords = () =>
     p
       .locator("nav svg")
@@ -81,6 +140,24 @@ async function run(width) {
     rows.filter((r) => r.foto).length,
   );
   await nav(4);
+  assert.deepEqual(
+    (await p.locator("#panel a, #panel > button").allTextContents()).map((x) =>
+      x.trim(),
+    ),
+    [
+      "Solicitar ayuda",
+      "Registra tu negocio",
+      "Acerca del directorio",
+      "Instalar aplicación",
+    ],
+  );
+  await click("#about");
+  assert.equal(
+    await p.locator("#panel .about-copy").innerText(),
+    "Este directorio web es gratuito e independiente. Usa el nombre Cyber Plaza de forma genérica sin que tenga relación con algún lugar comercial o negocio, no usa ni representa alguna marca de terceros. El objetivo de este sitio es dar publicidad gratuita a los negocios locales y permitir que las personas encuentren más rápido lo que necesitan.",
+  );
+  await p.keyboard.press("Escape");
+  await nav(4);
   assert.equal(await p.locator("#panel strong").count(), 0);
   assert.match(
     await p.locator("#panel a").first().getAttribute("href"),
@@ -95,6 +172,10 @@ async function run(width) {
     e.userChoice = Promise.resolve({ outcome: "dismissed" });
     dispatchEvent(e);
   });
+  assert.equal(
+    await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth),
+    true,
+  );
   await nav(4);
   await click("#install");
   await nav(4);
@@ -113,9 +194,24 @@ async function run(width) {
   ]) {
     await p.fill("input", s);
     assert.ok((await p.innerText("#hint")).includes(h));
-    if (h === "Sin resultados") assert.equal(await count(), 0);
+    if (h === "Sin resultados") {
+      assert.equal(await count(), 0);
+      assert.equal(await p.locator('#hint button:has-text("Borrar búsqueda")').count(), 0);
+    }
     else assert.ok((await ids()).includes(h ? "117" : "3"));
   }
+  assert.equal(await p.locator("#clearSearch").isVisible(), true);
+  assert.equal(
+    await p.locator("#clearSearch").evaluate((el) => getComputedStyle(el).backgroundColor),
+    "rgb(194, 197, 202)",
+  );
+  await click("#clearSearch");
+  assert.equal(await p.locator("#searchInput").inputValue(), "");
+  assert.equal(await p.locator("#clearSearch").isHidden(), true);
+  assert.equal(
+    await p.locator("#searchInput").evaluate((el) => document.activeElement === el),
+    true,
+  );
   await nav(1);
   await p.evaluate(() => scrollTo(0, 900));
   const y = await p.evaluate(() => scrollY);
@@ -135,15 +231,57 @@ async function run(width) {
   await p.keyboard.press("Escape");
   await p.waitForSelector("#post", { state: "hidden" });
   assert.equal(await p.evaluate(() => scrollY), y);
+  await go("/?negocio=1");
+  assert.equal(await p.locator('#post .sheet[data-business="1"] .missing').innerText(), "Sin WhatsApp");
+  assert.equal(await p.locator('#post .sheet[data-business="1"] .missing svg').count(), 1);
+  await go("/?negocio=265");
+  assert.deepEqual(
+    (await p.locator('#post .sheet[data-business="265"] .contact-link span').allTextContents()).map((x) =>
+      x.trim(),
+    ),
+    ["Página web", "Instagram", "Facebook"],
+  );
+  assert.equal(await p.locator('#post .sheet[data-business="265"] .contact-link svg').count(), 3);
+  assert.equal(
+    await p.locator('#post .sheet[data-business="265"] .contact-links').evaluate((el) => getComputedStyle(el).gap),
+    "8px",
+  );
   await go("/?negocio=117");
+  assert.equal(await p.locator('#post .sheet[data-business="117"] .cta svg').count(), 1);
+  assert.equal(
+    await p.locator('#post .sheet[data-business="117"] .cta svg').evaluate((el) => getComputedStyle(el).color),
+    "rgb(255, 255, 255)",
+  );
+  assert.equal(await p.locator('#post .sheet[data-business="117"] .contact-number svg').count(), 1);
+  assert.equal(
+    await p.locator("#post .contact-number strong").first().innerText(),
+    "978 529 826",
+  );
+  assert.equal(
+    await p.locator('#post a[href^="tel:"]').first().innerText(),
+    "431 4655",
+  );
+  assert.equal(
+    await p.locator('#post a[href^="tel:"]').first().getAttribute("href"),
+    "tel:014314655",
+  );
   assert.match(
     await p.locator(".cta").first().getAttribute("href"),
     /51978529826/,
   );
   await click(".offer");
   await p.waitForURL("**/?promo=5");
+  assert.equal(
+    await p.locator("#post .contact-number strong").first().innerText(),
+    "978 529 826",
+  );
+  assert.equal(
+    await p.locator('#post a[href^="tel:"]').first().innerText(),
+    "431 4655",
+  );
   assert.match(await p.innerText("#post"), /1,449.00/);
   assert.match(await p.innerText("#post"), /362.25/);
+  assert.equal(await p.locator('#post .sheet[data-promo="5"] .detail-badge').innerText(), "−20%");
   assert.match(
     await p.locator(".cta").first().getAttribute("href"),
     /51978529826/,

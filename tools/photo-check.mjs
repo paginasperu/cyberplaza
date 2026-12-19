@@ -59,13 +59,11 @@ try {
     const [center, gap] = await p.evaluate(() => {
       const rect = (s) => document.querySelector(s).getBoundingClientRect();
       const a = rect("#installBanner");
+      const first = rect("#installBanner strong");
+      const last = rect("#dismissInstall");
       return [
-        (rect("#installBanner img").left +
-          rect("#dismissInstall").right -
-          a.left -
-          a.right) /
-          2,
-        rect("#installApp").left - rect("#installBanner strong").right,
+        (first.left + last.right - a.left - a.right) / 2,
+        rect("#installApp").left - first.right,
       ];
     });
     assert.ok(Math.abs(center) < 1 && gap <= 12 && gap >= 6);

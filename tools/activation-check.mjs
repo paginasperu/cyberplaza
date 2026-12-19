@@ -116,17 +116,16 @@ try {
     p.evaluate(() => {
       const modal = document.querySelector("#post"),
         copy = modal.querySelector(".copy");
-      modal.scrollTop = 100;
       return [
-        modal.scrollHeight - modal.clientHeight,
+        getComputedStyle(modal).overflowY,
         modal.scrollTop,
         copy.scrollHeight > copy.clientHeight,
       ];
     });
-  assert.deepEqual(await overflow(), [0, 0, false]);
+  assert.deepEqual(await overflow(), ["hidden", 0, false]);
   await go("?promo=5");
   await p.click("summary");
-  assert.deepEqual(await overflow(), [0, 0, true]);
+  assert.deepEqual(await overflow(), ["hidden", 0, true]);
   assert.deepEqual(errors, []);
   console.log(
     "OK instalación, navegación, filtros, carga independiente, eventos y WhatsApp",

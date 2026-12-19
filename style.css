@@ -33,7 +33,7 @@ svg {
   height: 24px;
   fill: none;
   stroke: currentColor;
-  stroke-width: 1.9;
+  stroke-width: 2.05;
   stroke-linecap: round;
   stroke-linejoin: round;
   vertical-align: middle;
@@ -54,7 +54,9 @@ header {
   top: 0;
   z-index: 2;
 }
-header label {
+#search {
+  display: flex;
+  align-items: center;
   background: #f2f3f5;
   border-radius: 30px;
   height: 40px;
@@ -62,9 +64,11 @@ header label {
   padding: 0 14px;
   gap: 7px;
   color: #737781;
+  min-width: 0;
 }
-label svg {
-  width: 17px;
+#search > svg {
+  width: 19px;
+  flex: none;
 }
 input {
   border: none;
@@ -75,8 +79,58 @@ input {
   font-size: 16px;
   color: black;
 }
-label:focus-within {
-  outline: 2px solid #4681ec;
+#search:focus-within {
+  outline: 2px solid rgb(8 102 255 / 32%);
+  outline-offset: 3px;
+}
+input[type="search"]::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}
+input[type="search"]::-ms-clear {
+  display: none;
+}
+#clearSearch {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  flex: none;
+  border-radius: 50%;
+  background: #c2c5ca;
+  color: white;
+}
+#clearSearch:hover {
+  background: #aeb2b8;
+}
+#clearSearch:focus-visible {
+  outline: 2px solid rgb(8 102 255 / 30%);
+  outline-offset: 2px;
+}
+#clearSearch svg {
+  width: 10px;
+  height: 10px;
+  stroke-width: 2.4;
+}
+#panel select:focus {
+  outline: 2px solid rgb(8 102 255 / 22%);
+  outline-offset: 2px;
+}
+nav button[aria-label="Descuentos"] svg {
+  overflow: visible;
+}
+nav button[aria-label="Descuentos"] path {
+  transform-origin: center;
+  transform: scaleX(1.1);
+  vector-effect: non-scaling-stroke;
+}
+svg .tag-percent {
+  fill: currentColor;
+  stroke: none;
+  font-family: system-ui, sans-serif;
+  font-size: 11px;
+  font-weight: 800;
 }
 nav {
   position: fixed;
@@ -103,7 +157,10 @@ nav button:hover,
   background: #eef0f3;
 }
 button[aria-current="true"] svg {
-  stroke-width: 2.5;
+  stroke-width: 2.3;
+}
+button[aria-current="true"] svg .icon-detail {
+  stroke-width: 2.05;
 }
 #grid {
   display: grid;
@@ -214,6 +271,7 @@ select {
 #post {
   width: min(970px, 88vw);
   max-height: none;
+  overflow: hidden;
 }
 .sheet {
   display: grid;
@@ -292,24 +350,30 @@ select {
 }
 @media (max-width: 760px) {
   header {
-    height: 60px;
+    height: 72px;
     padding: 0 8px 0 12px;
     gap: 4px;
   }
-  header label {
+  #search {
     flex: 1;
     min-width: 0;
+    height: 44px;
+  }
+  header button {
+    width: 48px;
+    height: 48px;
   }
   #grid {
     width: 100%;
     border-radius: 0;
     padding-bottom: 90px;
+    margin: 8px auto 0;
   }
   nav {
     inset: auto 0 calc(12px + env(safe-area-inset-bottom));
     margin: auto;
     width: min(92%, 410px);
-    height: 46px;
+    height: 50px;
     flex-direction: row;
     background: #fffffff5;
     box-shadow: 0 2px 18px #0002;
@@ -319,13 +383,13 @@ select {
   }
   nav button {
     width: 23%;
-    height: 40px;
+    height: 44px;
   }
   nav button:last-child {
     margin: 0;
   }
   nav svg {
-    width: 22px;
+    width: 24px;
   }
   #post {
     width: 100%;
@@ -481,7 +545,7 @@ button:active {
 .copy .offer {
   text-align: left;
   justify-content: space-between;
-  gap: 10px;
+    gap: 10px;
   width: 100%;
 }
 .copy .offer::after {
@@ -525,10 +589,6 @@ button:active {
   padding: 9px 20px;
   font-size: 14px;
 }
-.missing {
-  color: #70747b;
-  font-size: 13px;
-}
 #post {
   overscroll-behavior: contain;
 }
@@ -550,11 +610,22 @@ button:active {
     display: none;
   }
   #post article {
-    border-bottom: 6px solid #f4f5f6;
+    border-bottom: 8px solid #f1f2f4;
   }
   #post .copy {
-    padding: 0 15px 14px;
+    padding: 0 15px 20px;
     overflow: visible;
+  }
+  #post .contact-links {
+    gap: 8px;
+    margin-top: 15px;
+  }
+  #post .contact-number,
+  #post .contact-link {
+    min-height: 38px;
+    padding: 7px 11px;
+    gap: 7px;
+    font-size: 12px;
   }
   .actions {
     padding: 10px 15px;
@@ -633,24 +704,28 @@ body:has(#loadError:not([hidden])) nav {
   display: flex;
   justify-content: center;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   max-width: 600px;
   margin: auto;
-  padding: 10px 12px;
-  font-size: 14px;
+  padding: 6px 10px;
+  font-size: 13px;
 }
 #installBanner strong {
   letter-spacing: -0.3px;
 }
 #installBanner button {
   font-weight: 600;
-  min-height: 38px;
+  min-height: 34px;
 }
 #installApp {
-  background: #18181b;
-  color: white;
-  border-radius: 22px;
-  padding: 0 17px;
+  background: transparent;
+  color: #18181b;
+  border: 2px solid #292b30;
+  border-radius: 18px;
+  padding: 0 12px;
+}
+#installApp:hover {
+  background: #f3f4f6;
 }
 #dismissInstall,
 .number {
@@ -678,6 +753,121 @@ body:has(#loadError:not([hidden])) nav {
 }
 #post .number {
   font-size: 14px;
+}
+#post .contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin: 16px 0 2px;
+}
+#post .contact-number,
+#post .contact-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  max-width: 100%;
+  margin: 0;
+  padding: 8px 13px;
+  border: 1px solid #e5e8ed;
+  border-radius: 999px;
+  background: #f5f6f7;
+  color: #333a44;
+  font-size: 13px;
+  font-weight: 600;
+  white-space: nowrap;
+  box-shadow: 0 1px 2px rgb(20 24 31 / 4%);
+}
+#post .contact-link:hover {
+  background: #eef1f5;
+  border-color: #d8dde5;
+}
+#post .contact-icon {
+  width: 17px;
+  height: 17px;
+  flex: none;
+  stroke-width: 1.9;
+}
+#post .contact-icon-whatsapp {
+  color: #087e4a;
+}
+#post .actions .cta .contact-icon-whatsapp {
+  color: white;
+}
+#post .contact-number strong {
+  color: #17191d;
+  font-size: 14px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.01em;
+}
+#post .actions .cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+}
+#post .actions .cta svg,
+#post .missing svg {
+  width: 18px;
+  height: 18px;
+  flex: none;
+}
+#post .missing {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 8px 13px;
+  border: 1px solid #e5e8ed;
+  border-radius: 999px;
+  background: #f3f4f6;
+  color: #666c75;
+  font-size: 13px;
+  font-weight: 500;
+}
+#grid .discount-badge {
+  position: absolute;
+  top: 9px;
+  left: 9px;
+  z-index: 1;
+  border-radius: 999px;
+  padding: 5px 9px;
+  background: #0866ff;
+  color: white;
+  font-size: 13px;
+  font-weight: 700;
+  line-height: 1.2;
+  pointer-events: none;
+  box-shadow: 0 2px 8px rgb(0 0 0 / 18%);
+}
+#post .detail-badge {
+  position: static;
+  display: inline-flex;
+  align-items: center;
+}
+#post .promo-price {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 9px;
+  margin-bottom: 10px;
+}
+#post .promo-price strong {
+  color: #0866ff;
+  font-size: 20px;
+}
+#post .promo-price s {
+  color: #70747d;
+  font-size: 14px;
+}
+#panel .about-copy {
+  margin: 0;
+  color: #42454b;
+  font-size: 14px;
+  line-height: 1.55;
 }
 #grid button {
   -webkit-tap-highlight-color: transparent;
