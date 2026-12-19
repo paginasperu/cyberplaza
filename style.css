@@ -396,6 +396,10 @@ select {
     max-width: none;
     height: 100dvh;
     border-radius: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+    overscroll-behavior-y: contain;
+    -webkit-overflow-scrolling: touch;
   }
   .sheet {
     display: flex;
@@ -847,6 +851,16 @@ body:has(#loadError:not([hidden])) nav {
   position: static;
   display: inline-flex;
   align-items: center;
+  justify-content: center;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: #eaf1ff;
+  color: #0758d4;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.2;
+  white-space: nowrap;
+  box-shadow: none;
 }
 #post .promo-price {
   display: flex;
@@ -862,6 +876,43 @@ body:has(#loadError:not([hidden])) nav {
 #post .promo-price s {
   color: #70747d;
   font-size: 14px;
+}
+#post .specifications {
+  padding: 12px 0 4px;
+}
+#post .specifications summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+#post .specifications[open] summary {
+  margin-bottom: 9px;
+}
+#post .specifications-table {
+  width: 100%;
+  border: 1px solid #e7e9ee;
+  border-spacing: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  font-size: 13px;
+  line-height: 1.4;
+  text-align: left;
+}
+#post .specifications-table th,
+#post .specifications-table td {
+  padding: 8px 10px;
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+#post .specifications-table th {
+  width: 38%;
+  color: #42454b;
+  font-weight: 600;
+}
+#post .specifications-table tr:nth-child(odd) {
+  background: #f4f5f7;
+}
+#post .specifications-table tr:nth-child(even) {
+  background: #fff;
 }
 #panel .about-copy {
   margin: 0;

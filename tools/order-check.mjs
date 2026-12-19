@@ -46,7 +46,19 @@ try {
         );
       }
       assert.equal(await p.locator("#grid button").count(), 268);
-      await p.evaluate(() => scrollTo(0, 0));
+      await p.mouse.move(Math.min(width - 20, 300), 400);
+      const maxSteps = Math.ceil((await p.evaluate(() => scrollY)) / 900) + 5;
+      for (let step = 0; step < maxSteps; step++) {
+        const beforeTop = await p.evaluate(() => scrollY);
+        if (beforeTop === 0) break;
+        await p.mouse.wheel(0, -900);
+        await p.waitForFunction((top) => scrollY < top, beforeTop);
+      }
+      await p.waitForFunction(
+        () =>
+          scrollY === 0 &&
+          document.querySelector("header").style.transform === "",
+      );
       return p
         .locator("#grid button")
         .evaluateAll((btns) => btns.map((b) => b.dataset.id));

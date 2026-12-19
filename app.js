@@ -211,7 +211,7 @@ export async function start() {
     phone:
       "M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 3.1 4.2 2 2 0 0 1 5.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L9 9.9a16 16 0 0 0 5 5l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.8 2.1Z",
     phoneOff:
-      "M21 15v4a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-9.2-3.5M5 5.1A2 2 0 0 1 5.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L9 9.9a16 16 0 0 0 2.5 2.8M15 15a16 16 0 0 0 1.5-.6c.6-.2 1.2 0 1.7.4M3 3l18 18",
+      "M10.1 13.9a14 14 0 0 0 3.732 2.668 1 1 0 0 0 1.213-.303l.355-.465A2 2 0 0 1 17 15h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2 18 18 0 0 1-12.728-5.272M22 2 2 22M4.76 13.582A18 18 0 0 1 2 4a2 2 0 0 1 2-2h3a2 2 0 0 1 2 2v3a2 2 0 0 1-.8 1.6l-.468.351a1 1 0 0 0-.292 1.233 14 14 0 0 0 .244.473",
   };
   const glyph = (name) =>
       '<svg class="contact-icon contact-icon-' +
@@ -395,6 +395,27 @@ export async function start() {
     )
       return "";
     return Math.round(((regular - sale) / regular) * 100);
+  }
+  function specificationsTable(value) {
+    return String(value || "")
+      .split("|")
+      .map((entry) => {
+        const separator = entry.indexOf(":");
+        if (separator < 0)
+          return entry.trim()
+            ? "<tr><td colspan=2>" + esc(entry.trim()) + "</td></tr>"
+            : "";
+        const label = entry.slice(0, separator).trim();
+        const detail = entry.slice(separator + 1).trim();
+        return label
+          ? "<tr><th scope=row>" +
+              esc(label) +
+              "</th><td>" +
+              esc(detail) +
+              "</td></tr>"
+          : "";
+      })
+      .join("");
   }
   function picture(r, full = false) {
     const path = r.foto
@@ -935,9 +956,9 @@ export async function start() {
             esc(r.condiciones) +
             "</p>" +
             (r.especificaciones
-              ? "<details><summary>Especificaciones</summary>" +
-                esc(r.especificaciones).replaceAll("|", "<br>") +
-                "</details>"
+              ? '<details class="specifications"><summary>Especificaciones técnicas</summary><table class="specifications-table" aria-label="Especificaciones técnicas"><tbody>' +
+                specificationsTable(r.especificaciones) +
+                "</tbody></table></details>"
               : "")
           : offers
               .filter((o) => o.negocio_id === b.id)

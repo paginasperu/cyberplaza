@@ -261,8 +261,17 @@ async function run(width) {
   await p.waitForSelector("#post[open]");
   await checkLayout();
   if (width <= 760) {
-    await p.evaluate(() => (post.scrollTop = post.scrollHeight));
-    await p.waitForSelector("article:nth-child(6)");
+    await p.mouse.move(Math.floor(width / 2), 400);
+    for (let i = 0; i < 12; i++) {
+      if ((await p.locator("#post article").count()) >= 6) break;
+      const before = await p.locator("#post").evaluate((el) => el.scrollTop);
+      await p.mouse.wheel(0, 700);
+      await p.waitForFunction(
+        (top) => document.querySelector("#post").scrollTop > top,
+        before,
+      );
+    }
+    await p.waitForSelector("#post article:nth-child(6)");
   } else {
     const url = p.url();
     await p.keyboard.press("ArrowRight");
@@ -322,12 +331,35 @@ async function run(width) {
   assert.match(await p.innerText("#post"), /1,449.00/);
   assert.match(await p.innerText("#post"), /362.25/);
   assert.equal(await p.locator('#post .sheet[data-promo="5"] .detail-badge').innerText(), "−20%");
+  const discountStyle = await p.locator("#post .detail-badge").evaluate((el) => {
+    const style = getComputedStyle(el);
+    return { background: style.backgroundColor, padding: style.padding };
+  });
+  assert.notEqual(discountStyle.background, "rgba(0, 0, 0, 0)");
+  assert.notEqual(discountStyle.padding, "0px");
   assert.match(
     await p.locator(".cta").first().getAttribute("href"),
     /51978529826/,
   );
+  if (width <= 760) {
+    const before = await p.locator("#post").evaluate((el) => el.scrollTop);
+    await p.mouse.move(Math.floor(width / 2), 400);
+    await p.mouse.wheel(0, 500);
+    await p.waitForFunction(
+      (top) => document.querySelector("#post").scrollTop > top,
+      before,
+    );
+  }
   await click("summary");
   assert.match(await p.innerText("details"), /10210U/);
+  assert.equal(await p.locator(".specifications-table tbody tr").count(), 18);
+  assert.deepEqual(
+    await p.locator(".specifications-table tbody tr").evaluateAll((rows) => {
+      const color = (row) => getComputedStyle(row).backgroundColor;
+      return [color(rows[0]), color(rows[1])];
+    }),
+    ["rgb(244, 245, 247)", "rgb(255, 255, 255)"],
+  );
   await p.goBack();
   await p.waitForURL("**/?negocio=117");
   await p.goForward();
